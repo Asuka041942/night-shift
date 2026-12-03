@@ -181,8 +181,8 @@ window.STREET_DATA = {
     {
       "id": "c0",
       "r": "N",
-      "name": "电瓶车剩一格电",
-      "desc": "他郑重宣布自己今天是步行来的。",
+      "name": "实习探花博主",
+      "desc": "他说自己是做自媒体的，需要练手。",
       "value": 95,
       "silhouette": "cap",
       "options": []
@@ -191,7 +191,7 @@ window.STREET_DATA = {
       "id": "c1",
       "r": "N",
       "name": "工地张哥",
-      "desc": "安全帽下是一颗想下班的心。",
+      "desc": "钱少话不多，蹬就完了",
       "value": 115,
       "silhouette": "helmet",
       "options": []
@@ -199,8 +199,8 @@ window.STREET_DATA = {
     {
       "id": "c2",
       "r": "N",
-      "name": "人均二十的团购哥",
-      "desc": "他把付款页面放大了三次。",
+      "name": "团购哥",
+      "desc": "不是吧大哥，这也能团购？",
       "value": 90,
       "silhouette": "round",
       "options": []
@@ -209,15 +209,15 @@ window.STREET_DATA = {
       "id": "c3",
       "r": "N",
       "name": "精神股东",
-      "desc": "钱不多，但对公司未来有许多建议。",
+      "desc": "钱不多，最爱问你为什么不从良。",
       "value": 90,
       "silhouette": "glasses",
       "options": [
         {
           "id": "extra",
           "title": "忍辱负重",
-          "desc": "听完全部意见换取额外小费。",
-          "result": "公司没有上市，精神股东的意见倒是全部发行了。",
+          "desc": "听完全部教导换取额外小费。",
+          "result": "有时候你也好奇同样的话他对多少人说过了。",
           "mode": "normal",
           "tip": 35,
           "energy": -5,
@@ -265,7 +265,7 @@ window.STREET_DATA = {
       "id": "c8",
       "r": "SR",
       "name": "煤老板",
-      "desc": "脖子上的金链子可以当健身器材。",
+      "desc": "大哥今夜似乎有备而来。",
       "value": 180,
       "silhouette": "round",
       "options": [
@@ -273,7 +273,7 @@ window.STREET_DATA = {
           "id": "extra",
           "title": "加钟",
           "desc": "多赚小费，额外消耗体力。",
-          "result": "你看了一眼时钟，时钟也看了一眼你。",
+          "result": "看着晃动的天花板，你数着过去的一分一秒。",
           "mode": "normal",
           "tip": 100,
           "energy": -18,
@@ -311,8 +311,8 @@ window.STREET_DATA = {
     {
       "id": "c12",
       "r": "SSR",
-      "name": "神秘富哥·只聊生意",
-      "desc": "朋友圈没有一张自拍，只有游艇和茶桌。",
+      "name": "神秘富哥团伙",
+      "desc": "商K，就是商量K线的地方",
       "value": 550,
       "silhouette": "suit",
       "options": [
@@ -358,16 +358,16 @@ window.STREET_DATA = {
     {
       "id": "student",
       "r": "N",
-      "name": "清秀男大学生",
-      "desc": "22岁，月底余额只剩两位数。看起来很顺眼。",
-      "value": 100,
+      "name": "钻石男大",
+      "desc": "22岁，兜里没几分钱但还是愿意找你。看起来很顺眼。花样不多但愿意学。",
+      "value": 90,
       "silhouette": "student",
       "options": [
         {
           "id": "free",
           "title": "免费服务",
           "desc": "不收客卡费用；体力照常消耗。",
-          "result": "今天不想赚钱。房东不理解，但你心情不错。",
+          "result": "你很高贵，但是面对钻石男大，可以免费。",
           "mode": "free",
           "tip": 0,
           "energy": 0,
@@ -379,7 +379,7 @@ window.STREET_DATA = {
       "id": "cos",
       "r": "SR",
       "name": "资深角色厨",
-      "desc": "对COS造型的还原度有执念，愿意额外支付小费。",
+      "desc": "对COS造型的还原度有执念，愿意额外支付小费。希望能喊你妈妈。",
       "value": 160,
       "silhouette": "glasses",
       "options": [
@@ -387,7 +387,7 @@ window.STREET_DATA = {
           "id": "cos",
           "title": "满足COS要求",
           "desc": "额外小费；换装折腾，消耗更多体力和精神。",
-          "result": "大哥非常满意。你对这个角色彻底祛魅了。",
+          "result": "小哥非常满意。你对这个角色彻底祛魅了。",
           "mode": "normal",
           "tip": 110,
           "energy": -15,
@@ -399,7 +399,7 @@ window.STREET_DATA = {
       "id": "fit",
       "r": "R",
       "name": "健身房男模",
-      "desc": "28岁，肩宽腿长。开口第一句是今天练腿。",
+      "desc": "28岁，肩宽腿长。目测下肢力量发达。",
       "value": 140,
       "silhouette": "fit",
       "options": [
@@ -407,7 +407,7 @@ window.STREET_DATA = {
           "id": "free",
           "title": "免费服务",
           "desc": "不收客卡费用；额外消耗体力。",
-          "result": "你宣布今天做慈善。健身房倒是不用去了。",
+          "result": "你宣布今天做慈善。健身房倒是不用去了，就是怕明天起不来。",
           "mode": "free",
           "tip": 0,
           "energy": -8,
@@ -468,13 +468,26 @@ window.STREET_DATA = {
       "right": 1,
       "win": "大哥一拍大腿：「这才叫有气氛！」全包厢站起来，连送果盘的人都没能逃过团建。",
       "lose": "大哥看着安静的包厢：「妹妹，这是团建，不是散伙饭。」"
+    },
+    {
+      "id": "quiz_mx7jd0m3",
+      "who": "小众哥",
+      "clue": "大哥说：“当年这首歌放到高潮却被人切断，我在原地愣了好久。当年的我已苍老，如今的我正风华正茂。”",
+      "songs": [
+        "《波西米亚狂想曲》",
+        "《稻香》",
+        "《跳楼机》"
+      ],
+      "right": 0,
+      "win": "客人搂着你大喊“妈妈——”，唱完后哭了出来",
+      "lose": "客人不太满意。“果然神总是孤独的，连你也不能理解我。”"
     }
   ],
   "events": [
     {
       "id": "ting_meet",
       "title": "淡村路尾·人淡如菊",
-      "body": "路灯下多了个穿素色衣服的姑娘，叫小婷。别人讨论业绩，她讨论随缘。别人问她怎么不争位置，她只说：「一切有为法。」红姐评价：这人很清高，连群红包都不抢。",
+      "body": "路灯下多了个穿素色衣服的姑娘，叫小婷。气质高雅，人淡如菊，安静如鸡。别人问她怎么不从良，她只说：「我这么优秀，叫我怎么从良。」",
       "enabled": true,
       "repeat": false,
       "priority": 100,
@@ -493,7 +506,7 @@ window.STREET_DATA = {
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "小婷淡淡一笑：「放下。」你问房租也能放下吗？她笑得更淡了。",
+            "text": "小婷淡淡一笑：「只要比较豁出去比较敢一点就好。」",
             "e": {
               "mind": 5
             },
@@ -512,7 +525,7 @@ window.STREET_DATA = {
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "她看了你一眼，点点头。你觉得她不像来上班的，像来渡劫的。",
+            "text": "她看了你一眼，点点头。你觉得她不像来上班的，这条街似乎本身就属于她。",
             "e": {
               "mind": 3
             },
@@ -547,7 +560,7 @@ window.STREET_DATA = {
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "你双手合十：「仙子保佑工资到账。」小婷说：「工资要自己去讨，精神可以先放下。」你的心情突然好了不少。",
+            "text": "你双手合十：「仙子怎么看待同行扯头花。」小婷说：「花无百日红，仙与鸡不同。」你的心情突然好了不少。",
             "e": {
               "mind": 20
             },
@@ -560,13 +573,13 @@ window.STREET_DATA = {
         },
         {
           "legacyIndex": 1,
-          "title": "仙子也需要休息吗？",
+          "title": "仙子怎么做到这么美的",
           "hint": "解锁日常参拜",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "小婷说：「仙子也要下班。」她掏出一只保温杯，给你倒了杯热水。",
+            "text": "小婷说：「只是天生就是高级脸，靴靴」。你受到了鼓舞。",
             "e": {
               "mind": 12,
               "energy": 8
@@ -583,7 +596,7 @@ window.STREET_DATA = {
     {
       "id": "model_meet",
       "title": "商K来了一位东欧名模",
-      "body": "休息室里来了一位一米九的东欧模特，长腿、轮廓分明，坐着都像在拍杂志。小丽悄悄问你：「她穿高跟鞋是不是得跟天花板请假？」",
+      "body": "休息室里来了一位高个模特，长腿、轮廓分明，坐着都像在拍杂志。小丽悄悄问你：「她穿高跟鞋是不是得两米了？」",
       "enabled": true,
       "repeat": false,
       "priority": 95,
@@ -596,13 +609,13 @@ window.STREET_DATA = {
       "choices": [
         {
           "legacyIndex": 0,
-          "title": "过去聊聊，问问做什么工作的",
+          "title": "过去聊聊",
           "hint": "结识东欧名模",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "对方说自己叫米沙，做过男装也走过女装秀。「我是男的，你们叫我米沙就好。」你重新看了看自己今天的增高鞋。米沙穿的是平底鞋。你决定不再跟身高较劲。",
+            "text": "你问对方怎么能长这么高，对方回答「是东欧混血来的」。\n你听声音听出来了对方其实是个男人。",
             "e": {
               "mind": 6,
               "fame": 1
@@ -616,13 +629,13 @@ window.STREET_DATA = {
         },
         {
           "legacyIndex": 1,
-          "title": "请教一下拍照姿势",
+          "title": "教一下对方拍照姿势",
           "hint": "结识东欧名模",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "米沙笑着说：「我是男模，不过什么风格都拍。」他教你如何在合照时不被一米九的同事挡住。方法是站在最前面。",
+            "text": "你一眼就识破了对方的男相，过去教他坐的时候把腿并拢点。对方很感激。",
             "e": {
               "charm": 1,
               "mind": 4
@@ -1235,8 +1248,8 @@ window.STREET_DATA = {
     },
     {
       "id": "bro",
-      "title": "路遇男同行",
-      "body": "路灯下面来了一个穿紧身衬衫的男人。他对着手机说自己是「情绪价值自由职业者」。\n他看见你，点了点头：「同行？」\n聊了一会儿才知道他叫阿杰，是男同。他说：「姐妹，我只喜欢男的。」",
+      "title": "路遇同行",
+      "body": "路灯下面来了一个穿紧身衬衫的男人。\n他看见你，点了点头：「同行？」\n聊了一会儿才知道他叫阿杰，他说：「姐妹，我只喜欢男的。」",
       "enabled": true,
       "repeat": false,
       "priority": 72,
@@ -3171,7 +3184,7 @@ window.STREET_DATA = {
         },
         {
           "legacyIndex": 1,
-          "title": "先补觉再决定",
+          "title": "先打个盹再说",
           "hint": "体力 +25 · 低强度班次，客卡收益减半",
           "availability": "legacy",
           "conditions": [],
@@ -3870,7 +3883,7 @@ window.STREET_DATA = {
     {
       "id": "xz_meet",
       "title": "东方魅力的气质姐",
-      "body": "新来的同事叫小支。她说话轻声细语，头发永远很整齐，连在员工休息室吃泡面都像在参加茶会。\n红姐看了她半天，问你：「她是不是从隔壁艺术学院下班过来的？」",
+      "body": "新来的同事叫小支。她说话轻声细语，举手投足都透露着知性美。一看就特别温柔善良。",
       "enabled": true,
       "repeat": false,
       "priority": 90,
@@ -3926,7 +3939,7 @@ window.STREET_DATA = {
     {
       "id": "xz_offer",
       "title": "小支：有个私活",
-      "body": "散场前，小支找到你。她说外面有个临时工作，问你愿不愿意一起去。\n「就我们两个人。」\n她笑起来还是那么有气质。",
+      "body": "散场前，小支找到你。她说外面有个私活，是大老板，不想让老板分一大笔，问你愿不愿意一起去。\n「就我们两个人。」\n她笑起来还是那么有气质。",
       "enabled": true,
       "repeat": false,
       "priority": 120,
@@ -4625,6 +4638,166 @@ window.STREET_DATA = {
             "skipReason": "主动避险休班。"
           },
           "branches": []
+        }
+      ]
+    },
+    {
+      "id": "event_mx7jq49h",
+      "title": "遇见小宇",
+      "body": "一个大学生样子的男生指名点了你。\n他似乎是某个一流大学的高材生，说得一口流利的英语。",
+      "enabled": true,
+      "repeat": false,
+      "priority": 65,
+      "chance": 50,
+      "weight": 10,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "job",
+          "op": "eq",
+          "value": "club"
+        }
+      ],
+      "system": "normal",
+      "choices": [
+        {
+          "title": "告诉他你也会一点英语",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "他微笑地指正了你的发音错误。\n他似乎觉得你很有趣。",
+            "e": {
+              "fame": 2
+            },
+            "relations": {
+              "npc_mx7j3h5s": 2
+            },
+            "flags": [
+              "yu_met"
+            ]
+          },
+          "branches": []
+        },
+        {
+          "title": "表示你对这个不感兴趣",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "他试着在你面前拽了几句英语，但是你见多识广，根本不在乎他的开屏行为。\n不过他似乎并没有退缩。",
+            "e": {
+              "mind": 2
+            },
+            "relations": {
+              "npc_mx7j3h5s": 3
+            },
+            "flags": [
+              "yu_met"
+            ]
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
+      "id": "event_mx7kcn3j",
+      "title": "小宇的邀请",
+      "body": "小宇又来了。这次他没有急着离开。\n他问你，愿不愿意跟他走，永远离开这里。\n你知道这是不符合店内规定的，而且你和对方也不是很熟。",
+      "enabled": true,
+      "repeat": false,
+      "priority": 90,
+      "chance": 50,
+      "weight": 10,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "seen:event_mx7jq49h",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "system": "normal",
+      "choices": [
+        {
+          "title": "和他走",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你决定自愿成为对方的俘虏，离开了这个风月场所。",
+            "e": {},
+            "nextEvent": "event_mx7kn3g2"
+          },
+          "branches": []
+        },
+        {
+          "title": "拒绝他",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你不想激怒对方，委婉地表达了拒绝。\n小宇很失望，“你宁愿留在这里也不和我走？”\n你叫来了保安，把他赶了出去。",
+            "e": {
+              "mind": -15
+            },
+            "relations": {}
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
+      "id": "event_mx7kn3g2",
+      "title": "答应了小宇",
+      "body": "你和小宇回去了，在他租来的公寓，你们过起了花天酒地的日子。\n但是小宇似乎仍然不开心，有什么秘密在他心头困扰着他，但是你也没有在意。只要他好好的就好。\n直到今天，你发现他偷偷在你水里下药。",
+      "enabled": true,
+      "repeat": false,
+      "priority": 0,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "linked",
+      "conditions": [],
+      "system": "normal",
+      "choices": [
+        {
+          "title": "当场质问他",
+          "hint": "考验精神",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你没能说服他，在争吵中，你意识到，他早就想自杀了，只是他舍不得你，所以想要带你走。他失去理智时力量如此之大，你根本无法招架。\n再也没人听说过你们二人的消息。",
+            "e": {},
+            "skip": true,
+            "end": "missing"
+          },
+          "branches": [
+            {
+              "conditions": [
+                {
+                  "field": "mind",
+                  "op": "gte",
+                  "value": 40
+                }
+              ],
+              "result": {
+                "text": "在你强大的精神力量面前，他的脆弱无所遁形。这个曾经的高材生哭着向你坦白，原来他犯下了一起谋杀案，现在想要带着你一起自杀，但是听完你的话后，他意识到这么做太自私了。\n你报了警，把他绳之以法。但你的心灵也受到了极大的创伤。",
+                "e": {
+                  "mind": -20
+                },
+                "skip": true,
+                "job": "solo",
+                "flags": [
+                  "yu_survived"
+                ]
+              }
+            }
+          ]
         }
       ]
     }
@@ -6208,13 +6381,13 @@ window.STREET_DATA = {
     {
       "id": "xz",
       "name": "小支",
-      "desc": "气质姐",
+      "desc": "很有知性美",
       "min": 0,
       "max": 10
     },
     {
       "id": "model",
-      "name": "米沙",
+      "name": "米娜",
       "desc": "东欧男模",
       "min": 0,
       "max": 10
@@ -6223,6 +6396,13 @@ window.STREET_DATA = {
       "id": "fan",
       "name": "榜一大哥",
       "desc": "网名「人生如茶」，直播间的老观众。",
+      "min": 0,
+      "max": 10
+    },
+    {
+      "id": "npc_mx7j3h5s",
+      "name": "高材生",
+      "desc": "小宇，出手阔绰。",
       "min": 0,
       "max": 10
     }
@@ -6259,7 +6439,7 @@ window.STREET_DATA = {
     },
     {
       "id": "insolvent",
-      "name": "余额已退出群聊",
+      "name": "余额不足",
       "desc": "房租和生活费没有等到下一笔收入。你决定先离开这份工作，回到能负担的生活里。",
       "enabled": true,
       "trigger": "legacy",
@@ -6269,8 +6449,8 @@ window.STREET_DATA = {
     },
     {
       "id": "burnout",
-      "name": "公主申请长假",
-      "desc": "你关掉工作群，暂停这段职业生涯。你终于给自己安排了一个没有绩效的长假。",
+      "name": "精神崩溃",
+      "desc": "长期的精神透支磨灭了你的心气，巨大的痛苦使你陷入了永无止境的昏睡……",
       "enabled": true,
       "trigger": "legacy",
       "conditions": [],
@@ -6279,13 +6459,13 @@ window.STREET_DATA = {
     },
     {
       "id": "xz_escape",
-      "name": "气质姐 · 我不接私活了",
-      "desc": "那晚你逃了出来。你保留了自己的生活，也不再把看上去体面当作安全的证明。",
+      "name": "我不接私活了",
+      "desc": "劫后余生的每一天，都在惊恐中度过。你时常后怕，如果那时不是自己足够强壮，将会迎来怎样的下场。",
       "enabled": true,
       "trigger": "legacy",
       "conditions": [],
       "originalCondition": "s=>has(s,'xz_survived')",
-      "hint": "遇到气质姐的特殊邀约时，战力可能决定你能否安全离开。"
+      "hint": "遇到气质姐的特殊邀约时，靠自己的双手搏出未来。"
     },
     {
       "id": "indie_brand",
@@ -6310,7 +6490,7 @@ window.STREET_DATA = {
     {
       "id": "debt",
       "name": "美丽的欠条",
-      "desc": "三十天里你努力变美、努力赚钱。最终余额没能跑赢消费。你决定明天先把账本打开。",
+      "desc": "三十天里你努力变美、努力赚钱。最终余额没能跑赢消费。在催债的打手到来之前，你只得离开牌桌。",
       "enabled": true,
       "trigger": "legacy",
       "conditions": [],
@@ -6319,8 +6499,8 @@ window.STREET_DATA = {
     },
     {
       "id": "host",
-      "name": "公主反向消费",
-      "desc": "从被领班喊家人，到被少爷喊姐姐。你终于坐到了账单的另一边，唯一遗憾是账单还是你的。",
+      "name": "今夜我是真正的公主",
+      "desc": "香槟塔属于你，账单也属于你。但是只要相信自己幸福过，不就足够了吗？",
       "enabled": true,
       "trigger": "legacy",
       "conditions": [],
@@ -6329,8 +6509,8 @@ window.STREET_DATA = {
     },
     {
       "id": "viral",
-      "name": "全网著名灵活就业博主",
-      "desc": "你的表情包被用在了全国打工人的请假申请里。有人问你是哪所大学毕业，你说淡村路尾社会实践基地。",
+      "name": "主播是大家永远的家人",
+      "desc": "你可以讨厌主播，但你不能否认主播对大家的爱啊！",
       "enabled": true,
       "trigger": "legacy",
       "conditions": [],
@@ -6380,7 +6560,7 @@ window.STREET_DATA = {
     {
       "id": "sister",
       "name": "姐妹互助协会会长",
-      "desc": "红姐把塑料凳借给你开会。协会第一条宗旨：钱可以再赚，头花不许再扯。",
+      "desc": "虽然不是亲生的姐妹，但在这条街上认识的大家仍然给了你难以忘怀的温暖。",
       "enabled": true,
       "trigger": "legacy",
       "conditions": [],
