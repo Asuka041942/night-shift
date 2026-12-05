@@ -1,6 +1,6 @@
 window.STREET_DATA = {
   "schema": 1,
-  "version": "9.3",
+  "version": "10.8",
   "settings": {
     "days": 30,
     "districts": [
@@ -60,14 +60,14 @@ window.STREET_DATA = {
       ]
     ],
     "raidSolo": [
-      7,
-      13,
-      19
+      5,
+      8,
+      10
     ],
     "raidJob": [
+      6,
       9,
-      14,
-      20
+      12
     ],
     "delayJob": [
       14,
@@ -89,7 +89,17 @@ window.STREET_DATA = {
       "ktv": 40,
       "biz": 70
     },
-    "selfSongMind": 25
+    "selfSongMind": 25,
+    "ambientChance": 75,
+    "repeatCooldown": 4,
+    "karaokeChance": 24,
+    "raidCooldown": 7,
+    "huntChance": [
+      55,
+      35,
+      20
+    ],
+    "venueIntroPriority": true
   },
   "jobs": [
     {
@@ -199,11 +209,22 @@ window.STREET_DATA = {
     {
       "id": "c2",
       "r": "N",
-      "name": "团购哥",
-      "desc": "不是吧大哥，这也能团购？",
-      "value": 90,
+      "name": "团购哥们",
+      "desc": "居然一下子涌进来四个人！？\n你犹豫着要不要把其他人打出去，只留一个人。",
+      "value": 80,
       "silhouette": "round",
-      "options": []
+      "options": [
+        {
+          "id": "service_mx92aaqs",
+          "title": "允许四个人一起（严重损耗）",
+          "desc": "这是一次很大胆的尝试，不过如果成功了，以后或许可以拓宽客源……",
+          "result": "你的人生从未如此充实，但是你想再也不要尝试了，拓宽客源计划暂缓。",
+          "mode": "normal",
+          "tip": 300,
+          "energy": -40,
+          "mind": -40
+        }
+      ]
     },
     {
       "id": "c3",
@@ -217,7 +238,7 @@ window.STREET_DATA = {
           "id": "extra",
           "title": "忍辱负重",
           "desc": "听完全部教导换取额外小费。",
-          "result": "有时候你也好奇同样的话他对多少人说过了。",
+          "result": "“我不是看不起你啊，我先把这话说前头。我绝对没有看不起你的意思。我是心疼。心疼和看不起是两码事，你别一听就急。你说你年纪轻轻的，干点啥不好？你哪怕去超市收银呢，去饭店端盘子呢，去学个美甲、学个烘焙、学个护理，哪个不能干？工资低点怕啥？稳定啊。稳定压倒一切，懂不懂？你们年轻人就是心浮气躁，总想一步登天。哪有那么多一步登天？都是一步一个脚印走出来的。我当年下岗的时候，兜里就剩几十块钱，上有老下有小，我不也熬过来了？人这一辈子，谁没个难处？难处不可怕，走错路才可怕。路走错了，你越努力越麻烦。你今天觉得来钱快，明天呢？后天呢？十年后呢？你想过没有？你父母要是知道了，心里什么滋味？你亲戚逢年过节问你干什么工作，你怎么说？你总不能一辈子躲着吧？人活一张脸，树活一张皮。名声这个东西，平时看不见，真到用的时候就值钱了。你现在觉得无所谓，等你以后想正经找个对象、想成个家、想让孩子上个好学校，你就知道厉害了。我不是吓唬你，我是给你打预防针。还有啊，你别老看那些短视频。整天这个独立那个自由的，把你们年轻人脑子都看坏了。自由是啥？自由不是想干啥就干啥，自由是能管住自己。你别不爱听，我说话直。我说话直是因为我把你当自己人。外人谁跟你说这些？外人只会捧着你，说你好听的，然后看你笑话。我不一样，我图啥？我啥也不图。我跟你非亲非故，我坐这儿跟你费唾沫星子，我图啥？我就是看你跟我侄女差不多大，我心里过不去。”\n这小费来得太不容易了。",
           "mode": "normal",
           "tip": 35,
           "energy": -5,
@@ -246,11 +267,22 @@ window.STREET_DATA = {
     {
       "id": "c6",
       "r": "R",
-      "name": "钓鱼佬",
-      "desc": "今天空军，明天还要空军。",
+      "name": "百合女孩",
+      "desc": "她似乎很担心你拒绝她。”如果你不喜欢，我们就纯聊天也可以的。“",
       "value": 125,
-      "silhouette": "cap",
-      "options": []
+      "silhouette": "woman",
+      "options": [
+        {
+          "id": "service_mxa18yjr",
+          "title": "只是陪着她聊天",
+          "desc": "你温柔地把她请进屋，与她坦诚相待，但是并不动手。",
+          "result": "一晚上过去，你感到了许久未有的平和。",
+          "mode": "free",
+          "tip": 0,
+          "energy": 0,
+          "mind": 20
+        }
+      ]
     },
     {
       "id": "c7",
@@ -285,7 +317,7 @@ window.STREET_DATA = {
       "id": "c9",
       "r": "SR",
       "name": "拆迁户·刚到账",
-      "desc": "他的人生从三天前开始加速。",
+      "desc": "有钱，没别的，造就完了。",
       "value": 230,
       "silhouette": "round",
       "options": []
@@ -293,8 +325,8 @@ window.STREET_DATA = {
     {
       "id": "c10",
       "r": "SR",
-      "name": "榜一大哥",
-      "desc": "线下本人和头像相差三个物种。",
+      "name": "小处男",
+      "desc": "如果不是找不到，谁愿意就这样交出自己珍贵的第一次呢？",
       "value": 205,
       "silhouette": "glasses",
       "options": []
@@ -332,7 +364,7 @@ window.STREET_DATA = {
       "id": "c13",
       "r": "SSR",
       "name": "东方魅力·至尊大客户",
-      "desc": "他出场时，领班忽然开始用普通话。",
+      "desc": "最高级的神龙套黑桃A在他面前摆了一排，漫天礼花中他是最闪耀的焦点。",
       "value": 650,
       "silhouette": "suit",
       "options": []
@@ -340,8 +372,8 @@ window.STREET_DATA = {
     {
       "id": "c14",
       "r": "SSR",
-      "name": "失散多年的榜一",
-      "desc": "他说：原来你真的在线下上班。",
+      "name": "喜欢角色扮演的青年",
+      "desc": "扭捏了半天，他拿出一套非常资产阶级的衣服给你换上，还问你有没有读过《钢铁是怎样练成的》。",
       "value": 580,
       "silhouette": "glasses",
       "options": []
@@ -350,7 +382,7 @@ window.STREET_DATA = {
       "id": "c15",
       "r": "SSR",
       "name": "全场买单的姐",
-      "desc": "「妹妹，今晚不谈男人，谈财务自由。」",
+      "desc": "「告诉我，你嘴上功夫真的那么了得吗。」",
       "value": 700,
       "silhouette": "woman",
       "options": []
@@ -414,6 +446,140 @@ window.STREET_DATA = {
           "mind": 30
         }
       ]
+    },
+    {
+      "id": "client_mx92tta7",
+      "r": "R",
+      "name": "缺乏睡眠的男孩",
+      "desc": "”我不会动你的，我只是希望你能抱着我，然后给我唱摇篮曲，让我好好睡一觉。可以吗？“",
+      "value": 90,
+      "silhouette": "woman",
+      "options": []
+    },
+    {
+      "id": "client_mxa08x2x",
+      "r": "R",
+      "name": "暗访记者",
+      "desc": "他是来暗访的，但是拍完素材问完价格后还不肯走。",
+      "value": 75,
+      "silhouette": "suit",
+      "options": []
+    },
+    {
+      "id": "client_mxa0acsa",
+      "r": "R",
+      "name": "据说是熟客",
+      "desc": "“你不记得我了吗？不给熟客打点折？”",
+      "value": 75,
+      "silhouette": "suit",
+      "options": []
+    },
+    {
+      "id": "client_mxa0e49a",
+      "r": "SR",
+      "name": "体制内",
+      "desc": "「发票怎么开？」",
+      "value": 120,
+      "silhouette": "suit",
+      "options": []
+    },
+    {
+      "id": "client_mxa0f07c",
+      "r": "R",
+      "name": "离异男",
+      "desc": "他说世上没有好女人了。",
+      "value": 75,
+      "silhouette": "round",
+      "options": []
+    },
+    {
+      "id": "client_mxa0iqfm",
+      "r": "R",
+      "name": "复读生",
+      "desc": "被爸爸带着来的，希望你提供放松压力服务，好摒弃杂念，一心备考。",
+      "value": 75,
+      "silhouette": "student",
+      "options": [
+        {
+          "id": "service_mxa12yru",
+          "title": "连爸爸一起接了",
+          "desc": "大家都辛苦了",
+          "result": "二人把长久以来的压力释放了出来。一家三口一睡到天亮。",
+          "mode": "normal",
+          "tip": 100,
+          "energy": -20,
+          "mind": 0
+        }
+      ]
+    },
+    {
+      "id": "client_mxa0l3g5",
+      "r": "SR",
+      "name": "外国人",
+      "desc": "恐怕会受贯穿伤。",
+      "value": 200,
+      "silhouette": "suit",
+      "options": [
+        {
+          "id": "service_mxa0tdmr",
+          "title": "中国人不接外国人",
+          "desc": "凤女应当配龙子，安能屈身侍黑夷！",
+          "result": "你用你流利的英语，言辞拒绝了对方！",
+          "mode": "free",
+          "tip": 0,
+          "energy": 0,
+          "mind": 20
+        },
+        {
+          "id": "service_mxa0whya",
+          "title": "免费服务",
+          "desc": "Yes, and?",
+          "result": "Why do you care so much whose **** I ride???",
+          "mode": "normal",
+          "tip": 0,
+          "energy": -20,
+          "mind": 30
+        }
+      ]
+    },
+    {
+      "id": "client_mxa0o6wa",
+      "r": "R",
+      "name": "妈宝男",
+      "desc": "他说他得打电话问问下一步该怎么办。",
+      "value": 75,
+      "silhouette": "student",
+      "options": [
+        {
+          "id": "service_mxa14bf2",
+          "title": "叫他滚",
+          "desc": "本店不欢迎还在吃奶的小孩。",
+          "result": "他打电话叫来了妈妈，妈妈扬言要把你的店扬了。",
+          "mode": "free",
+          "tip": 0,
+          "energy": 0,
+          "mind": 10
+        },
+        {
+          "id": "service_mxa15q13",
+          "title": "叫他把妈妈也叫过来",
+          "desc": "你决定成为二人的妈妈。",
+          "result": "那孩子最感兴趣的好像不是你，不过无所谓了。",
+          "mode": "normal",
+          "tip": 50,
+          "energy": -15,
+          "mind": 0
+        }
+      ]
+    },
+    {
+      "id": "client_mxa0s2un",
+      "r": "R",
+      "name": "民间科学家",
+      "desc": "他说他发明了永动机（指自己）",
+      "value": 75,
+      "silhouette": "suit",
+      "options": []
     }
   ],
   "songs": [
@@ -536,7 +702,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "ting_fairy",
@@ -548,7 +717,13 @@ window.STREET_DATA = {
       "chance": 100,
       "weight": 1,
       "trigger": "legacy",
-      "conditions": [],
+      "conditions": [
+        {
+          "field": "daysSince:ting_meet",
+          "op": "gte",
+          "value": 2
+        }
+      ],
       "system": "special",
       "originalCondition": "s=>s.district===0&&has(s,'ting_met')&&s.day>(s.last.ting_meet||0)",
       "choices": [
@@ -591,12 +766,15 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "model_meet",
       "title": "商K来了一位东欧名模",
-      "body": "休息室里来了一位高个模特，长腿、轮廓分明，坐着都像在拍杂志。小丽悄悄问你：「她穿高跟鞋是不是得两米了？」",
+      "body": "休息室里来了一位高个模特，长腿、轮廓分明，不过举止有点豪放。小丽悄悄问你：「她穿高跟鞋是不是得两米了？」",
       "enabled": true,
       "repeat": false,
       "priority": 95,
@@ -615,7 +793,7 @@ window.STREET_DATA = {
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "你问对方怎么能长这么高，对方回答「是东欧混血来的」。\n你听声音听出来了对方其实是个男人。",
+            "text": "你问对方怎么能长这么高，对方回答「人家是东欧混血来的啦」。\n你听声音听出来了对方其实是个男人。",
             "e": {
               "mind": 6,
               "fame": 1
@@ -647,7 +825,11 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4,
+      "venueIntro": true
     },
     {
       "id": "first",
@@ -715,7 +897,11 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4,
+      "opening": true
     },
     {
       "id": "offer_foot",
@@ -792,7 +978,10 @@ window.STREET_DATA = {
           "originalRule": "s=>res('自由诚可贵，底薪价更高。你决定再考虑考虑。',{fame:1},{offers:[j]})",
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 4,
+      "cooldown": 4
     },
     {
       "id": "offer_hair",
@@ -869,7 +1058,10 @@ window.STREET_DATA = {
           "originalRule": "s=>res('自由诚可贵，底薪价更高。你决定再考虑考虑。',{fame:1},{offers:[j]})",
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 4,
+      "cooldown": 4
     },
     {
       "id": "offer_ktv",
@@ -946,7 +1138,10 @@ window.STREET_DATA = {
           "originalRule": "s=>res('自由诚可贵，底薪价更高。你决定再考虑考虑。',{fame:1},{offers:[j]})",
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 4,
+      "cooldown": 4
     },
     {
       "id": "offer_club",
@@ -1023,7 +1218,10 @@ window.STREET_DATA = {
           "originalRule": "s=>res('自由诚可贵，底薪价更高。你决定再考虑考虑。',{fame:1},{offers:[j]})",
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 4,
+      "cooldown": 4
     },
     {
       "id": "offer_biz",
@@ -1100,7 +1298,10 @@ window.STREET_DATA = {
           "originalRule": "s=>res('自由诚可贵，底薪价更高。你决定再考虑考虑。',{fame:1},{offers:[j]})",
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 4,
+      "cooldown": 4
     },
     {
       "id": "hairpull",
@@ -1173,7 +1374,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "rain",
@@ -1244,7 +1448,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "s=>s.cash>=15"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "bro",
@@ -1320,7 +1527,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "bro2",
@@ -1332,7 +1542,13 @@ window.STREET_DATA = {
       "chance": 100,
       "weight": 1,
       "trigger": "legacy",
-      "conditions": [],
+      "conditions": [
+        {
+          "field": "daysSince:bro",
+          "op": "gte",
+          "value": 2
+        }
+      ],
       "system": "normal",
       "originalCondition": "s=>s.district>=1&&has(s,'bro_met')&&s.day>=6",
       "choices": [
@@ -1390,7 +1606,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 4,
+      "cooldown": 4
     },
     {
       "id": "hongmeal",
@@ -1459,7 +1678,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 4,
+      "cooldown": 4
     },
     {
       "id": "honghelp",
@@ -1514,7 +1736,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "s=>s.cash>=28"
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 4,
+      "cooldown": 4
     },
     {
       "id": "li",
@@ -1580,7 +1805,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "live",
@@ -1597,6 +1825,11 @@ window.STREET_DATA = {
           "field": "flag:stream_started",
           "op": "eq",
           "value": true
+        },
+        {
+          "field": "flag:live_closed",
+          "op": "eq",
+          "value": false
         }
       ],
       "system": "normal",
@@ -1659,7 +1892,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 4,
+      "cooldown": 4
     },
     {
       "id": "live2",
@@ -1676,6 +1912,11 @@ window.STREET_DATA = {
           "field": "flag:stream_started",
           "op": "eq",
           "value": true
+        },
+        {
+          "field": "flag:live_closed",
+          "op": "eq",
+          "value": false
         }
       ],
       "system": "normal",
@@ -1739,7 +1980,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 4,
+      "cooldown": 4
     },
     {
       "id": "live3",
@@ -1756,6 +2000,11 @@ window.STREET_DATA = {
           "field": "flag:stream_started",
           "op": "eq",
           "value": true
+        },
+        {
+          "field": "flag:live_closed",
+          "op": "eq",
+          "value": false
         }
       ],
       "system": "normal",
@@ -1820,14 +2069,17 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 4,
+      "cooldown": 4
     },
     {
       "id": "scan",
       "title": "扫黄打非专项整治",
       "body": "街区贴出了整治通知，今晚停止相关营业。红姐把塑料凳收进屋里，说：「老板有通知，灵活就业也要有通知。」",
       "enabled": true,
-      "repeat": false,
+      "repeat": true,
       "priority": 0,
       "chance": 100,
       "weight": 1,
@@ -1880,7 +2132,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 7
     },
     {
       "id": "raid",
@@ -1888,7 +2143,7 @@ window.STREET_DATA = {
       "body": null,
       "bodyExample": "万o商务KTV发出停业通知，今晚起暂停营业三天。领班在群里发了一张莲花图片，配文：「愿一切安好。」\n下面清一色的回复：收到。",
       "enabled": true,
-      "repeat": false,
+      "repeat": true,
       "priority": 0,
       "chance": 100,
       "weight": 1,
@@ -1944,14 +2199,17 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 7
     },
     {
       "id": "delay",
       "title": "财务说工资在走流程",
       "body": "发薪群里，所有人都发了问号。\n财务回：系统故障。\n红姐回：建议系统先吃饭。",
       "enabled": true,
-      "repeat": false,
+      "repeat": true,
       "priority": 0,
       "chance": 100,
       "weight": 1,
@@ -2022,7 +2280,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 2
     },
     {
       "id": "payback",
@@ -2030,7 +2291,7 @@ window.STREET_DATA = {
       "body": null,
       "bodyExample": "你保存的工资单总算派上用场。门店通知可以结算拖欠的 ¥150。",
       "enabled": true,
-      "repeat": false,
+      "repeat": true,
       "priority": 88,
       "chance": 100,
       "weight": 1,
@@ -2086,7 +2347,10 @@ window.STREET_DATA = {
           "originalRule": "s=>res('姐妹们一致同意，工资本来就是自己的，没必要感谢老板。',{cash:Math.ceil(s.arrears*.65)-40,energy:20},{recover:Math.ceil(s.arrears*.65),hong:1,flags:['paid_back'] })",
           "originalAvailability": "s=>Math.ceil(s.arrears*.65)+s.cash>=40"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 3
     },
     {
       "id": "rush",
@@ -2142,7 +2406,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "leader",
@@ -2210,7 +2477,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "publicity",
@@ -2277,7 +2547,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "empty",
@@ -2348,7 +2621,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "techface",
@@ -2421,7 +2697,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "ad",
@@ -2491,7 +2770,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "loan",
@@ -2559,7 +2841,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "rent",
@@ -2628,7 +2913,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "lottery",
@@ -2701,7 +2989,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "lottery2",
@@ -2767,7 +3058,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "host",
@@ -2846,7 +3140,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "s=>s.cash>=18"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "host2",
@@ -2912,7 +3209,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "boss",
@@ -2963,7 +3263,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "k歌",
@@ -2995,7 +3298,10 @@ window.STREET_DATA = {
           "originalRule": "s=>res('进入点歌环节。',{},{nextEvent:'song_'+SONGS[rand(s,0,SONGS.length-1)].id})",
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "hairjob",
@@ -3045,7 +3351,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "footjob",
@@ -3095,7 +3404,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "closed",
@@ -3148,7 +3460,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "tired",
@@ -3200,7 +3515,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "burnout",
@@ -3256,7 +3574,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "s=>s.cash>=25"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "broke",
@@ -3308,7 +3629,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "bag",
@@ -3373,7 +3697,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "taxi",
@@ -3423,7 +3750,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "richlie",
@@ -3489,7 +3819,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "landlord",
@@ -3555,7 +3888,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "union",
@@ -3625,7 +3961,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "dinner",
@@ -3693,7 +4032,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "s=>s.cash>=12"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "soloRich",
@@ -3746,7 +4088,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "indie_gift",
@@ -3773,6 +4118,11 @@ window.STREET_DATA = {
           "field": "day",
           "op": "gte",
           "value": 2
+        },
+        {
+          "field": "flag:live_closed",
+          "op": "eq",
+          "value": false
         }
       ],
       "system": "special",
@@ -3878,7 +4228,10 @@ window.STREET_DATA = {
           ],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "xz_meet",
@@ -3934,7 +4287,11 @@ window.STREET_DATA = {
           "originalRule": "s=>res('她把休息室的门替你扶了一下。你们没有多聊。',{},{flags:['xz_met'],xzMet:s.day})",
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4,
+      "venueIntro": true
     },
     {
       "id": "xz_offer",
@@ -3946,7 +4303,13 @@ window.STREET_DATA = {
       "chance": 100,
       "weight": 1,
       "trigger": "legacy",
-      "conditions": [],
+      "conditions": [
+        {
+          "field": "daysSince:xz_meet",
+          "op": "gte",
+          "value": 2
+        }
+      ],
       "system": "special",
       "originalCondition": "s=>s.job==='club'&&!closed(s)&&has(s,'xz_met')&&s.day>s.xzMet&&s.day<DAYS",
       "choices": [
@@ -3987,7 +4350,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "xz_trap",
@@ -4028,7 +4394,10 @@ window.STREET_DATA = {
           "originalRule": "s=>s.power>=16?res('你打倒了小支，逃到安全的地方并报警。直到回家，你才想起她第一次见你时夸过你的衣服。',{energy:-35,mind:-30,fame:4},{skip:true,skipReason:'离开危险现场，今晚休班。',flags:['xz_survived']}):res('你没能逃出去。次日，工作群里有人问你是不是辞职了。你的头像再也没有亮起来。',{mind:-20},{skip:true,skipReason:'本班未能结算。',end:'missing'})",
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "xz_rumor",
@@ -4040,21 +4409,27 @@ window.STREET_DATA = {
       "chance": 100,
       "weight": 1,
       "trigger": "legacy",
-      "conditions": [],
+      "conditions": [
+        {
+          "field": "daysSince:xz_offer",
+          "op": "gte",
+          "value": 2
+        }
+      ],
       "system": "special",
       "originalCondition": "s=>has(s,'xz_refused')&&s.day>(s.last.xz_offer||0)",
       "choices": [
         {
           "legacyIndex": 0,
-          "title": "还好那天没去",
+          "title": "接受采访",
           "hint": "精神 −8 · 解锁传闻",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "你重新看了一眼那条没有赴约的聊天记录，关掉手机。",
+            "text": "你接受了记者的采访，在他的讲述中你才明白过来，原来看上去弱不禁风的小支，手里已经有了好几条人命了。\n记者的采访触发了你的创伤，你后怕得泪流满面。",
             "e": {
-              "mind": -8
+              "mind": -10
             },
             "flags": [
               "xz_rumor"
@@ -4083,7 +4458,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "gray_meet",
@@ -4138,7 +4516,11 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4,
+      "venueIntro": true
     },
     {
       "id": "gray_proposal",
@@ -4149,15 +4531,41 @@ window.STREET_DATA = {
       "priority": 130,
       "chance": 100,
       "weight": 1,
-      "trigger": "legacy",
-      "conditions": [],
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "flag:gray_met",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:gray_declined",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "relation:gray",
+          "op": "gte",
+          "value": 6
+        },
+        {
+          "field": "daysSince:gray_meet",
+          "op": "gte",
+          "value": 3
+        },
+        {
+          "field": "grayAccountReady",
+          "op": "eq",
+          "value": 1
+        }
+      ],
       "system": "special",
       "originalCondition": "s=>highJob(s)&&has(s,'gray_met')&&!has(s,'gray_declined')&&s.gray>=6&&s.day>=s.grayMet+2",
       "choices": [
         {
           "legacyIndex": 0,
           "title": "答应结婚，结束夜班生涯",
-          "hint": "达成婚姻结局 · 虚构彩礼 ¥8,888",
+          "hint": "达成婚姻结局 · 彩礼 ¥8,888",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
@@ -4171,7 +4579,22 @@ window.STREET_DATA = {
             "skipReason": "结束夜班生涯。",
             "end": "married"
           },
-          "branches": [],
+          "branches": [
+            {
+              "conditions": [
+                {
+                  "field": "charm",
+                  "op": "gte",
+                  "value": 28
+                }
+              ],
+              "result": {
+                "text": "他看了你一会儿，把戒指盒合上。\n「你这么有本事，有没有想过换个地方生活？我正好要出国。」",
+                "e": {},
+                "nextEvent": "gray_spy_offer"
+              }
+            }
+          ],
           "originalAvailability": "()=>true"
         },
         {
@@ -4194,7 +4617,11 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4,
+      "dayMessage": true
     },
     {
       "id": "final",
@@ -4244,7 +4671,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "ordinary",
@@ -4311,7 +4741,10 @@ window.STREET_DATA = {
           "branches": [],
           "originalAvailability": "()=>true"
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "fan_meet",
@@ -4338,6 +4771,11 @@ window.STREET_DATA = {
           "field": "day",
           "op": "gte",
           "value": 6
+        },
+        {
+          "field": "flag:live_closed",
+          "op": "eq",
+          "value": false
         }
       ],
       "system": "normal",
@@ -4379,12 +4817,15 @@ window.STREET_DATA = {
           },
           "branches": []
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "fan_offer",
       "title": "榜一大哥：要不我养你？",
-      "body": "人生如茶说，直播间每晚刷礼物也不是长久之计。\n「不如你别上班了，我养你。」\n你一时分不清这是告白、辞职通知，还是他想把直播间变成私人订阅。",
+      "body": "那天的事情过后，人生如茶又来找你。\n他说家里的事情自己会处理，问你还愿不愿意跟他在一起。\n「不如你别上班了，我养你。」\n你想起他女儿的那句话，也想起直播间那个永远金灿灿的昵称。",
       "enabled": true,
       "repeat": false,
       "priority": 130,
@@ -4405,7 +4846,7 @@ window.STREET_DATA = {
         {
           "field": "relation:fan",
           "op": "gte",
-          "value": 6
+          "value": 8
         },
         {
           "field": "online",
@@ -4415,7 +4856,27 @@ window.STREET_DATA = {
         {
           "field": "day",
           "op": "gte",
-          "value": 10
+          "value": 18
+        },
+        {
+          "field": "daysSince:fan_meet",
+          "op": "gte",
+          "value": 5
+        },
+        {
+          "field": "flag:fan_family_resolved",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "daysSince:fan_daughter",
+          "op": "gte",
+          "value": 2
+        },
+        {
+          "field": "flag:live_closed",
+          "op": "eq",
+          "value": false
         }
       ],
       "system": "normal",
@@ -4455,7 +4916,11 @@ window.STREET_DATA = {
           },
           "branches": []
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4,
+      "dayMessage": true
     },
     {
       "id": "street_bag",
@@ -4548,7 +5013,10 @@ window.STREET_DATA = {
           },
           "branches": []
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "street_harass",
@@ -4639,7 +5107,10 @@ window.STREET_DATA = {
           },
           "branches": []
         }
-      ]
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "event_mx7jq49h",
@@ -4655,7 +5126,7 @@ window.STREET_DATA = {
         {
           "field": "job",
           "op": "eq",
-          "value": "club"
+          "value": "biz"
         }
       ],
       "system": "normal",
@@ -4700,7 +5171,11 @@ window.STREET_DATA = {
           },
           "branches": []
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4,
+      "venueIntro": true
     },
     {
       "id": "event_mx7kcn3j",
@@ -4717,6 +5192,11 @@ window.STREET_DATA = {
           "field": "seen:event_mx7jq49h",
           "op": "eq",
           "value": true
+        },
+        {
+          "field": "daysSince:event_mx7jq49h",
+          "op": "gte",
+          "value": 2
         }
       ],
       "system": "normal",
@@ -4749,7 +5229,10 @@ window.STREET_DATA = {
           },
           "branches": []
         }
-      ]
+      ],
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4
     },
     {
       "id": "event_mx7kn3g2",
@@ -4799,7 +5282,1177 @@ window.STREET_DATA = {
             }
           ]
         }
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
+    },
+    {
+      "id": "gray_spy_offer",
+      "title": "灰灰男：这次不是旅游",
+      "body": "灰灰男把手机扣在桌上，说自己不久就要出国。\n「这次可能不是旅游。那边有一份很特别的工作，挺适合你。愿不愿意一起去？」\n你看了看他的脸。你以前以为他每次接电话都只是装神秘。",
+      "enabled": true,
+      "repeat": false,
+      "priority": 0,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "linked",
+      "conditions": [],
+      "system": "normal",
+      "choices": [
+        {
+          "title": "跟他出国，接受新的身份和任务",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [
+            {
+              "field": "charm",
+              "op": "gte",
+              "value": 28
+            },
+            {
+              "field": "grayAccountReady",
+              "op": "eq",
+              "value": 1
+            }
+          ],
+          "outcome": "custom",
+          "result": {
+            "text": "你从未想过，美貌，也可以作为武器。即使在21世纪的当下，美人计这种古老的计策，依然在流行——",
+            "e": {
+              "mind": 12
+            },
+            "skip": true,
+            "skipReason": "结束夜班生涯。",
+            "end": "gray_spy"
+          },
+          "branches": []
+        },
+        {
+          "title": "我只是想和你结婚",
+          "hint": "仍然达成原来的婚姻结局",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你领了证，也收到了结婚礼金。领班问你什么时候回来上班。你把群昵称改成了「已下班」。",
+            "e": {
+              "cash": 8888,
+              "mind": 25
+            },
+            "skip": true,
+            "skipReason": "结束夜班生涯。",
+            "end": "married"
+          },
+          "branches": []
+        },
+        {
+          "title": "算了，我还是留在这里",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你把戒指还给他。你觉得自己的生活已经够像连续剧了。",
+            "e": {
+              "mind": 5
+            },
+            "flags": [
+              "gray_declined"
+            ]
+          },
+          "branches": []
+        }
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4
+    },
+    {
+      "id": "fan_family",
+      "title": "榜一大哥的家庭群",
+      "body": "吃饭时，榜一的手机亮了一下。锁屏上是一张全家福。\n你问他照片是什么时候拍的。他说去年。你又问那是谁，他终于承认，自己已经结婚，女儿也早就成年了。\n他在直播间的昵称叫「人生如茶」，现实里的人生似乎比茶复杂得多。",
+      "enabled": true,
+      "repeat": false,
+      "priority": 125,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "flag:fan_met",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:fan_declined",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "relation:fan",
+          "op": "gte",
+          "value": 5
+        },
+        {
+          "field": "daysSince:fan_meet",
+          "op": "gte",
+          "value": 2
+        },
+        {
+          "field": "flag:live_closed",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "system": "normal",
+      "choices": [
+        {
+          "title": "问清楚这段关系到底算什么",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "他说会把事情说清楚，请你再给一点时间。你把手机倒扣在桌上，第一次没回他的消息。",
+            "e": {
+              "mind": -12
+            },
+            "flags": [
+              "fan_family_continue"
+            ]
+          },
+          "branches": []
+        },
+        {
+          "title": "结束关系，不再私下见面",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你说以后别再来找你。回去之后，你发现那个金色昵称还挂在直播间的榜单上。",
+            "e": {
+              "mind": -8
+            },
+            "flags": [
+              "fan_declined"
+            ]
+          },
+          "branches": []
+        }
+      ],
+      "schedule": "story",
+      "maxWait": 2,
+      "cooldown": 4
+    },
+    {
+      "id": "fan_daughter",
+      "title": "榜一大哥：家庭售后",
+      "body": "一个成年女孩拦住了你。她自称是榜一的女儿。\n「我爸给你刷的那些钱，你知道是谁的钱吗？」\n你还没有说完，她突然扯住了你的头发。周围有人举起了手机。",
+      "enabled": true,
+      "repeat": false,
+      "priority": 126,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "flag:fan_family_continue",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:fan_declined",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "daysSince:fan_family",
+          "op": "gte",
+          "value": 1
+        },
+        {
+          "field": "flag:live_closed",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "system": "normal",
+      "choices": [
+        {
+          "title": "自己挡开她，叫工作人员过来",
+          "hint": "战力 ≥12 减轻损耗，否则休班、体力 −18",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "工作人员把你们分开。你回到休息室，手还在抖。榜一发来一句「别跟孩子一般见识」。你让他先把自己的事处理明白。",
+            "e": {
+              "energy": -18,
+              "mind": -25
+            },
+            "flags": [
+              "fan_family_resolved"
+            ],
+            "relations": {
+              "fan": -1
+            },
+            "skip": true,
+            "skipReason": "今晚暂停营业。"
+          },
+          "branches": [
+            {
+              "conditions": [
+                {
+                  "field": "power",
+                  "op": "gte",
+                  "value": 12
+                }
+              ],
+              "result": {
+                "text": "你一把推开她，工作人员及时赶来，扶着你往外走。一边走，你和对方一边对骂。对骂中，你竟感到十分畅快，尽管眼泪仍然控制不住地落了下来。",
+                "e": {
+                  "energy": -6,
+                  "mind": -12
+                },
+                "flags": [
+                  "fan_family_resolved"
+                ],
+                "relations": {
+                  "fan": -1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "title": "离开现场，从此不再见他",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你请工作人员陪你离开，一路上的人都在对你指指点点，你感到恶心。榜一发了一长串语音，你一条都没点开。",
+            "e": {
+              "mind": -10,
+              "energy": -5
+            },
+            "flags": [
+              "fan_declined"
+            ],
+            "skip": true,
+            "skipReason": "先离开现场。"
+          },
+          "branches": []
+        },
+        {
+          "title": "红姐！",
+          "hint": "红姐好感 ≥6 · 姐妹救援",
+          "availability": "custom",
+          "conditions": [
+            {
+              "field": "known:hong",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "relation:hong",
+              "op": "gte",
+              "value": 6
+            }
+          ],
+          "outcome": "custom",
+          "result": {
+            "text": "「干什么呢？」红姐挤进人群，把你护到身后，叫来工作人员。\n她拉着你去吃饭。你说这下又欠她一个人情。\n「欠什么欠。」她把筷子塞到你手里，「吃饭。」",
+            "e": {
+              "energy": -4,
+              "mind": -5
+            },
+            "flags": [
+              "fan_family_resolved",
+              "hong_rescue_fan"
+            ],
+            "relations": {
+              "fan": -1,
+              "hong": 2
+            },
+            "skip": true,
+            "skipReason": "姐妹陪你休息，今晚暂停营业。"
+          },
+          "branches": []
+        }
+      ],
+      "schedule": "story",
+      "maxWait": 2,
+      "cooldown": 4
+    },
+    {
+      "id": "anon_contact_card",
+      "title": "探花博主的后续邀约",
+      "body": "以前遇见的那位实习探花博主突然发来消息：「原来你也开直播啊。」\n他说还有另外一种内容事业，和你现在的直播间完全分开。你听了半天，发现他连自己究竟有几个账号都数不清。",
+      "enabled": true,
+      "repeat": false,
+      "priority": 94,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "flag:stream_started",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:anon_contacted",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "day",
+          "op": "gte",
+          "value": 3
+        },
+        {
+          "field": "clientSeen:c0",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:live_closed",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "system": "normal",
+      "choices": [
+        {
+          "title": "先认识一下，听听他怎么说",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你记住了这个自称做成人向内容的博主。他给你发来一份虚构合作邀约，说不必和现在的直播间用同一个身份。",
+            "e": {
+              "mind": -2
+            },
+            "flags": [
+              "anon_contacted",
+              "anon_invited"
+            ]
+          },
+          "branches": []
+        },
+        {
+          "title": "我还是做现在的直播吧",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你把话题转回直播间的塑料凳。他说以后有机会再合作。",
+            "e": {},
+            "flags": [
+              "anon_contacted",
+              "anon_declined"
+            ]
+          },
+          "branches": []
+        }
+      ],
+      "schedule": "story",
+      "maxWait": 2,
+      "cooldown": 4
+    },
+    {
+      "id": "anon_contact",
+      "title": "直播间来了个同行",
+      "body": "直播间来了个自称做自媒体的账号。下播后他找你聊天，介绍自己是做成人向内容的博主。\n「你也可以有另一个账号。」他说。\n你问他那份工作到底是什么。他说，反正和你现在的直播间不是同一门生意。",
+      "enabled": true,
+      "repeat": false,
+      "priority": 80,
+      "chance": 45,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "flag:stream_started",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:anon_contacted",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "day",
+          "op": "gte",
+          "value": 3
+        },
+        {
+          "field": "clientSeen:c0",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "flag:live_closed",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "system": "normal",
+      "choices": [
+        {
+          "title": "先认识一下，听听他怎么说",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你记住了这个自称做成人向内容的博主。他给你发来一份虚构合作邀约，说不必和现在的直播间用同一个身份。",
+            "e": {
+              "mind": -2
+            },
+            "flags": [
+              "anon_contacted",
+              "anon_invited"
+            ]
+          },
+          "branches": []
+        },
+        {
+          "title": "我还是做现在的直播吧",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你把话题转回直播间的塑料凳。他说以后有机会再合作。",
+            "e": {},
+            "flags": [
+              "anon_contacted",
+              "anon_declined"
+            ]
+          },
+          "branches": []
+        }
+      ],
+      "schedule": "story",
+      "maxWait": 4,
+      "cooldown": 4
+    },
+    {
+      "id": "anon_leak",
+      "title": "匿名账号并不匿名",
+      "body": "你收到一条陌生私信。对方准确说出了你曾经工作过的街区，还转来一张你没有发布过的照片。\n你看着这条消息，突然感觉身边到处都是窥视自己的眼睛。",
+      "enabled": true,
+      "repeat": false,
+      "priority": 120,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "flag:anon_post2",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:anon_closed",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "system": "normal",
+      "choices": [
+        {
+          "title": "暂停账号，保存证据并寻求帮助",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你暂停了更新，也把威胁消息保存下来。今晚的精神已经不太够用了。",
+            "e": {
+              "mind": -20
+            },
+            "flags": [
+              "anon_leaked",
+              "anon_closed"
+            ]
+          },
+          "branches": []
+        },
+        {
+          "title": "先处理骚扰，暂时保留账号",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你向平台举报骚扰，把这件事告诉了信任的人。但从此每一次消息提示音，都会让你不由自主地心颤。",
+            "e": {
+              "mind": -28
+            },
+            "flags": [
+              "anon_leaked"
+            ]
+          },
+          "branches": []
+        }
+      ],
+      "schedule": "story",
+      "maxWait": 2,
+      "cooldown": 4
+    },
+    {
+      "id": "anon_stalker",
+      "title": "危险开盒男",
+      "body": "下班路上，有个陌生男人叫出了你匿名账号的名字。\n你认出他就是那个反复发来威胁消息的人。\n他似乎认为，关注过你就等于认识你。你向后退了一步。",
+      "enabled": true,
+      "repeat": false,
+      "priority": 129,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "flag:anon_leaked",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "daysSince:anon_leak",
+          "op": "gte",
+          "value": 2
+        }
+      ],
+      "system": "normal",
+      "choices": [
+        {
+          "title": "回到有人值守的地方，报警求助",
+          "hint": "战力 ≥12 可减轻损耗",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "姐妹陪你等到事情处理完。你终于可以回家了，但你始终忘不了那个人临走前冲你喊的话。\n”你这样的人也敢报警？！“",
+            "e": {
+              "mind": -16,
+              "energy": -8
+            },
+            "flags": [
+              "anon_stalker_resolved"
+            ],
+            "skip": true,
+            "skipReason": "处理跟踪事件，今晚休班。"
+          },
+          "branches": [
+            {
+              "conditions": [
+                {
+                  "field": "power",
+                  "op": "gte",
+                  "value": 12
+                }
+              ],
+              "result": {
+                "text": "你及时摆脱纠缠，来到有人值守的地方并报了警。你终于可以回家，但还是忍不住回头看了几次。",
+                "e": {
+                  "mind": -9,
+                  "energy": -4
+                },
+                "flags": [
+                  "anon_stalker_resolved"
+                ],
+                "skip": true,
+                "skipReason": "处理跟踪事件，今晚休班。"
+              }
+            }
+          ]
+        },
+        {
+          "title": "给阿杰打电话",
+          "hint": "阿杰好感 ≥6 · 朋友救援",
+          "availability": "custom",
+          "conditions": [
+            {
+              "field": "flag:bro_met",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "relation:bro",
+              "op": "gte",
+              "value": 6
+            }
+          ],
+          "outcome": "custom",
+          "result": {
+            "text": "阿杰赶来接你，陪你等到工作人员处理完。回去的路上他一直讲直播间的破事，直到你终于笑了一下。\n「姐，今晚别看手机了。明天再说。」",
+            "e": {
+              "mind": -4,
+              "energy": -3
+            },
+            "flags": [
+              "anon_stalker_resolved",
+              "bro_rescue_stalker"
+            ],
+            "relations": {
+              "bro": 2
+            },
+            "skip": true,
+            "skipReason": "朋友陪你离开，今晚休班。"
+          },
+          "branches": []
+        }
+      ],
+      "schedule": "story",
+      "maxWait": 2,
+      "cooldown": 4
+    },
+    {
+      "id": "anon_career",
+      "title": "两个账号，两种人生",
+      "body": "事情告一段落后，你重新打开了手机。\n一个账号的观众还在问你今天有没有开播，另一个账号的结算通知也还在。\n你忽然意识到，这两种工作已经不只是两个昵称了。接下来，你打算把哪一个当作自己的事业？",
+      "enabled": true,
+      "repeat": false,
+      "priority": 118,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "flag:anon_stalker_resolved",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:anon_post3",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:anon_closed",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "daysSince:anon_stalker",
+          "op": "gte",
+          "value": 2
+        }
+      ],
+      "system": "normal",
+      "choices": [
+        {
+          "title": "继续匿名账号，把它当作自己的事业",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你决定把这份新事业继续做下去，同时保留停止更新的权利。",
+            "e": {
+              "mind": -4
+            },
+            "flags": [
+              "anon_career"
+            ]
+          },
+          "branches": []
+        },
+        {
+          "title": "结束匿名事业，回归原来的生活",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你关掉了另一个账号的提醒。今晚的直播间只剩下一种身份。",
+            "e": {
+              "mind": 8
+            },
+            "flags": [
+              "anon_closed"
+            ]
+          },
+          "branches": []
+        }
+      ],
+      "schedule": "story",
+      "maxWait": 2,
+      "cooldown": 4
+    },
+    {
+      "id": "live_face_crash",
+      "title": "直播事故：科技临时下线",
+      "body": "你正在直播。镜头里的脸突然变得很不对劲。\n弹幕先问是不是特效，接着有人发了一句：「原生脸顶号了！」\n你盯着屏幕，终于意识到这场直播可能需要提前结束。",
+      "enabled": true,
+      "repeat": false,
+      "priority": 80,
+      "chance": 25,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "tech",
+          "op": "gte",
+          "value": 5
+        },
+        {
+          "field": "flag:stream_started",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:live_closed",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "system": "normal",
+      "choices": [
+        {
+          "title": "立即关播，去检查一下",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你关掉镜头，安排休息和检查。直播间最后停在了一张写着「主播暂时离开」的图片。",
+            "e": {
+              "mind": -12,
+              "fame": -2
+            },
+            "flags": [
+              "live_face_crashed"
+            ]
+          },
+          "branches": []
+        },
+        {
+          "title": "自嘲两句，再提前下播",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你说宝宝主播的脸一直都是这样的呀，刚刚是故意做的表情。弹幕开始刷「有点像一个女明星」，你看着满屏哈哈哈，心情却没那么好。",
+            "e": {
+              "mind": -22,
+              "fame": 2,
+              "online": 1
+            },
+            "flags": [
+              "live_face_crashed"
+            ]
+          },
+          "branches": []
+        }
+      ],
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4,
+      "afterActions": [
+        "stream",
+        "indie_content"
       ]
+    },
+    {
+      "id": "opening_hunt",
+      "title": "第一天，工位还没热",
+      "body": "你刚走到街口，小丽就问你是不是新来的。她指了指前面几个陌生人：「姐妹，今天各凭本事。」",
+      "enabled": true,
+      "repeat": false,
+      "priority": 120,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "day",
+          "op": "eq",
+          "value": 1
+        }
+      ],
+      "system": "normal",
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4,
+      "opening": true,
+      "choices": [
+        {
+          "title": "行，今天看看运气",
+          "hint": "进入街口来客选择",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你们各自站开。你第一次觉得这条街比招聘软件还难懂。",
+            "e": {
+              "fame": 1
+            },
+            "li": 1
+          },
+          "branches": []
+        },
+        {
+          "title": "今天不和姐妹争",
+          "hint": "正常营业；精神 +5",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你把位置让给小丽。她没客气，顺手把凳子也搬走了。",
+            "e": {
+              "mind": 5
+            },
+            "li": 1,
+            "hunt": false
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
+      "id": "opening_style",
+      "title": "小丽的新人指导",
+      "body": "小丽认真端详你三秒：「姐妹，你这套衣服，是准备上班还是去参加家长会？」她掏出手机，给你看了自己二十八张自拍。",
+      "enabled": true,
+      "repeat": false,
+      "priority": 120,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "day",
+          "op": "eq",
+          "value": 1
+        }
+      ],
+      "system": "normal",
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4,
+      "opening": true,
+      "choices": [
+        {
+          "title": "请她指导一下穿搭",
+          "hint": "魅力 +2",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你照着她的建议改了一下造型。她满意地说：现在至少不像来收物业费的。",
+            "e": {
+              "charm": 2
+            },
+            "li": 2
+          },
+          "branches": []
+        },
+        {
+          "title": "我自有自己的风格",
+          "hint": "名声 +2",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你坚持做自己。小丽点点头，说你有成为独立设计师的潜力。",
+            "e": {
+              "fame": 2
+            },
+            "li": 1
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
+      "id": "opening_firstbill",
+      "title": "入行第一课：算账",
+      "body": "街边有人询问价格，又突然说自己手机没电。你还在琢磨发生了什么，红姐已经在旁边翻白眼。",
+      "enabled": true,
+      "repeat": false,
+      "priority": 120,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "day",
+          "op": "eq",
+          "value": 1
+        }
+      ],
+      "system": "normal",
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4,
+      "opening": true,
+      "choices": [
+        {
+          "title": "请红姐讲讲这里的规矩",
+          "hint": "名声 +2",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "红姐说第一课是先把账算清楚。你记下来的第一条经验是：别把承诺当成余额。",
+            "e": {
+              "fame": 2
+            },
+            "hong": 2
+          },
+          "branches": []
+        },
+        {
+          "title": "不纠结，继续今天的工作",
+          "hint": "精神 +5",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你买了瓶水，觉得新人生的第一课可能就是别太在意陌生人。",
+            "e": {
+              "mind": 5
+            }
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
+      "id": "opening_protection",
+      "title": "新人保护期",
+      "body": "你站了十分钟就想找地方坐。红姐把一把塑料凳递过来：「先坐着。今天别跟人吵架。」",
+      "enabled": true,
+      "repeat": false,
+      "priority": 120,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "day",
+          "op": "eq",
+          "value": 1
+        }
+      ],
+      "system": "normal",
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4,
+      "opening": true,
+      "choices": [
+        {
+          "title": "谢谢姐，借个位置",
+          "hint": "体力 +8 · 红姐关系改善",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "红姐又给你塞了包纸巾。你发现初次见面也可以不以扯头花开始。",
+            "e": {
+              "energy": 8
+            },
+            "hong": 2
+          },
+          "branches": []
+        },
+        {
+          "title": "聊聊附近的情况",
+          "hint": "名声 +2",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你听了半天，终于分清了这条街上哪几盏灯是坏的。",
+            "e": {
+              "fame": 2
+            },
+            "hong": 1
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
+      "id": "mama_hint",
+      "title": "红姐：你有没有想过自己当老板？",
+      "body": "姐妹群里还在争论谁请下一杯奶茶。红姐忽然说：「你挺会张罗的。不如以后自己当个老板？」\n小丽说：「那我是不是终于不用听领班开会了？」\n你第一次认真想起这个可能。\n（姐妹局会积累关系。以个体户身份多组织聚会、攒下本钱，就有机会收到创业邀约。）",
+      "enabled": true,
+      "repeat": false,
+      "priority": 90,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "day",
+          "op": "gte",
+          "value": 3
+        },
+        {
+          "field": "job",
+          "op": "eq",
+          "value": "solo"
+        },
+        {
+          "field": "known:hong",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "system": "normal",
+      "choices": [
+        {
+          "title": "以后也许真可以试试",
+          "hint": "解锁创业路线提示",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "红姐说：「那就从下次姐妹局开始吧。」",
+            "e": {
+              "mind": 3
+            },
+            "flags": [
+              "mama_hint_seen"
+            ]
+          },
+          "branches": []
+        },
+        {
+          "title": "先把今天过好再说",
+          "hint": "不影响后续创业资格",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "红姐没有再劝。她说人先过好今天，其他以后再想。",
+            "e": {
+              "mind": 2
+            },
+            "flags": [
+              "mama_hint_seen"
+            ]
+          },
+          "branches": []
+        }
+      ],
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4,
+      "dayMessage": true
+    },
+    {
+      "id": "mama_offer",
+      "title": "姐妹们：不如我们自己做主",
+      "body": "这一次姐妹局，大家没有谈论领班。红姐说以前的玩笑也许可以当真了。小丽问你以后是不是还会跟她们吃饭。\n你看着存款，第一次觉得自己似乎有另一个选择。\n要不要结束这段夜班人生，去筹备属于自己的小场子？",
+      "enabled": true,
+      "repeat": false,
+      "priority": 115,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "flag:mama_hint_seen",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "job",
+          "op": "eq",
+          "value": "solo"
+        },
+        {
+          "field": "actionCount:network",
+          "op": "gte",
+          "value": 4
+        },
+        {
+          "field": "known:hong",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "known:li",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "relation:hong",
+          "op": "gte",
+          "value": 5
+        },
+        {
+          "field": "cash",
+          "op": "gte",
+          "value": 800
+        }
+      ],
+      "system": "normal",
+      "choices": [
+        {
+          "title": "行，今晚我来排班",
+          "hint": "−¥500 · 职业结局",
+          "availability": "custom",
+          "conditions": [
+            {
+              "field": "cash",
+              "op": "gte",
+              "value": 800
+            },
+            {
+              "field": "job",
+              "op": "eq",
+              "value": "solo"
+            }
+          ],
+          "outcome": "custom",
+          "result": {
+            "text": "你决定拿出一笔本钱，开始筹备自己的夜间娱乐场所。红姐在群里发了一个恭喜发财的表情，小丽问以后开会能不能不要超过十分钟。",
+            "e": {
+              "cash": -500,
+              "mind": 10
+            },
+            "flags": [
+              "mama_started"
+            ],
+            "end": "mama",
+            "skip": true,
+            "skipReason": "决定开启新的职业阶段。"
+          },
+          "branches": []
+        },
+        {
+          "title": "暂时不创业，继续现在的生活",
+          "hint": "本局不再收到创业邀约",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你说自己还是想再看看。红姐说行，等什么时候想明白了再聊。",
+            "e": {
+              "mind": 3
+            },
+            "flags": [
+              "mama_declined"
+            ]
+          },
+          "branches": []
+        }
+      ],
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4,
+      "dayMessage": true
     }
   ],
   "actions": [
@@ -4807,46 +6460,72 @@ window.STREET_DATA = {
       "id": "rest",
       "district": 0,
       "enabled": true,
-      "title": null,
-      "hint": null,
-      "flavor": null,
-      "exampleTitle": "睡到自然醒",
-      "exampleHint": "体力 +32",
+      "title": "一睡一整天",
+      "hint": "体力 +32",
+      "flavor": "今天的计划就是没有计划。",
+      "exampleTitle": "一睡一整天",
+      "exampleHint": "体力 +32 · 精神 +12",
       "exampleFlavor": "早八不存在，晚八不能迟到。",
       "group": "日常",
       "conditions": [],
       "availability": "legacy",
-      "outcome": "legacy",
+      "outcome": "custom",
       "result": {
-        "text": "睡醒发现太阳已经准备下班。",
+        "text": "村里也没什么地方好逛。睡醒一看，天都快黑了。",
         "e": {
-          "energy": 32
+          "energy": 32,
+          "mind": 12
         }
       },
-      "branches": []
+      "branches": [],
+      "slot": "both",
+      "textPool": [
+        {
+          "label": "日常轮换",
+          "conditions": [],
+          "texts": [
+            "村里也没什么地方好逛。睡醒一看，天都快黑了。",
+            "你醒过一次，看见太阳还在，决定再睡一觉。",
+            "楼下的电动车来来回回，你把窗帘拉严了一点。"
+          ]
+        }
+      ]
     },
     {
       "id": "meal",
       "district": 0,
       "enabled": true,
       "title": null,
-      "hint": null,
+      "hint": "−¥12 · 体力 +22",
       "flavor": null,
       "exampleTitle": "路边嗦粉，加个蛋",
-      "exampleHint": "−¥12 · 体力 +22",
+      "exampleHint": "−¥12 · 体力 +22 · 精神 +24",
       "exampleFlavor": "今天也是淡村路尾的高净值消费者。",
       "group": "日常",
       "conditions": [],
       "availability": "legacy",
-      "outcome": "legacy",
+      "outcome": "custom",
       "result": {
         "text": "老板问要不要辣，你说要有生活的那种。",
         "e": {
           "cash": -12,
-          "energy": 22
+          "energy": 22,
+          "mind": 24
         }
       },
-      "branches": []
+      "branches": [],
+      "slot": "both",
+      "textPool": [
+        {
+          "label": "日常轮换",
+          "conditions": [],
+          "texts": [
+            "老板问要不要辣，你说要有生活的那种。",
+            "今天的蛋煎得特别好，你决定给这一天多一点好评。",
+            "你坐在塑料凳上喝完最后一口汤。街上还没有什么人。"
+          ]
+        }
+      ]
     },
     {
       "id": "power",
@@ -4869,7 +6548,19 @@ window.STREET_DATA = {
           "energy": -12
         }
       },
-      "branches": []
+      "branches": [],
+      "slot": "main",
+      "textPool": [
+        {
+          "label": "日常轮换",
+          "conditions": [],
+          "texts": [
+            "红姐说头发是消耗品，尊严不是。",
+            "红姐说今天练得不错，让你明天先记得吃饭。",
+            "你们练完防身，一起坐在塑料凳上喘气。"
+          ]
+        }
+      ]
     },
     {
       "id": "look",
@@ -4893,7 +6584,19 @@ window.STREET_DATA = {
           "fame": 1
         }
       },
-      "branches": []
+      "branches": [],
+      "slot": "main",
+      "textPool": [
+        {
+          "label": "日常轮换",
+          "conditions": [],
+          "texts": [
+            "你全身上下最贵的东西是自信。",
+            "十元店老板夸你会搭配，顺手把同款摆到了门口。",
+            "你试了三件衣服，决定买那件看起来最不像十块钱的。"
+          ]
+        }
+      ]
     },
     {
       "id": "tech",
@@ -4901,7 +6604,7 @@ window.STREET_DATA = {
       "enabled": true,
       "title": null,
       "hint": null,
-      "flavor": null,
+      "flavor": "真正的自爱，是自我提升（指下巴）",
       "exampleTitle": "永远十八·医美体验",
       "exampleHint": "−¥65 · 魅力 +3 · 科技 +1 · 体力 −8",
       "exampleFlavor": "本作虚构属性，不是现实医疗建议。",
@@ -4918,7 +6621,49 @@ window.STREET_DATA = {
           "energy": -8
         }
       },
-      "branches": []
+      "branches": [],
+      "slot": "main",
+      "textPool": [
+        {
+          "label": "终极返厂",
+          "conditions": [
+            {
+              "field": "tech",
+              "op": "gte",
+              "value": 5
+            }
+          ],
+          "texts": [
+            "前台说你是老熟客，随后拿起登记表认真核对你的名字。",
+            "你拿出第一次来店里拍的照片，老板看了半天，说变化确实很大。",
+            "老板把镜子转向你。你觉得每次更新都越来越难辨认版本。"
+          ]
+        },
+        {
+          "label": "进阶项目",
+          "conditions": [
+            {
+              "field": "tech",
+              "op": "gte",
+              "value": 2
+            }
+          ],
+          "texts": [
+            "你和医美店老板已经熟到不用自我介绍，只需要报项目名称。",
+            "老板说今天的方案强调自然。你回想了一下，上次他也是这么说的。",
+            "你看着术前术后的对比照片，第一次对「版本迭代」有了直观认识。"
+          ]
+        },
+        {
+          "label": "初次体验",
+          "conditions": [],
+          "texts": [
+            "老板递来镜子，说这叫原生感。",
+            "咨询师叫你宝贝，结账时叫你女士。",
+            "你看了很久的镜子，觉得今天最大的改变是银行卡余额。"
+          ]
+        }
+      ]
     },
     {
       "id": "stream",
@@ -4947,7 +6692,92 @@ window.STREET_DATA = {
         ],
         "indie": 1
       },
-      "branches": []
+      "branches": [],
+      "slot": "main",
+      "textPool": [
+        {
+          "label": "阿杰 · 直播连线PK",
+          "conditions": [
+            {
+              "field": "flag:bro_met",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "seen:bro2",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "relation:bro",
+              "op": "gte",
+              "value": 5
+            }
+          ],
+          "chance": 45,
+          "maxUses": 2,
+          "key": "bro_pk",
+          "texts": [
+            "阿杰发来连麦邀请：「姐妹，听说你最近很红啊。」你说：「你先把美颜关了再说。」两边的弹幕笑成了一片。",
+            "阿杰说输了PK的人要在直播间念对方的自我介绍。你们念到一半，同时笑场。",
+            "你和阿杰连麦PK。弹幕争了半天，最后一致要求两个人一起下班。"
+          ]
+        },
+        {
+          "label": "知名主播",
+          "conditions": [
+            {
+              "field": "fame",
+              "op": "gte",
+              "value": 26
+            }
+          ],
+          "texts": [
+            "直播间已经有粉丝开始考古了。他们把你第一天的录像称作珍贵早期影像。",
+            "今天有人发弹幕说自己是十年老粉。你算了算，自己开播还不到一个月。",
+            "你刚说今天想早点下播，弹幕已经替你开好了下一场的排班表。"
+          ]
+        },
+        {
+          "label": "小网红",
+          "conditions": [
+            {
+              "field": "fame",
+              "op": "gte",
+              "value": 15
+            }
+          ],
+          "texts": [
+            "有个新来的观众问你是谁。老粉们抢在你前面，把你的人生讲了一遍。",
+            "你还没坐稳，弹幕已经在刷你的口头禅。你觉得自己快可以申请商标了。",
+            "有人把你的表情做成了表情包。你第一次在网上遇见比本人更忙的自己。"
+          ]
+        },
+        {
+          "label": "小有名气",
+          "conditions": [
+            {
+              "field": "fame",
+              "op": "gte",
+              "value": 5
+            }
+          ],
+          "texts": [
+            "直播间终于有了管理。你仔细一看，是红姐。",
+            "有人进来打招呼，说昨天也在。你第一次觉得开播有了上班打卡以外的意义。",
+            "有个粉丝认真问你今天吃饭没有，评论区开始争论猪脚饭哪家好吃。"
+          ]
+        },
+        {
+          "label": "初代主播",
+          "conditions": [],
+          "texts": [
+            "直播间三个人，你、红姐，以及一个卖减肥药的机器人。",
+            "唯一的观众问你是不是卖衣服的。你说不是，他走了。",
+            "你说欢迎新来的宝宝。在线人数变成了零。你决定欢迎一下自己。"
+          ]
+        }
+      ]
     },
     {
       "id": "solo",
@@ -4977,7 +6807,19 @@ window.STREET_DATA = {
           "mind": 0
         }
       },
-      "branches": []
+      "branches": [],
+      "slot": "main",
+      "textPool": [
+        {
+          "label": "日常轮换",
+          "conditions": [],
+          "texts": [
+            "白天接了份日结零工。没有工牌，没有年终奖，好在今天的工钱今天到账。",
+            "今天的活结束时，手机准时收到了转账。你觉得这是劳动关系中最动人的时刻。",
+            "你没留下工牌，只留下了一个收款记录。今天的白班就这样过去了。"
+          ]
+        }
+      ]
     },
     {
       "id": "ting_pray",
@@ -4999,7 +6841,8 @@ window.STREET_DATA = {
           "energy": 6
         }
       },
-      "branches": []
+      "branches": [],
+      "slot": "both"
     },
     {
       "id": "join_foot",
@@ -5022,7 +6865,8 @@ window.STREET_DATA = {
         },
         "job": "foot"
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "join_hair",
@@ -5045,7 +6889,8 @@ window.STREET_DATA = {
         },
         "job": "hair"
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "move",
@@ -5070,7 +6915,8 @@ window.STREET_DATA = {
         },
         "move": true
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "indie_wechat",
@@ -5094,7 +6940,8 @@ window.STREET_DATA = {
         },
         "indie": 3
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "indie_account",
@@ -5119,7 +6966,8 @@ window.STREET_DATA = {
         },
         "indie": 4
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "indie_card_a",
@@ -5152,7 +7000,8 @@ window.STREET_DATA = {
         "indie": 5,
         "cardStyle": "新茶上市"
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "indie_card_b",
@@ -5185,7 +7034,8 @@ window.STREET_DATA = {
         "indie": 5,
         "cardStyle": "无上体验"
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "indie_card_c",
@@ -5218,7 +7068,8 @@ window.STREET_DATA = {
         "indie": 5,
         "cardStyle": "公主今日营业"
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "indie_content",
@@ -5246,7 +7097,76 @@ window.STREET_DATA = {
           "stream_started"
         ]
       },
-      "branches": []
+      "branches": [],
+      "slot": "main",
+      "textPool": [
+        {
+          "label": "阿杰 · 直播连线PK",
+          "conditions": [
+            {
+              "field": "flag:bro_met",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "seen:bro2",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "relation:bro",
+              "op": "gte",
+              "value": 5
+            }
+          ],
+          "chance": 45,
+          "maxUses": 2,
+          "key": "bro_pk",
+          "texts": [
+            "阿杰发来连麦邀请：「姐妹，听说你最近很红啊。」你说：「你先把美颜关了再说。」两边的弹幕笑成了一片。",
+            "阿杰说输了PK的人要在直播间念对方的自我介绍。你们念到一半，同时笑场。",
+            "你和阿杰连麦PK。弹幕争了半天，最后一致要求两个人一起下班。"
+          ]
+        },
+        {
+          "label": "成熟账号",
+          "conditions": [
+            {
+              "field": "fame",
+              "op": "gte",
+              "value": 26
+            }
+          ],
+          "texts": [
+            "粉丝催更的语气像在追一部连载剧。你发现自己已经有了固定的观众。",
+            "评论区出现了考古合集。你第一次希望互联网的记忆没有那么好。",
+            "有粉丝建议你成立工作室。你看了一眼自己兼任的所有岗位。"
+          ]
+        },
+        {
+          "label": "增长中",
+          "conditions": [
+            {
+              "field": "fame",
+              "op": "gte",
+              "value": 10
+            }
+          ],
+          "texts": [
+            "有人认真分析你这周的更新规律。你本人都没发现自己还有规律。",
+            "评论区有人说今天这条不如昨天。你把这句话默默记到了明天的选题里。"
+          ]
+        },
+        {
+          "label": "起步",
+          "conditions": [],
+          "texts": [
+            "有人发弹幕问你有没有团队。你说有，前台后台都是我。",
+            "你发完内容，自己先给自己点了个赞。",
+            "今天有三条评论，其中两条是在问地址的外卖骑手。"
+          ]
+        }
+      ]
     },
     {
       "id": "quit",
@@ -5269,7 +7189,8 @@ window.STREET_DATA = {
         },
         "job": "solo"
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "shiftprep",
@@ -5295,52 +7216,79 @@ window.STREET_DATA = {
           "briefed"
         ]
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "rest",
       "district": 1,
       "enabled": true,
-      "title": null,
-      "hint": null,
-      "flavor": null,
-      "exampleTitle": "睡到自然醒",
-      "exampleHint": "体力 +32",
+      "title": "睡一会儿",
+      "hint": "体力 +20",
+      "flavor": "睡觉也算给自己安排了时间。",
+      "exampleTitle": "睡一会儿",
+      "exampleHint": "体力 +20 · 精神 +8",
       "exampleFlavor": "早八不存在，晚八不能迟到。",
       "group": "日常",
       "conditions": [],
       "availability": "legacy",
-      "outcome": "legacy",
+      "outcome": "custom",
       "result": {
-        "text": "睡醒发现太阳已经准备下班。",
+        "text": "关掉手机，踏踏实实睡了几个小时。醒来还有自己的时间。",
         "e": {
-          "energy": 32
+          "energy": 20,
+          "mind": 8
         }
       },
-      "branches": []
+      "branches": [],
+      "slot": "both",
+      "textPool": [
+        {
+          "label": "日常轮换",
+          "conditions": [],
+          "texts": [
+            "关掉手机，踏踏实实睡了几个小时。醒来还有自己的时间。",
+            "你把闹钟往后拨了半个小时。醒来时那半个小时已经有了自己的续集。",
+            "外面还亮着。你第一次觉得这半天真正属于自己。"
+          ]
+        }
+      ]
     },
     {
       "id": "meal",
       "district": 1,
       "enabled": true,
       "title": null,
-      "hint": null,
+      "hint": "−¥28 · 体力 +30",
       "flavor": null,
       "exampleTitle": "吃猪脚饭，补一补",
-      "exampleHint": "−¥28 · 体力 +30",
+      "exampleHint": "−¥28 · 体力 +30 · 精神 +30",
       "exampleFlavor": "一碗猪脚饭，夜场有盼头。",
       "group": "日常",
       "conditions": [],
       "availability": "legacy",
-      "outcome": "legacy",
+      "outcome": "custom",
       "result": {
         "text": "老板给你多舀了一勺卤汁，今日唯一的无条件的爱。",
         "e": {
           "cash": -28,
-          "energy": 30
+          "energy": 30,
+          "mind": 30
         }
       },
-      "branches": []
+      "branches": [],
+      "slot": "both",
+      "textPool": [
+        {
+          "label": "日常轮换",
+          "conditions": [],
+          "texts": [
+            "老板给你多舀了一勺卤汁，今日唯一的无条件的爱。",
+            "猪脚饭的老板已经认出了你。你还没开口，他就开始找碗。",
+            "隔壁桌在谈年终奖。你认真地把猪脚饭吃完了。"
+          ]
+        }
+      ]
     },
     {
       "id": "power",
@@ -5364,7 +7312,19 @@ window.STREET_DATA = {
           "energy": -14
         }
       },
-      "branches": []
+      "branches": [],
+      "slot": "main",
+      "textPool": [
+        {
+          "label": "日常轮换",
+          "conditions": [],
+          "texts": [
+            "教练说你非常适合爆发式运动。",
+            "健身房镜子照得人很高大。你练完之后只想找一个坐着的地方。",
+            "今天教练说比上次进步了。你第一次听见有人夸你的力量。"
+          ]
+        }
+      ]
     },
     {
       "id": "look",
@@ -5388,31 +7348,73 @@ window.STREET_DATA = {
           "fame": 2
         }
       },
-      "branches": []
+      "branches": [],
+      "slot": "main",
+      "textPool": [
+        {
+          "label": "日常轮换",
+          "conditions": [],
+          "texts": [
+            "你挥手打车，司机以为你在示意航班起飞。",
+            "美甲师拍了照，说要放进客片合集。你今天突然拥有了作品集。",
+            "你在商场玻璃里看了一眼自己，觉得这笔钱至少花出了颜色。"
+          ]
+        }
+      ]
     },
     {
       "id": "network",
       "district": 1,
       "enabled": true,
       "title": null,
-      "hint": null,
+      "hint": "−¥35 · 名声 +4 · 体力 +8 · 姐妹好感 +1",
       "flavor": null,
       "exampleTitle": "姐妹局：喝茶吃瓜",
-      "exampleHint": "−¥35 · 名声 +4 · 体力 +8",
+      "exampleHint": "−¥35 · 名声 +4 · 体力 +8 · 精神 +20",
       "exampleFlavor": "这是一场非正式行业交流会。",
-      "group": "养成",
+      "group": "人物关系",
       "conditions": [],
       "availability": "legacy",
-      "outcome": "legacy",
+      "outcome": "custom",
       "result": {
         "text": "三杯奶茶，四个版本的同一桩八卦。",
         "e": {
           "cash": -35,
           "fame": 4,
-          "energy": 8
+          "energy": 8,
+          "mind": 20
+        },
+        "relations": {
+          "hong": 1,
+          "li": 1
         }
       },
-      "branches": []
+      "branches": [],
+      "slot": "both",
+      "textPool": [
+        {
+          "label": "第一次姐妹局 · 创业伏笔",
+          "conditions": [
+            {
+              "field": "actionCount:network",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "texts": [
+            "你和红姐、小丽聊到以后。红姐说：「咱们几个要是能自己做主，还用天天听领班念经？」小丽问谁来负责。红姐指了指你。"
+          ]
+        },
+        {
+          "label": "日常轮换",
+          "conditions": [],
+          "texts": [
+            "三杯奶茶，四个版本的同一桩八卦。",
+            "姐妹群里谈了一下午，最后只有奶茶店完成了业绩。",
+            "你们交换了近况。讲到工作时大家都叹气，讲到吃什么时突然有了精神。"
+          ]
+        }
+      ]
     },
     {
       "id": "tech",
@@ -5437,7 +7439,49 @@ window.STREET_DATA = {
           "energy": -8
         }
       },
-      "branches": []
+      "branches": [],
+      "slot": "main",
+      "textPool": [
+        {
+          "label": "终极返厂",
+          "conditions": [
+            {
+              "field": "tech",
+              "op": "gte",
+              "value": 5
+            }
+          ],
+          "texts": [
+            "前台说你是老熟客，随后拿起登记表认真核对你的名字。",
+            "你拿出第一次来店里拍的照片，老板看了半天，说变化确实很大。",
+            "老板把镜子转向你。你觉得每次更新都越来越难辨认版本。"
+          ]
+        },
+        {
+          "label": "进阶项目",
+          "conditions": [
+            {
+              "field": "tech",
+              "op": "gte",
+              "value": 2
+            }
+          ],
+          "texts": [
+            "你和医美店老板已经熟到不用自我介绍，只需要报项目名称。",
+            "老板说今天的方案强调自然。你回想了一下，上次他也是这么说的。",
+            "你看着术前术后的对比照片，第一次对「版本迭代」有了直观认识。"
+          ]
+        },
+        {
+          "label": "初次体验",
+          "conditions": [],
+          "texts": [
+            "老板递来镜子，说这叫原生感。",
+            "咨询师叫你宝贝，结账时叫你女士。",
+            "你看了很久的镜子，觉得今天最大的改变是银行卡余额。"
+          ]
+        }
+      ]
     },
     {
       "id": "stream",
@@ -5466,7 +7510,92 @@ window.STREET_DATA = {
         ],
         "indie": 1
       },
-      "branches": []
+      "branches": [],
+      "slot": "main",
+      "textPool": [
+        {
+          "label": "阿杰 · 直播连线PK",
+          "conditions": [
+            {
+              "field": "flag:bro_met",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "seen:bro2",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "relation:bro",
+              "op": "gte",
+              "value": 5
+            }
+          ],
+          "chance": 45,
+          "maxUses": 2,
+          "key": "bro_pk",
+          "texts": [
+            "阿杰发来连麦邀请：「姐妹，听说你最近很红啊。」你说：「你先把美颜关了再说。」两边的弹幕笑成了一片。",
+            "阿杰说输了PK的人要在直播间念对方的自我介绍。你们念到一半，同时笑场。",
+            "你和阿杰连麦PK。弹幕争了半天，最后一致要求两个人一起下班。"
+          ]
+        },
+        {
+          "label": "知名主播",
+          "conditions": [
+            {
+              "field": "fame",
+              "op": "gte",
+              "value": 26
+            }
+          ],
+          "texts": [
+            "直播间已经有粉丝开始考古了。他们把你第一天的录像称作珍贵早期影像。",
+            "今天有人发弹幕说自己是十年老粉。你算了算，自己开播还不到一个月。",
+            "你刚说今天想早点下播，弹幕已经替你开好了下一场的排班表。"
+          ]
+        },
+        {
+          "label": "小网红",
+          "conditions": [
+            {
+              "field": "fame",
+              "op": "gte",
+              "value": 15
+            }
+          ],
+          "texts": [
+            "有个新来的观众问你是谁。老粉们抢在你前面，把你的人生讲了一遍。",
+            "你还没坐稳，弹幕已经在刷你的口头禅。你觉得自己快可以申请商标了。",
+            "有人把你的表情做成了表情包。你第一次在网上遇见比本人更忙的自己。"
+          ]
+        },
+        {
+          "label": "小有名气",
+          "conditions": [
+            {
+              "field": "fame",
+              "op": "gte",
+              "value": 5
+            }
+          ],
+          "texts": [
+            "直播间终于有了管理。你仔细一看，是红姐。",
+            "有人进来打招呼，说昨天也在。你第一次觉得开播有了上班打卡以外的意义。",
+            "有个粉丝认真问你今天吃饭没有，评论区开始争论猪脚饭哪家好吃。"
+          ]
+        },
+        {
+          "label": "初代主播",
+          "conditions": [],
+          "texts": [
+            "直播间三个人，你、红姐，以及一个卖减肥药的机器人。",
+            "唯一的观众问你是不是卖衣服的。你说不是，他走了。",
+            "你说欢迎新来的宝宝。在线人数变成了零。你决定欢迎一下自己。"
+          ]
+        }
+      ]
     },
     {
       "id": "solo",
@@ -5496,7 +7625,19 @@ window.STREET_DATA = {
           "mind": 0
         }
       },
-      "branches": []
+      "branches": [],
+      "slot": "main",
+      "textPool": [
+        {
+          "label": "日常轮换",
+          "conditions": [],
+          "texts": [
+            "白天接了份日结零工。没有工牌，没有年终奖，好在今天的工钱今天到账。",
+            "今天的活结束时，手机准时收到了转账。你觉得这是劳动关系中最动人的时刻。",
+            "你没留下工牌，只留下了一个收款记录。今天的白班就这样过去了。"
+          ]
+        }
+      ]
     },
     {
       "id": "join_ktv",
@@ -5519,7 +7660,8 @@ window.STREET_DATA = {
         },
         "job": "ktv"
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "move",
@@ -5544,7 +7686,8 @@ window.STREET_DATA = {
         },
         "move": true
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "indie_wechat",
@@ -5568,7 +7711,8 @@ window.STREET_DATA = {
         },
         "indie": 3
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "indie_account",
@@ -5593,7 +7737,8 @@ window.STREET_DATA = {
         },
         "indie": 4
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "indie_card_a",
@@ -5626,7 +7771,8 @@ window.STREET_DATA = {
         "indie": 5,
         "cardStyle": "新茶上市"
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "indie_card_b",
@@ -5659,7 +7805,8 @@ window.STREET_DATA = {
         "indie": 5,
         "cardStyle": "无上体验"
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "indie_card_c",
@@ -5692,7 +7839,8 @@ window.STREET_DATA = {
         "indie": 5,
         "cardStyle": "公主今日营业"
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "indie_content",
@@ -5720,7 +7868,76 @@ window.STREET_DATA = {
           "stream_started"
         ]
       },
-      "branches": []
+      "branches": [],
+      "slot": "main",
+      "textPool": [
+        {
+          "label": "阿杰 · 直播连线PK",
+          "conditions": [
+            {
+              "field": "flag:bro_met",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "seen:bro2",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "relation:bro",
+              "op": "gte",
+              "value": 5
+            }
+          ],
+          "chance": 45,
+          "maxUses": 2,
+          "key": "bro_pk",
+          "texts": [
+            "阿杰发来连麦邀请：「姐妹，听说你最近很红啊。」你说：「你先把美颜关了再说。」两边的弹幕笑成了一片。",
+            "阿杰说输了PK的人要在直播间念对方的自我介绍。你们念到一半，同时笑场。",
+            "你和阿杰连麦PK。弹幕争了半天，最后一致要求两个人一起下班。"
+          ]
+        },
+        {
+          "label": "成熟账号",
+          "conditions": [
+            {
+              "field": "fame",
+              "op": "gte",
+              "value": 26
+            }
+          ],
+          "texts": [
+            "粉丝催更的语气像在追一部连载剧。你发现自己已经有了固定的观众。",
+            "评论区出现了考古合集。你第一次希望互联网的记忆没有那么好。",
+            "有粉丝建议你成立工作室。你看了一眼自己兼任的所有岗位。"
+          ]
+        },
+        {
+          "label": "增长中",
+          "conditions": [
+            {
+              "field": "fame",
+              "op": "gte",
+              "value": 10
+            }
+          ],
+          "texts": [
+            "有人认真分析你这周的更新规律。你本人都没发现自己还有规律。",
+            "评论区有人说今天这条不如昨天。你把这句话默默记到了明天的选题里。"
+          ]
+        },
+        {
+          "label": "起步",
+          "conditions": [],
+          "texts": [
+            "有人发弹幕问你有没有团队。你说有，前台后台都是我。",
+            "你发完内容，自己先给自己点了个赞。",
+            "今天有三条评论，其中两条是在问地址的外卖骑手。"
+          ]
+        }
+      ]
     },
     {
       "id": "quit",
@@ -5743,7 +7960,8 @@ window.STREET_DATA = {
         },
         "job": "solo"
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "shiftprep",
@@ -5769,52 +7987,79 @@ window.STREET_DATA = {
           "briefed"
         ]
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "rest",
       "district": 2,
       "enabled": true,
-      "title": null,
-      "hint": null,
-      "flavor": null,
-      "exampleTitle": "睡到自然醒",
-      "exampleHint": "体力 +32",
+      "title": "睡一会儿",
+      "hint": "体力 +20",
+      "flavor": "睡觉也算给自己安排了时间。",
+      "exampleTitle": "睡一会儿",
+      "exampleHint": "体力 +20 · 精神 +8",
       "exampleFlavor": "早八不存在，晚八不能迟到。",
       "group": "日常",
       "conditions": [],
       "availability": "legacy",
-      "outcome": "legacy",
+      "outcome": "custom",
       "result": {
-        "text": "睡醒发现太阳已经准备下班。",
+        "text": "关掉手机，踏踏实实睡了几个小时。醒来还有自己的时间。",
         "e": {
-          "energy": 32
+          "energy": 20,
+          "mind": 8
         }
       },
-      "branches": []
+      "branches": [],
+      "slot": "both",
+      "textPool": [
+        {
+          "label": "日常轮换",
+          "conditions": [],
+          "texts": [
+            "关掉手机，踏踏实实睡了几个小时。醒来还有自己的时间。",
+            "你睡醒后看了一眼手机，把工作群重新设成免打扰。",
+            "商场的音乐还在楼下循环播放。你在房间里听见了自己的呼吸。"
+          ]
+        }
+      ]
     },
     {
       "id": "meal",
       "district": 2,
       "enabled": true,
       "title": null,
-      "hint": null,
+      "hint": "−¥85 · 体力 +43",
       "flavor": null,
       "exampleTitle": "商场做个水疗",
-      "exampleHint": "−¥85 · 体力 +43",
+      "exampleHint": "−¥85 · 体力 +43 · 精神 +36",
       "exampleFlavor": "终于也轮到你在别人店里当顾客。",
       "group": "日常",
       "conditions": [],
       "availability": "legacy",
-      "outcome": "legacy",
+      "outcome": "custom",
       "result": {
         "text": "躺下的那一刻，你和资本达成短暂和解。",
         "e": {
           "cash": -85,
-          "energy": 43
+          "energy": 43,
+          "mind": 36
         }
       },
-      "branches": []
+      "branches": [],
+      "slot": "both",
+      "textPool": [
+        {
+          "label": "日常轮换",
+          "conditions": [],
+          "texts": [
+            "躺下的那一刻，你和资本达成短暂和解。",
+            "今天终于不用回复任何人的消息，只需要回答水温合不合适。",
+            "你看了一眼消费账单，决定至少把这份安静享受完。"
+          ]
+        }
+      ]
     },
     {
       "id": "power",
@@ -5838,7 +8083,19 @@ window.STREET_DATA = {
           "energy": -12
         }
       },
-      "branches": []
+      "branches": [],
+      "slot": "main",
+      "textPool": [
+        {
+          "label": "日常轮换",
+          "conditions": [],
+          "texts": [
+            "教练第一次见到做完深蹲还在骂领班的人。",
+            "你练完走出健身房，发现自己拎购物袋的姿势都变了。",
+            "私教说今天核心很稳。你希望存款也能这么稳。"
+          ]
+        }
+      ]
     },
     {
       "id": "look",
@@ -5862,58 +8119,102 @@ window.STREET_DATA = {
           "fame": 3
         }
       },
-      "branches": []
+      "branches": [],
+      "slot": "main",
+      "textPool": [
+        {
+          "label": "日常轮换",
+          "conditions": [],
+          "texts": [
+            "镜子里的你像终于从发工资的人变成发工资的人。",
+            "柜姐问你平时喜欢什么风格。你说喜欢看起来不用看价签的风格。",
+            "你拎着购物袋走出门店，短暂地获得了一种城市归属感。"
+          ]
+        }
+      ]
     },
     {
       "id": "host",
       "district": 2,
       "enabled": true,
       "title": null,
-      "hint": null,
+      "hint": "−¥220 · 体力 +20 · 名声 +2",
       "flavor": null,
       "exampleTitle": "逛牛郎店：公主请消费",
-      "exampleHint": "−¥220 · 体力 +20 · 名声 +2",
+      "exampleHint": "−¥220 · 体力 +20 · 名声 +2 · 精神 +45",
       "exampleFlavor": "角色互换。今天你是尊贵的甲方。",
       "group": "消费",
       "conditions": [],
       "availability": "legacy",
-      "outcome": "legacy",
+      "outcome": "custom",
       "result": {
         "text": "少爷叫你宝宝，你只想问有没有满减。",
         "e": {
           "cash": -220,
           "energy": 20,
-          "fame": 2
+          "fame": 2,
+          "mind": 45
         },
         "flags": [
           "host_visit"
         ]
       },
-      "branches": []
+      "branches": [],
+      "slot": "both"
     },
     {
       "id": "network",
       "district": 2,
       "enabled": true,
       "title": null,
-      "hint": null,
+      "hint": "−¥60 · 名声 +5 · 体力 +10 · 姐妹好感 +1",
       "flavor": null,
       "exampleTitle": "去商场姐妹局",
-      "exampleHint": "−¥60 · 名声 +5 · 体力 +10",
+      "exampleHint": "−¥60 · 名声 +5 · 体力 +10 · 精神 +20",
       "exampleFlavor": "合影九张，实际消费两杯柠檬水。",
-      "group": "养成",
+      "group": "人物关系",
       "conditions": [],
       "availability": "legacy",
-      "outcome": "legacy",
+      "outcome": "custom",
       "result": {
         "text": "你们的朋友圈看起来已经实现财务自由。",
         "e": {
           "cash": -60,
           "fame": 5,
-          "energy": 10
+          "energy": 10,
+          "mind": 20
+        },
+        "relations": {
+          "hong": 1,
+          "li": 1
         }
       },
-      "branches": []
+      "branches": [],
+      "slot": "both",
+      "textPool": [
+        {
+          "label": "第一次姐妹局 · 创业伏笔",
+          "conditions": [
+            {
+              "field": "actionCount:network",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "texts": [
+            "你和红姐、小丽聊到以后。红姐说：「咱们几个要是能自己做主，还用天天听领班念经？」小丽问谁来负责。红姐指了指你。"
+          ]
+        },
+        {
+          "label": "日常轮换",
+          "conditions": [],
+          "texts": [
+            "你们的朋友圈看起来已经实现财务自由。",
+            "有人拍照有人修图，等发完朋友圈，商场都快关门了。",
+            "你们认真讨论了最近的生活，最后决定下次换一家甜品店。"
+          ]
+        }
+      ]
     },
     {
       "id": "tech",
@@ -5938,7 +8239,49 @@ window.STREET_DATA = {
           "energy": -8
         }
       },
-      "branches": []
+      "branches": [],
+      "slot": "main",
+      "textPool": [
+        {
+          "label": "终极返厂",
+          "conditions": [
+            {
+              "field": "tech",
+              "op": "gte",
+              "value": 5
+            }
+          ],
+          "texts": [
+            "前台说你是老熟客，随后拿起登记表认真核对你的名字。",
+            "你拿出第一次来店里拍的照片，老板看了半天，说变化确实很大。",
+            "老板把镜子转向你。你觉得每次更新都越来越难辨认版本。"
+          ]
+        },
+        {
+          "label": "进阶项目",
+          "conditions": [
+            {
+              "field": "tech",
+              "op": "gte",
+              "value": 2
+            }
+          ],
+          "texts": [
+            "你和医美店老板已经熟到不用自我介绍，只需要报项目名称。",
+            "老板说今天的方案强调自然。你回想了一下，上次他也是这么说的。",
+            "你看着术前术后的对比照片，第一次对「版本迭代」有了直观认识。"
+          ]
+        },
+        {
+          "label": "初次体验",
+          "conditions": [],
+          "texts": [
+            "老板递来镜子，说这叫原生感。",
+            "咨询师叫你宝贝，结账时叫你女士。",
+            "你看了很久的镜子，觉得今天最大的改变是银行卡余额。"
+          ]
+        }
+      ]
     },
     {
       "id": "stream",
@@ -5967,7 +8310,92 @@ window.STREET_DATA = {
         ],
         "indie": 1
       },
-      "branches": []
+      "branches": [],
+      "slot": "main",
+      "textPool": [
+        {
+          "label": "阿杰 · 直播连线PK",
+          "conditions": [
+            {
+              "field": "flag:bro_met",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "seen:bro2",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "relation:bro",
+              "op": "gte",
+              "value": 5
+            }
+          ],
+          "chance": 45,
+          "maxUses": 2,
+          "key": "bro_pk",
+          "texts": [
+            "阿杰发来连麦邀请：「姐妹，听说你最近很红啊。」你说：「你先把美颜关了再说。」两边的弹幕笑成了一片。",
+            "阿杰说输了PK的人要在直播间念对方的自我介绍。你们念到一半，同时笑场。",
+            "你和阿杰连麦PK。弹幕争了半天，最后一致要求两个人一起下班。"
+          ]
+        },
+        {
+          "label": "知名主播",
+          "conditions": [
+            {
+              "field": "fame",
+              "op": "gte",
+              "value": 26
+            }
+          ],
+          "texts": [
+            "直播间已经有粉丝开始考古了。他们把你第一天的录像称作珍贵早期影像。",
+            "今天有人发弹幕说自己是十年老粉。你算了算，自己开播还不到一个月。",
+            "你刚说今天想早点下播，弹幕已经替你开好了下一场的排班表。"
+          ]
+        },
+        {
+          "label": "小网红",
+          "conditions": [
+            {
+              "field": "fame",
+              "op": "gte",
+              "value": 15
+            }
+          ],
+          "texts": [
+            "有个新来的观众问你是谁。老粉们抢在你前面，把你的人生讲了一遍。",
+            "你还没坐稳，弹幕已经在刷你的口头禅。你觉得自己快可以申请商标了。",
+            "有人把你的表情做成了表情包。你第一次在网上遇见比本人更忙的自己。"
+          ]
+        },
+        {
+          "label": "小有名气",
+          "conditions": [
+            {
+              "field": "fame",
+              "op": "gte",
+              "value": 5
+            }
+          ],
+          "texts": [
+            "直播间终于有了管理。你仔细一看，是红姐。",
+            "有人进来打招呼，说昨天也在。你第一次觉得开播有了上班打卡以外的意义。",
+            "有个粉丝认真问你今天吃饭没有，评论区开始争论猪脚饭哪家好吃。"
+          ]
+        },
+        {
+          "label": "初代主播",
+          "conditions": [],
+          "texts": [
+            "直播间三个人，你、红姐，以及一个卖减肥药的机器人。",
+            "唯一的观众问你是不是卖衣服的。你说不是，他走了。",
+            "你说欢迎新来的宝宝。在线人数变成了零。你决定欢迎一下自己。"
+          ]
+        }
+      ]
     },
     {
       "id": "solo",
@@ -5997,7 +8425,19 @@ window.STREET_DATA = {
           "mind": 0
         }
       },
-      "branches": []
+      "branches": [],
+      "slot": "main",
+      "textPool": [
+        {
+          "label": "日常轮换",
+          "conditions": [],
+          "texts": [
+            "白天接了份日结零工。没有工牌，没有年终奖，好在今天的工钱今天到账。",
+            "今天的活结束时，手机准时收到了转账。你觉得这是劳动关系中最动人的时刻。",
+            "你没留下工牌，只留下了一个收款记录。今天的白班就这样过去了。"
+          ]
+        }
+      ]
     },
     {
       "id": "join_club",
@@ -6020,7 +8460,8 @@ window.STREET_DATA = {
         },
         "job": "club"
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "join_biz",
@@ -6043,7 +8484,8 @@ window.STREET_DATA = {
         },
         "job": "biz"
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "indie_wechat",
@@ -6067,7 +8509,8 @@ window.STREET_DATA = {
         },
         "indie": 3
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "indie_account",
@@ -6092,7 +8535,8 @@ window.STREET_DATA = {
         },
         "indie": 4
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "indie_card_a",
@@ -6125,7 +8569,8 @@ window.STREET_DATA = {
         "indie": 5,
         "cardStyle": "新茶上市"
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "indie_card_b",
@@ -6158,7 +8603,8 @@ window.STREET_DATA = {
         "indie": 5,
         "cardStyle": "无上体验"
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "indie_card_c",
@@ -6191,7 +8637,8 @@ window.STREET_DATA = {
         "indie": 5,
         "cardStyle": "公主今日营业"
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "indie_content",
@@ -6219,7 +8666,76 @@ window.STREET_DATA = {
           "stream_started"
         ]
       },
-      "branches": []
+      "branches": [],
+      "slot": "main",
+      "textPool": [
+        {
+          "label": "阿杰 · 直播连线PK",
+          "conditions": [
+            {
+              "field": "flag:bro_met",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "seen:bro2",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "relation:bro",
+              "op": "gte",
+              "value": 5
+            }
+          ],
+          "chance": 45,
+          "maxUses": 2,
+          "key": "bro_pk",
+          "texts": [
+            "阿杰发来连麦邀请：「姐妹，听说你最近很红啊。」你说：「你先把美颜关了再说。」两边的弹幕笑成了一片。",
+            "阿杰说输了PK的人要在直播间念对方的自我介绍。你们念到一半，同时笑场。",
+            "你和阿杰连麦PK。弹幕争了半天，最后一致要求两个人一起下班。"
+          ]
+        },
+        {
+          "label": "成熟账号",
+          "conditions": [
+            {
+              "field": "fame",
+              "op": "gte",
+              "value": 26
+            }
+          ],
+          "texts": [
+            "粉丝催更的语气像在追一部连载剧。你发现自己已经有了固定的观众。",
+            "评论区出现了考古合集。你第一次希望互联网的记忆没有那么好。",
+            "有粉丝建议你成立工作室。你看了一眼自己兼任的所有岗位。"
+          ]
+        },
+        {
+          "label": "增长中",
+          "conditions": [
+            {
+              "field": "fame",
+              "op": "gte",
+              "value": 10
+            }
+          ],
+          "texts": [
+            "有人认真分析你这周的更新规律。你本人都没发现自己还有规律。",
+            "评论区有人说今天这条不如昨天。你把这句话默默记到了明天的选题里。"
+          ]
+        },
+        {
+          "label": "起步",
+          "conditions": [],
+          "texts": [
+            "有人发弹幕问你有没有团队。你说有，前台后台都是我。",
+            "你发完内容，自己先给自己点了个赞。",
+            "今天有三条评论，其中两条是在问地址的外卖骑手。"
+          ]
+        }
+      ]
     },
     {
       "id": "quit",
@@ -6242,7 +8758,8 @@ window.STREET_DATA = {
         },
         "job": "solo"
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "shiftprep",
@@ -6268,16 +8785,17 @@ window.STREET_DATA = {
           "briefed"
         ]
       },
-      "branches": []
+      "branches": [],
+      "slot": "main"
     },
     {
       "id": "gray_date",
       "district": 2,
       "enabled": true,
-      "title": null,
+      "title": "灰灰男：一起吃饭",
       "hint": null,
-      "flavor": null,
-      "exampleTitle": "灰灰男：下班吃宵夜",
+      "flavor": "他开玩笑说别人上班打工，他上班打人。\n你听不懂。",
+      "exampleTitle": "灰灰男：一起吃饭",
       "exampleHint": "−¥50 · 好感 +2 · 体力 +12",
       "exampleFlavor": "他说他不打工，工作打他。",
       "group": "人物关系",
@@ -6292,14 +8810,803 @@ window.STREET_DATA = {
         },
         "gray": 2
       },
-      "branches": []
+      "branches": [
+        {
+          "conditions": [
+            {
+              "field": "flag:gray_account_request",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:gray_account_agreed",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "activeAccounts",
+              "op": "gt",
+              "value": 0
+            }
+          ],
+          "result": {
+            "text": "你问灰灰男今天有没有空。\n一个红色的感叹号出现在消息旁边。\n你又发了一条。\n还是红色的感叹号。",
+            "e": {
+              "mind": -15
+            },
+            "flags": [
+              "gray_declined",
+              "gray_blocked"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:gray_account_request",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:gray_account_agreed",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "activeAccounts",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "result": {
+            "text": "他如约而至。你告诉他，那些账号已经关掉了。\n他看了一眼手机，把手机扣在桌上。\n「那以后就好好过日子吧。」",
+            "e": {
+              "cash": -50,
+              "energy": 12,
+              "mind": 5
+            },
+            "gray": 2,
+            "flags": [
+              "gray_account_agreed"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "actionCount:gray_date",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "field": "flag:gray_account_request",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "liveAccountActive",
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "field": "anonAccountActive",
+              "op": "eq",
+              "value": 1
+            }
+          ],
+          "result": {
+            "text": "吃饭时，你拿出手机。他伸手挡了一下镜头。\n「别拍我。」\n过了一会儿，他问起你的直播账号和匿名账号。\n「你要是想跟我好好处下去，就关掉吧。我的工作不太方便。」\n他没有再解释。你看着手机，一时没说话。",
+            "e": {
+              "cash": -50,
+              "energy": 12,
+              "mind": 5
+            },
+            "gray": 2,
+            "flags": [
+              "gray_account_request"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "actionCount:gray_date",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "field": "flag:gray_account_request",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "liveAccountActive",
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "field": "anonAccountActive",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "result": {
+            "text": "吃饭时，你拿出手机。他伸手挡了一下镜头。\n「别拍我。」\n过了一会儿，他问起你的直播账号。\n「你要是想跟我好好处下去，就关掉吧。我的工作不太方便。」\n他没有再解释。你看着手机，一时没说话。",
+            "e": {
+              "cash": -50,
+              "energy": 12,
+              "mind": 5
+            },
+            "gray": 2,
+            "flags": [
+              "gray_account_request"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "actionCount:gray_date",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "field": "flag:gray_account_request",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "liveAccountActive",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "anonAccountActive",
+              "op": "eq",
+              "value": 1
+            }
+          ],
+          "result": {
+            "text": "吃饭时，你拿出手机。他伸手挡了一下镜头。\n「别拍我。」\n过了一会儿，他问起你的匿名账号。\n「你要是想跟我好好处下去，就关掉吧。我的工作不太方便。」\n他没有再解释。你看着手机，一时没说话。",
+            "e": {
+              "cash": -50,
+              "energy": 12,
+              "mind": 5
+            },
+            "gray": 2,
+            "flags": [
+              "gray_account_request"
+            ]
+          }
+        }
+      ],
+      "slot": "both",
+      "textPool": [
+        {
+          "label": "魅力高·微妙伏笔",
+          "conditions": [
+            {
+              "field": "charm",
+              "op": "gte",
+              "value": 28
+            },
+            {
+              "field": "relation:gray",
+              "op": "gte",
+              "value": 4
+            }
+          ],
+          "texts": [
+            "灰灰男看着你，忽然说你比刚认识的时候更像另一个人。你问是褒义还是贬义，他说是本事。",
+            "他接完电话回来，问你有没有想过出远门。你说先吃饭。"
+          ]
+        },
+        {
+          "label": "熟悉",
+          "conditions": [
+            {
+              "field": "relation:gray",
+              "op": "gte",
+              "value": 6
+            }
+          ],
+          "texts": [
+            "他让你帮忙给猫挑个名字。你终于在这顿饭里遇到了一件可以在电话里说的事。",
+            "他说自己最近可能要出差。你问什么时候回来，他说到时候告诉你。",
+            "你们坐了很久，今天他居然没接电话。你觉得这比鲜花更稀有。"
+          ]
+        },
+        {
+          "label": "相处渐深",
+          "conditions": [
+            {
+              "field": "relation:gray",
+              "op": "gte",
+              "value": 4
+            }
+          ],
+          "texts": [
+            "他问你最近工作怎么样。你吐槽领班，他听得非常认真，却没提供任何职业建议。",
+            "他讲了一件以前的事，讲到一半又改口说算了。你把剩下的菜吃完了。"
+          ]
+        },
+        {
+          "label": "初识",
+          "conditions": [],
+          "texts": [
+            "你们吃了顿饭。他接了三个电话，每个电话的开头都是「这事不能在电话里说」。",
+            "他给你看了张猫的照片。你发现这个人唯一能公开的生活可能就是猫。",
+            "结账前他问你下次想吃什么。你说看自己下次发不发工资。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gray_date",
+      "district": 0,
+      "enabled": true,
+      "title": "灰灰男：一起吃饭",
+      "hint": null,
+      "flavor": "他说吃麻辣烫没什么不好的。",
+      "exampleTitle": "灰灰男：一起吃饭",
+      "exampleHint": "−¥50 · 好感 +2 · 体力 +12",
+      "exampleFlavor": "他说他不打工，工作打他。",
+      "group": "人物关系",
+      "conditions": [],
+      "availability": "legacy",
+      "outcome": "legacy",
+      "result": {
+        "text": "你们吃完烧烤。他接了三个电话，每个电话的开头都是「这事不能在电话里说」。",
+        "e": {
+          "cash": -50,
+          "energy": 12
+        },
+        "gray": 2
+      },
+      "branches": [
+        {
+          "conditions": [
+            {
+              "field": "flag:gray_account_request",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:gray_account_agreed",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "activeAccounts",
+              "op": "gt",
+              "value": 0
+            }
+          ],
+          "result": {
+            "text": "你问灰灰男今天有没有空。\n一个红色的感叹号出现在消息旁边。\n你又发了一条。\n还是红色的感叹号。",
+            "e": {
+              "mind": -15
+            },
+            "flags": [
+              "gray_declined",
+              "gray_blocked"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:gray_account_request",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:gray_account_agreed",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "activeAccounts",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "result": {
+            "text": "他如约而至。你告诉他，那些账号已经关掉了。\n他看了一眼手机，把手机扣在桌上。\n「那以后就好好过日子吧。」",
+            "e": {
+              "cash": -50,
+              "energy": 12,
+              "mind": 5
+            },
+            "gray": 2,
+            "flags": [
+              "gray_account_agreed"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "actionCount:gray_date",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "field": "flag:gray_account_request",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "liveAccountActive",
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "field": "anonAccountActive",
+              "op": "eq",
+              "value": 1
+            }
+          ],
+          "result": {
+            "text": "吃饭时，你拿出手机。他伸手挡了一下镜头。\n「别拍我。」\n过了一会儿，他问起你的直播账号和匿名账号。\n「你要是想跟我好好处下去，就关掉吧。我的工作不太方便。」\n他没有再解释。你看着手机，一时没说话。",
+            "e": {
+              "cash": -50,
+              "energy": 12,
+              "mind": 5
+            },
+            "gray": 2,
+            "flags": [
+              "gray_account_request"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "actionCount:gray_date",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "field": "flag:gray_account_request",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "liveAccountActive",
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "field": "anonAccountActive",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "result": {
+            "text": "吃饭时，你拿出手机。他伸手挡了一下镜头。\n「别拍我。」\n过了一会儿，他问起你的直播账号。\n「你要是想跟我好好处下去，就关掉吧。我的工作不太方便。」\n他没有再解释。你看着手机，一时没说话。",
+            "e": {
+              "cash": -50,
+              "energy": 12,
+              "mind": 5
+            },
+            "gray": 2,
+            "flags": [
+              "gray_account_request"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "actionCount:gray_date",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "field": "flag:gray_account_request",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "liveAccountActive",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "anonAccountActive",
+              "op": "eq",
+              "value": 1
+            }
+          ],
+          "result": {
+            "text": "吃饭时，你拿出手机。他伸手挡了一下镜头。\n「别拍我。」\n过了一会儿，他问起你的匿名账号。\n「你要是想跟我好好处下去，就关掉吧。我的工作不太方便。」\n他没有再解释。你看着手机，一时没说话。",
+            "e": {
+              "cash": -50,
+              "energy": 12,
+              "mind": 5
+            },
+            "gray": 2,
+            "flags": [
+              "gray_account_request"
+            ]
+          }
+        }
+      ],
+      "slot": "both",
+      "textPool": [
+        {
+          "label": "魅力高·微妙伏笔",
+          "conditions": [
+            {
+              "field": "charm",
+              "op": "gte",
+              "value": 28
+            },
+            {
+              "field": "relation:gray",
+              "op": "gte",
+              "value": 4
+            }
+          ],
+          "texts": [
+            "灰灰男看着你，忽然说你比刚认识的时候更像另一个人。你问是褒义还是贬义，他说是本事。",
+            "他接完电话回来，问你有没有想过出远门。你说先吃饭。"
+          ]
+        },
+        {
+          "label": "熟悉",
+          "conditions": [
+            {
+              "field": "relation:gray",
+              "op": "gte",
+              "value": 6
+            }
+          ],
+          "texts": [
+            "他让你帮忙给猫挑个名字。你终于在这顿饭里遇到了一件可以在电话里说的事。",
+            "他说自己最近可能要出差。你问什么时候回来，他说到时候告诉你。",
+            "你们坐了很久，今天他居然没接电话。你觉得这比鲜花更稀有。"
+          ]
+        },
+        {
+          "label": "相处渐深",
+          "conditions": [
+            {
+              "field": "relation:gray",
+              "op": "gte",
+              "value": 4
+            }
+          ],
+          "texts": [
+            "他问你最近工作怎么样。你吐槽领班，他听得非常认真，却没提供任何职业建议。",
+            "他讲了一件以前的事，讲到一半又改口说算了。你把剩下的菜吃完了。"
+          ]
+        },
+        {
+          "label": "初识",
+          "conditions": [],
+          "texts": [
+            "你们吃了顿饭。他接了三个电话，每个电话的开头都是「这事不能在电话里说」。",
+            "他给你看了张猫的照片。你发现这个人唯一能公开的生活可能就是猫。",
+            "结账前他问你下次想吃什么。你说看自己下次发不发工资。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gray_date",
+      "district": 1,
+      "enabled": true,
+      "title": "灰灰男：一起吃饭",
+      "hint": null,
+      "flavor": "他也是偶尔才有机会回国，主要是为了见你",
+      "exampleTitle": "灰灰男：一起吃饭",
+      "exampleHint": "−¥50 · 好感 +2 · 体力 +12",
+      "exampleFlavor": "他说他不打工，工作打他。",
+      "group": "人物关系",
+      "conditions": [],
+      "availability": "legacy",
+      "outcome": "legacy",
+      "result": {
+        "text": "你们吃完烧烤。他接了三个电话，每个电话的开头都是「这事不能在电话里说」。",
+        "e": {
+          "cash": -50,
+          "energy": 12
+        },
+        "gray": 2
+      },
+      "branches": [
+        {
+          "conditions": [
+            {
+              "field": "flag:gray_account_request",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:gray_account_agreed",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "activeAccounts",
+              "op": "gt",
+              "value": 0
+            }
+          ],
+          "result": {
+            "text": "你问灰灰男今天有没有空。\n一个红色的感叹号出现在消息旁边。\n你又发了一条。\n还是红色的感叹号。",
+            "e": {
+              "mind": -15
+            },
+            "flags": [
+              "gray_declined",
+              "gray_blocked"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:gray_account_request",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:gray_account_agreed",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "activeAccounts",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "result": {
+            "text": "他如约而至。你告诉他，那些账号已经关掉了。\n他看了一眼手机，把手机扣在桌上。\n「那以后就好好过日子吧。」",
+            "e": {
+              "cash": -50,
+              "energy": 12,
+              "mind": 5
+            },
+            "gray": 2,
+            "flags": [
+              "gray_account_agreed"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "actionCount:gray_date",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "field": "flag:gray_account_request",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "liveAccountActive",
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "field": "anonAccountActive",
+              "op": "eq",
+              "value": 1
+            }
+          ],
+          "result": {
+            "text": "吃饭时，你拿出手机。他伸手挡了一下镜头。\n「别拍我。」\n过了一会儿，他问起你的直播账号和匿名账号。\n「你要是想跟我好好处下去，就关掉吧。我的工作不太方便。」\n他没有再解释。你看着手机，一时没说话。",
+            "e": {
+              "cash": -50,
+              "energy": 12,
+              "mind": 5
+            },
+            "gray": 2,
+            "flags": [
+              "gray_account_request"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "actionCount:gray_date",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "field": "flag:gray_account_request",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "liveAccountActive",
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "field": "anonAccountActive",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "result": {
+            "text": "吃饭时，你拿出手机。他伸手挡了一下镜头。\n「别拍我。」\n过了一会儿，他问起你的直播账号。\n「你要是想跟我好好处下去，就关掉吧。我的工作不太方便。」\n他没有再解释。你看着手机，一时没说话。",
+            "e": {
+              "cash": -50,
+              "energy": 12,
+              "mind": 5
+            },
+            "gray": 2,
+            "flags": [
+              "gray_account_request"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "actionCount:gray_date",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "field": "flag:gray_account_request",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "field": "liveAccountActive",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "field": "anonAccountActive",
+              "op": "eq",
+              "value": 1
+            }
+          ],
+          "result": {
+            "text": "吃饭时，你拿出手机。他伸手挡了一下镜头。\n「别拍我。」\n过了一会儿，他问起你的匿名账号。\n「你要是想跟我好好处下去，就关掉吧。我的工作不太方便。」\n他没有再解释。你看着手机，一时没说话。",
+            "e": {
+              "cash": -50,
+              "energy": 12,
+              "mind": 5
+            },
+            "gray": 2,
+            "flags": [
+              "gray_account_request"
+            ]
+          }
+        }
+      ],
+      "slot": "both",
+      "textPool": [
+        {
+          "label": "魅力高·微妙伏笔",
+          "conditions": [
+            {
+              "field": "charm",
+              "op": "gte",
+              "value": 28
+            },
+            {
+              "field": "relation:gray",
+              "op": "gte",
+              "value": 4
+            }
+          ],
+          "texts": [
+            "灰灰男看着你，忽然说你比刚认识的时候更像另一个人。你问是褒义还是贬义，他说是本事。",
+            "他接完电话回来，问你有没有想过出远门。你说先吃饭。"
+          ]
+        },
+        {
+          "label": "熟悉",
+          "conditions": [
+            {
+              "field": "relation:gray",
+              "op": "gte",
+              "value": 6
+            }
+          ],
+          "texts": [
+            "他让你帮忙给猫挑个名字。你终于在这顿饭里遇到了一件可以在电话里说的事。",
+            "他说自己最近可能要出差。你问什么时候回来，他说到时候告诉你。",
+            "你们坐了很久，今天他居然没接电话。你觉得这比鲜花更稀有。"
+          ]
+        },
+        {
+          "label": "相处渐深",
+          "conditions": [
+            {
+              "field": "relation:gray",
+              "op": "gte",
+              "value": 4
+            }
+          ],
+          "texts": [
+            "他问你最近工作怎么样。你吐槽领班，他听得非常认真，却没提供任何职业建议。",
+            "他讲了一件以前的事，讲到一半又改口说算了。你把剩下的菜吃完了。"
+          ]
+        },
+        {
+          "label": "初识",
+          "conditions": [],
+          "texts": [
+            "你们吃了顿饭。他接了三个电话，每个电话的开头都是「这事不能在电话里说」。",
+            "他给你看了张猫的照片。你发现这个人唯一能公开的生活可能就是猫。",
+            "结账前他问你下次想吃什么。你说看自己下次发不发工资。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "district": 0,
+      "enabled": true,
+      "title": "姐妹局：街口喝奶茶",
+      "hint": "−¥20 · 名声 +1 · 体力 +5 · 姐妹好感 +1",
+      "flavor": "红姐和小丽都在。",
+      "exampleTitle": "姐妹局：街口喝奶茶",
+      "exampleHint": "−¥20 · 名声 +1 · 体力 +5 · 精神 +10",
+      "exampleFlavor": "聊聊各自的生活。",
+      "group": "人物关系",
+      "conditions": [],
+      "availability": "legacy",
+      "outcome": "custom",
+      "result": {
+        "text": "红姐、小丽和你凑在一张小桌边，聊了半天房租。",
+        "e": {
+          "cash": -20,
+          "fame": 1,
+          "energy": 5,
+          "mind": 10
+        },
+        "relations": {
+          "hong": 1,
+          "li": 1
+        }
+      },
+      "branches": [],
+      "slot": "both",
+      "textPool": [
+        {
+          "label": "第一次姐妹局 · 创业伏笔",
+          "conditions": [
+            {
+              "field": "actionCount:network",
+              "op": "eq",
+              "value": 0
+            }
+          ],
+          "texts": [
+            "你和红姐、小丽聊到以后。红姐说：「咱们几个要是能自己做主，还用天天听领班念经？」小丽问谁来负责。红姐指了指你。"
+          ]
+        },
+        {
+          "label": "村口姐妹局",
+          "conditions": [],
+          "texts": [
+            "红姐和小丽一人一杯奶茶。你们研究了半天，最后决定还是自己当老板比较好。",
+            "你帮两人调停了一场关于哪家粉店好吃的争论。小丽说你适合当主持人。",
+            "红姐带了一包瓜子。你们从上班聊到以后要做什么，三个人都没有标准答案。"
+          ]
+        }
+      ]
     }
   ],
   "customActions": [
     {
       "id": "fan_date",
       "title": "榜一大哥：见个面",
-      "hint": "好感 +2 · 体力 −6 · 精神 +4",
+      "hint": "−¥35 · 好感 +2（上限10） · 体力 −8",
       "flavor": "他终于不需要先充值再讲话了。",
       "group": "人物关系",
       "enabled": true,
@@ -6313,18 +9620,18 @@ window.STREET_DATA = {
           "field": "flag:fan_declined",
           "op": "eq",
           "value": false
-        },
-        {
-          "field": "relation:fan",
-          "op": "lt",
-          "value": 8
         }
       ],
       "conditions": [
         {
           "field": "energy",
           "op": "gte",
-          "value": 6
+          "value": 8
+        },
+        {
+          "field": "cash",
+          "op": "gte",
+          "value": 35
         }
       ],
       "availability": "custom",
@@ -6332,14 +9639,395 @@ window.STREET_DATA = {
       "result": {
         "text": "你们聊了会儿天。他说你本人和直播间里不太一样。你说当然，直播间有美颜。",
         "e": {
-          "energy": -6,
+          "cash": -35,
+          "energy": -8,
           "mind": 4
         },
         "relations": {
           "fan": 2
         }
       },
+      "branches": [],
+      "slot": "both",
+      "textPool": [
+        {
+          "label": "家庭风波之后",
+          "conditions": [
+            {
+              "field": "flag:fan_family_resolved",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "他问你最近睡得好不好。你本来想说挺好，又觉得没必要替他把话说完。",
+            "你们坐在一起。他讲自己最近很忙，你看了一眼他反扣在桌上的手机。",
+            "他叫你别想太多。你心想，这句话如果能恢复精神值就好了。"
+          ]
+        },
+        {
+          "label": "得知已婚之后",
+          "conditions": [
+            {
+              "field": "flag:fan_family_continue",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你们约在一家饭店。他把电话静音了，你注意到了，但是没有问。",
+            "他照常给你点了喜欢的菜。你第一次没觉得这算特别的待遇。"
+          ]
+        },
+        {
+          "label": "非常熟悉",
+          "conditions": [
+            {
+              "field": "relation:fan",
+              "op": "gte",
+              "value": 9
+            }
+          ],
+          "texts": [
+            "他现在已经不问你什么时候下播，而是问你什么时候下班。",
+            "他把你常点的菜提前点好了。你甚至不需要再看菜单。",
+            "你们聊到很晚。他最后问你明天想干什么。你说先睡个好觉。"
+          ]
+        },
+        {
+          "label": "暧昧",
+          "conditions": [
+            {
+              "field": "relation:fan",
+              "op": "gte",
+              "value": 7
+            }
+          ],
+          "texts": [
+            "吃饭时，他很自然地记住了你不爱吃的东西。",
+            "他给你讲起年轻时候的事。你发现这个金色昵称也有一些不好意思说的话。",
+            "他开始用语音而不是弹幕跟你说晚安。"
+          ]
+        },
+        {
+          "label": "逐渐熟悉",
+          "conditions": [
+            {
+              "field": "relation:fan",
+              "op": "gte",
+              "value": 5
+            }
+          ],
+          "texts": [
+            "你终于知道了他的真名，但还是习惯叫他榜一大哥。",
+            "今天你们没有聊直播间的数据，只聊了附近哪家店难吃。",
+            "他说自己很少跟别人说这些事。你笑了笑，没有接话。"
+          ]
+        },
+        {
+          "label": "初识",
+          "conditions": [],
+          "texts": [
+            "你们聊了会儿天。他说你本人和直播间里不太一样。你说当然，直播间有美颜。",
+            "他刚见到你就说起你昨天直播讲的笑话。你本人已经不记得了。",
+            "他对着菜单研究半天，最后还是问你想吃什么。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "walk_free",
+      "title": "逛街不买",
+      "hint": "免费 · 体力 −3",
+      "flavor": "逛街的成本也可以是零。",
+      "group": "日常",
+      "slot": "both",
+      "enabled": true,
+      "showConditions": [
+        {
+          "field": "district",
+          "op": "gte",
+          "value": 1
+        }
+      ],
+      "conditions": [],
+      "availability": "custom",
+      "outcome": "custom",
+      "result": {
+        "text": "你在商场和街边随便走走。路过喜欢的橱窗，没有扫码，也没有付款。",
+        "e": {
+          "energy": -3,
+          "mind": 14
+        }
+      },
+      "branches": [],
+      "textPool": [
+        {
+          "label": "日常轮换",
+          "conditions": [],
+          "texts": [
+            "你在商场和街边随便走走。路过喜欢的橱窗，没有扫码，也没有付款。",
+            "你看了三家店，试了两副眼镜，今天成功花掉了零元。",
+            "商场的空调比出租屋舒服。你坐了一会儿，决定不为这件事买单。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anon_open",
+      "title": "开通匿名账号",
+      "hint": "体力 −8",
+      "flavor": "与日常直播独立；不增加普通网络人气。",
+      "group": "个体成长",
+      "slot": "main",
+      "enabled": true,
+      "showConditions": [
+        {
+          "field": "flag:anon_invited",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:anon_opened",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "flag:anon_closed",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "conditions": [
+        {
+          "field": "energy",
+          "op": "gte",
+          "value": 8
+        }
+      ],
+      "availability": "custom",
+      "outcome": "custom",
+      "result": {
+        "text": "你给这个新身份起了一个名字。你的两个账号第一次出现在同一部手机上，彼此却并不认识。",
+        "e": {
+          "energy": -8,
+          "mind": -3
+        },
+        "flags": [
+          "anon_opened"
+        ]
+      },
       "branches": []
+    },
+    {
+      "id": "anon_update",
+      "title": "更新匿名账号",
+      "hint": "+¥55～120 · 体力 −12",
+      "flavor": "匿名事业独立推进；不增加普通直播人气。",
+      "group": "个体成长",
+      "slot": "main",
+      "enabled": true,
+      "showConditions": [
+        {
+          "field": "flag:anon_opened",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:anon_closed",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "conditions": [
+        {
+          "field": "energy",
+          "op": "gte",
+          "value": 12
+        }
+      ],
+      "availability": "custom",
+      "outcome": "custom",
+      "result": {
+        "text": "第一笔分成到账了。你看着那个陌生的昵称，一时还没反应过来那是自己。",
+        "e": {
+          "cash": 55,
+          "energy": -12,
+          "mind": -5
+        },
+        "flags": [
+          "anon_post1"
+        ]
+      },
+      "branches": [
+        {
+          "conditions": [
+            {
+              "field": "flag:anon_post3",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "无穷无尽的脚照！无穷无尽的脚照！无穷无尽的脚照！",
+            "e": {
+              "cash": 95,
+              "energy": -12,
+              "mind": -4
+            }
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:anon_post2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "诞生了一条爆款，但是你真的不明白爆点在哪里。",
+            "e": {
+              "cash": 120,
+              "energy": -12,
+              "mind": -8
+            },
+            "flags": [
+              "anon_post3"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:anon_post1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "第二次结算时，你终于不用向平台确认小数点的位置了。",
+            "e": {
+              "cash": 85,
+              "energy": -12,
+              "mind": -6
+            },
+            "flags": [
+              "anon_post2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "anon_stop",
+      "title": "停止匿名账号",
+      "hint": "精神 +8",
+      "flavor": "仅结束匿名事业，普通直播仍然保留。",
+      "group": "日常",
+      "slot": "both",
+      "enabled": true,
+      "showConditions": [
+        {
+          "field": "flag:anon_opened",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:anon_closed",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "conditions": [],
+      "availability": "custom",
+      "outcome": "custom",
+      "result": {
+        "text": "你关掉了那个账号的通知。今天的手机终于安静了一点。",
+        "e": {
+          "mind": 8
+        },
+        "flags": [
+          "anon_closed"
+        ]
+      },
+      "branches": []
+    },
+    {
+      "id": "live_close",
+      "title": "注销直播／个人账号",
+      "hint": "停止普通直播及个人账号收入",
+      "flavor": "注销后本局无法重新开通，原有人气与成就保留。",
+      "group": "日常",
+      "slot": "both",
+      "enabled": true,
+      "showConditions": [
+        {
+          "field": "liveAccountActive",
+          "op": "eq",
+          "value": 1
+        }
+      ],
+      "conditions": [],
+      "availability": "custom",
+      "outcome": "custom",
+      "result": {
+        "text": "你注销了普通直播和个人账号。熟悉的头像、榜单和未读消息突然都不见了。以前积累的人气还留在你的人生记录里。",
+        "e": {},
+        "flags": [
+          "live_closed",
+          "fan_declined"
+        ]
+      },
+      "branches": []
+    },
+    {
+      "id": "bro_date",
+      "title": "阿杰：出来吃个饭",
+      "hint": "−¥25 · 体力 +5 · 好感 +2",
+      "flavor": "老同行聊聊近况。",
+      "group": "人物关系",
+      "slot": "both",
+      "enabled": true,
+      "showConditions": [
+        {
+          "field": "flag:bro_met",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "conditions": [
+        {
+          "field": "cash",
+          "op": "gte",
+          "value": 25
+        }
+      ],
+      "availability": "custom",
+      "outcome": "custom",
+      "result": {
+        "text": "你们拼了一顿饭。阿杰说，今天终于不用对着镜头说家人了。",
+        "e": {
+          "cash": -25,
+          "energy": 5,
+          "mind": 10
+        },
+        "relations": {
+          "bro": 2
+        }
+      },
+      "branches": [],
+      "textPool": [
+        {
+          "label": "老朋友",
+          "conditions": [],
+          "texts": [
+            "阿杰给你看了他新买的衬衫，问你有没有一种年薪百万的感觉。你说看上去至少不用交房租。",
+            "你们一边吃饭一边吐槽工作。阿杰接到电话，立刻换成了商务普通话。",
+            "你们聊起刚认识的时候。阿杰说那会儿你还不怎么会骂人。"
+          ]
+        }
+      ]
     }
   ],
   "npcs": [
@@ -6348,63 +10036,139 @@ window.STREET_DATA = {
       "name": "红姐",
       "desc": "老同行",
       "min": -10,
-      "max": 15
+      "max": 15,
+      "role": "同行",
+      "meetFlag": "",
+      "meetEvents": [
+        "first",
+        "opening_firstbill",
+        "opening_protection"
+      ]
     },
     {
       "id": "li",
       "name": "小丽",
       "desc": "同行",
       "min": -10,
-      "max": 15
+      "max": 15,
+      "role": "同行",
+      "meetFlag": "",
+      "meetEvents": [
+        "hairpull",
+        "li",
+        "opening_hunt",
+        "opening_style"
+      ]
     },
     {
       "id": "bro",
       "name": "阿杰",
       "desc": "男装主播",
       "min": -10,
-      "max": 15
+      "max": 15,
+      "role": "同行",
+      "meetFlag": "bro_met",
+      "meetEvents": [
+        "bro"
+      ]
     },
     {
       "id": "gray",
       "name": "灰灰男",
       "desc": "高级场所剧情人物",
       "min": 0,
-      "max": 10
+      "max": 10,
+      "role": "熟人",
+      "meetFlag": "gray_met",
+      "meetEvents": [
+        "gray_meet"
+      ]
     },
     {
       "id": "ting",
       "name": "小婷",
       "desc": "仙子",
       "min": 0,
-      "max": 10
+      "max": 10,
+      "role": "同行",
+      "meetFlag": "ting_met",
+      "meetEvents": [
+        "ting_meet"
+      ]
     },
     {
       "id": "xz",
       "name": "小支",
       "desc": "很有知性美",
       "min": 0,
-      "max": 10
+      "max": 10,
+      "role": "同事",
+      "meetFlag": "xz_met",
+      "meetEvents": [
+        "xz_meet"
+      ]
     },
     {
       "id": "model",
       "name": "米娜",
       "desc": "东欧男模",
       "min": 0,
-      "max": 10
+      "max": 10,
+      "role": "同事",
+      "meetFlag": "model_met",
+      "meetEvents": [
+        "model_meet"
+      ]
     },
     {
       "id": "fan",
       "name": "榜一大哥",
       "desc": "网名「人生如茶」，直播间的老观众。",
       "min": 0,
-      "max": 10
+      "max": 10,
+      "role": "网络",
+      "meetFlag": "fan_gift",
+      "meetEvents": [
+        "indie_gift",
+        "fan_meet"
+      ]
     },
     {
       "id": "npc_mx7j3h5s",
       "name": "高材生",
-      "desc": "小宇，出手阔绰。",
+      "desc": "小宇，不知为何出手阔绰。",
       "min": 0,
-      "max": 10
+      "max": 10,
+      "role": "熟人",
+      "meetFlag": "yu_met",
+      "meetEvents": [
+        "event_mx7jq49h"
+      ]
+    },
+    {
+      "id": "anon_blogger",
+      "name": "探花博主",
+      "desc": "自称做自媒体，有过合作邀约。",
+      "min": 0,
+      "max": 10,
+      "role": "网络同行",
+      "meetFlag": "anon_contacted",
+      "meetEvents": [
+        "anon_contact_card",
+        "anon_contact"
+      ]
+    },
+    {
+      "id": "anon_stalker_npc",
+      "name": "危险开盒男",
+      "desc": "曾经发来威胁消息并跟踪你的人。",
+      "min": 0,
+      "max": 0,
+      "role": "危险人物",
+      "meetFlag": "anon_stalker_resolved",
+      "meetEvents": [
+        "anon_stalker"
+      ]
     }
   ],
   "endings": [
@@ -6416,36 +10180,50 @@ window.STREET_DATA = {
       "trigger": "legacy",
       "conditions": [],
       "originalCondition": "s=>s.forcedEnd==='missing'",
-      "hint": "气质出众的同行，有时不只是一段普通的工作关系。留意高级场所的私下邀约。"
+      "hint": "留意高级场所的私下邀约。",
+      "kind": "ending"
     },
     {
       "id": "married",
       "name": "灰灰男 · 公主拿到大结果",
-      "desc": "你结束了夜班生涯，和灰灰男结婚。姐妹们在群里刷屏恭喜。至于未来是什么样，三十天的模拟器也没有答案。",
+      "desc": "你结束了夜班生涯，和灰灰男结婚。姐妹们在群里刷屏恭喜。\n两年后，他为你办好了出国的手续。去机场前一天，你回到你们当初相遇的地方，发现已经人去楼空，你不禁感慨万分。",
       "enabled": true,
       "trigger": "legacy",
       "conditions": [],
       "originalCondition": "s=>s.forcedEnd==='married'",
-      "hint": "高级场所遇见一位职业不详的人。多相处几次，也许会有人主动提出新的生活。"
+      "hint": "高级场所认识职业不详的熟人。多相处几次；如果有网络账号，可能需要作出取舍。",
+      "kind": "ending"
     },
     {
-      "id": "fan_sponsor",
-      "name": "榜一大哥 · 主播暂时不播了",
-      "desc": "你关掉直播间，结束这段夜班生涯。有人说你拿到了大结果，也有人问你以后怎么办。故事到这里暂时停播。",
-      "hint": "持续直播，提高网络人气。老观众可能专程来见你；见面后继续相处，或许会收到特别的邀约。",
+      "id": "gray_spy",
+      "name": "特务J",
+      "kind": "ending",
+      "desc": "你跟着灰灰男出了国。在他的精心包装下，你换了名字，也换了职业。\n你仍然时常想起故国的那些人，他们永远都不会知道，他们曾经认识、关照过的那个女孩，为了他们的幸福生活，做出了多么大的贡献和牺牲！\n祖国啊祖国，何日能够回到你怀抱！",
+      "hint": "有些职业，对魅力的要求并不比夜场低。",
       "enabled": true,
       "trigger": "linked",
       "conditions": []
     },
     {
+      "id": "fan_sponsor",
+      "name": "榜一大哥 · 主播暂时不播了",
+      "desc": "你关掉直播间，结束这段夜班生涯。\n你相信这是一段你值得托付的关系，也相信自己能处理好他的家庭关系。但关掉直播间前，有人留言，自称是上一个被他玩完抛弃的主播。\n现在你只能祈祷自己不会是下一个。",
+      "hint": "持续直播积累网络人气；与老观众线下相处，经历家庭风波之后再做选择。",
+      "enabled": true,
+      "trigger": "linked",
+      "conditions": [],
+      "kind": "ending"
+    },
+    {
       "id": "insolvent",
       "name": "余额不足",
-      "desc": "房租和生活费没有等到下一笔收入。你决定先离开这份工作，回到能负担的生活里。",
+      "desc": "借了借呗换花呗，拆了东墙补西墙，你终于无力为继，离开了这片伤心地……",
       "enabled": true,
       "trigger": "legacy",
       "conditions": [],
       "originalCondition": "s=>s.forcedEnd==='insolvent'",
-      "hint": "生活费照常扣除；如果负债超过地盘的承受范围……"
+      "hint": "生活费照常扣除；如果负债超过地盘的承受范围……",
+      "kind": "ending"
     },
     {
       "id": "burnout",
@@ -6455,17 +10233,60 @@ window.STREET_DATA = {
       "trigger": "legacy",
       "conditions": [],
       "originalCondition": "s=>s.forcedEnd==='burnout'",
-      "hint": "精神长期透支，没有给自己留下休息的机会。"
+      "hint": "精神长期透支，没有给自己留下休息的机会。",
+      "kind": "ending"
     },
     {
       "id": "xz_escape",
-      "name": "我不接私活了",
+      "name": "劫后余生",
       "desc": "劫后余生的每一天，都在惊恐中度过。你时常后怕，如果那时不是自己足够强壮，将会迎来怎样的下场。",
       "enabled": true,
       "trigger": "legacy",
       "conditions": [],
       "originalCondition": "s=>has(s,'xz_survived')",
-      "hint": "遇到气质姐的特殊邀约时，靠自己的双手搏出未来。"
+      "hint": "成功从危险下逃出",
+      "kind": "achievement"
+    },
+    {
+      "id": "end_mx918t5i",
+      "name": "成人教育家",
+      "kind": "ending",
+      "desc": "你的战场不在此地，全国各地，哪里需要你，你就去往哪里。你是大家口中的老师，女神。未来或许会有人在模糊的画质之下，靠一颗不起眼的黑痣回想起你的身影。",
+      "hint": "在接触直播后，尝试另一种网络事业，并经历它的代价。",
+      "enabled": true,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "flag:anon_opened",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:anon_post3",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:anon_career",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:anon_closed",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "mama",
+      "name": "妈妈桑 · 今晚我来排班",
+      "kind": "ending",
+      "desc": "你终于从领班的排班表里消失了。\n新的招牌亮起来的时候，红姐在你旁边站了很久。小丽把姐妹群的名字改成了「老板娘和她的朋友们」。\n有人问你以前是做什么的。\n你想了一下，说：「以前？以前我也在等下班。」",
+      "hint": "以个体户身份，多组织姐妹局（至少4次），红姐好感≥5，认识红姐和小丽，存款≥800。收到创业邀约后自主选择。",
+      "enabled": true,
+      "trigger": "linked",
+      "conditions": []
     },
     {
       "id": "indie_brand",
@@ -6473,19 +10294,27 @@ window.STREET_DATA = {
       "desc": "你有账号、有自己的虚构名片，还有一份偶尔到账的直播收入。公司只有一个员工，连年终大会都不用订包厢。",
       "enabled": true,
       "trigger": "legacy",
-      "conditions": [],
+      "conditions": [
+        {
+          "field": "flag:live_closed",
+          "op": "eq",
+          "value": false
+        }
+      ],
       "originalCondition": "s=>s.indie===5&&solo(s)&&s.cash>=500",
-      "hint": "坚持个体户路线，完成个人品牌的全部成长阶段，并保有一笔存款。"
+      "hint": "坚持个体户路线，完成个人品牌的全部成长阶段，并保有一笔存款。",
+      "kind": "ending"
     },
     {
       "id": "tech",
       "name": "科技飞升·本人已下线",
-      "desc": "人脸识别认不出你，医美店把你的照片放在「行业案例」第一页。你已经不是普通顾客，而是一项技术指标。",
+      "desc": "人脸识别认不出你，手术台已经被你躺热了，但是你已经停不下来。\n美，美，美，我要变美，我要变得更美……",
       "enabled": true,
       "trigger": "legacy",
       "conditions": [],
       "originalCondition": "s=>s.tech>=6",
-      "hint": "医美做到第六次之后，镜子里的自己可能已经有些陌生。"
+      "hint": "医美做到第六次之后，镜子里的自己可能已经有些陌生。",
+      "kind": "achievement"
     },
     {
       "id": "debt",
@@ -6495,27 +10324,47 @@ window.STREET_DATA = {
       "trigger": "legacy",
       "conditions": [],
       "originalCondition": "s=>s.cash<0",
-      "hint": "坚持到最后一天，但账户余额仍然为负。"
+      "hint": "坚持到最后一天，但账户余额仍然为负。",
+      "kind": "ending"
     },
     {
       "id": "host",
       "name": "今夜我是真正的公主",
       "desc": "香槟塔属于你，账单也属于你。但是只要相信自己幸福过，不就足够了吗？",
       "enabled": true,
-      "trigger": "legacy",
-      "conditions": [],
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "flag:host_big",
+          "op": "eq",
+          "value": true
+        }
+      ],
       "originalCondition": "s=>has(s,'host_big')",
-      "hint": "万o广场的反向消费，可能让你坐到另一边。"
+      "hint": "万o广场的反向消费，可能让你坐到另一边。",
+      "kind": "achievement"
     },
     {
       "id": "viral",
       "name": "主播是大家永远的家人",
-      "desc": "你可以讨厌主播，但你不能否认主播对大家的爱啊！",
+      "desc": "你发现直播似乎比站街来钱快多了，而你也发自内心地爱上了直播间的家人们。他们听你说话，唱歌，带货，守卫你的每一次PK，你发自内心相信这样的日子可以一直持续下去。",
       "enabled": true,
       "trigger": "legacy",
-      "conditions": [],
+      "conditions": [
+        {
+          "field": "online",
+          "op": "gte",
+          "value": 30
+        },
+        {
+          "field": "flag:live_closed",
+          "op": "eq",
+          "value": false
+        }
+      ],
       "originalCondition": "s=>has(s,'viral')&&s.fame>=26&&(has(s,'merch')||has(s,'signed')||has(s,'indie_viral'))",
-      "hint": "让直播内容走红，积累名声，再面对合作机会。"
+      "hint": "让直播内容走红，积累名声，再面对合作机会。",
+      "kind": "ending"
     },
     {
       "id": "queen",
@@ -6525,7 +10374,8 @@ window.STREET_DATA = {
       "trigger": "legacy",
       "conditions": [],
       "originalCondition": "s=>s.district===2&&s.job==='club'&&s.ssr>=1&&s.cash>=900",
-      "hint": "在东方魅力工作，遇见顶级客卡，并积攒足够的存款。"
+      "hint": "在东方魅力工作，遇见顶级客卡，并积攒足够的存款。",
+      "kind": "achievement"
     },
     {
       "id": "ssr",
@@ -6535,7 +10385,8 @@ window.STREET_DATA = {
       "trigger": "legacy",
       "conditions": [],
       "originalCondition": "s=>s.ssr>=3",
-      "hint": "一局内多次遇见最高稀有度客卡。"
+      "hint": "一局内多次遇见最高稀有度客卡。",
+      "kind": "achievement"
     },
     {
       "id": "rich",
@@ -6545,7 +10396,8 @@ window.STREET_DATA = {
       "trigger": "legacy",
       "conditions": [],
       "originalCondition": "s=>s.district===2&&s.cash>=1800",
-      "hint": "到达万o广场并积累可观存款。"
+      "hint": "到达万o广场并积累可观存款。",
+      "kind": "achievement"
     },
     {
       "id": "solo",
@@ -6555,7 +10407,8 @@ window.STREET_DATA = {
       "trigger": "legacy",
       "conditions": [],
       "originalCondition": "s=>solo(s)&&s.cash>=850&&s.district>=1",
-      "hint": "保持个体户身份，在更高级地盘实现一定积蓄。"
+      "hint": "保持个体户身份，在更高级地盘实现一定积蓄。",
+      "kind": "ending"
     },
     {
       "id": "sister",
@@ -6565,7 +10418,8 @@ window.STREET_DATA = {
       "trigger": "legacy",
       "conditions": [],
       "originalCondition": "s=>has(s,'union')||s.hong>=6",
-      "hint": "多照顾同行关系，尤其是红姐。"
+      "hint": "多照顾同行关系，尤其是红姐。",
+      "kind": "achievement"
     },
     {
       "id": "pay",
@@ -6575,7 +10429,8 @@ window.STREET_DATA = {
       "trigger": "legacy",
       "conditions": [],
       "originalCondition": "s=>has(s,'paid_back')",
-      "hint": "经历欠薪，最终追回应收工资。"
+      "hint": "经历欠薪，最终追回应收工资。",
+      "kind": "achievement"
     },
     {
       "id": "worker",
@@ -6585,7 +10440,8 @@ window.STREET_DATA = {
       "trigger": "legacy",
       "conditions": [],
       "originalCondition": "s=>!solo(s)",
-      "hint": "以门店员工的身份走到最后。"
+      "hint": "以门店员工的身份走到最后。",
+      "kind": "ending"
     },
     {
       "id": "ordinary",
@@ -6595,7 +10451,635 @@ window.STREET_DATA = {
       "trigger": "legacy",
       "conditions": [],
       "originalCondition": "s=>true",
-      "hint": "平平常常，坚持完成三十天。"
+      "hint": "平平常常，坚持完成三十天。",
+      "kind": "ending"
+    }
+  ],
+  "ambient": [
+    {
+      "id": "slice_chair",
+      "title": "路灯下的固定资产",
+      "body": "街口新添了一把塑料凳。红姐郑重宣布，这是本街区第一笔基础设施投资。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 1,
+      "conditions": [
+        {
+          "field": "district",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "known:hong",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "slice_delivery",
+      "title": "外卖到了",
+      "body": "骑手对着门牌号看了半天。你给他指路，他问你是不是物业。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 1,
+      "conditions": [
+        {
+          "field": "district",
+          "op": "eq",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "slice_laundry",
+      "title": "洗衣日",
+      "body": "隔壁阳台上晾着七件一模一样的豹纹睡衣。你第一次看到了规模化生产的优势。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 1,
+      "conditions": [
+        {
+          "field": "district",
+          "op": "eq",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "slice_rainbow",
+      "title": "十元店",
+      "body": "店里的墨镜写着「巴黎最新款」，包装背面写着义乌。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 1,
+      "conditions": [
+        {
+          "field": "district",
+          "op": "eq",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "slice_pigeon",
+      "title": "街区考勤",
+      "body": "一只鸽子每天都比你早到路灯下。你怀疑它是这里唯一拥有编制的员工。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 1,
+      "conditions": [
+        {
+          "field": "district",
+          "op": "eq",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "slice_notice",
+      "title": "房东的朋友圈",
+      "body": "房东发了一张海边照片，配文「努力的人运气不会太差」。你想起自己的房租。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 1,
+      "conditions": [
+        {
+          "field": "district",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "day",
+          "op": "gte",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "slice_breakfast",
+      "title": "老板娘记住了你",
+      "body": "粉店老板娘没问你要不要辣，直接说：「还是老样子吧？」",
+      "enabled": true,
+      "chance": 100,
+      "weight": 1,
+      "conditions": [
+        {
+          "field": "district",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "field": "day",
+          "op": "gte",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "slice_glass",
+      "title": "新地盘的镜子",
+      "body": "天下人间的电梯镜子比出租屋的还大。你不小心给自己的倒影让了个位置。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 1,
+      "conditions": [
+        {
+          "field": "district",
+          "op": "eq",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "slice_ktv",
+      "title": "金嗓子循环播放",
+      "body": "隔壁包厢一晚上唱了五遍《朋友》。你已经可以预测下一句什么时候跑调。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 1,
+      "conditions": [
+        {
+          "field": "job",
+          "op": "eq",
+          "value": "ktv"
+        }
+      ]
+    },
+    {
+      "id": "slice_foot",
+      "title": "员工通告",
+      "body": "金盆洗脚群公告：严禁在工作群讨论非工作内容。紧接着领班发了三条拼多多链接。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 1,
+      "conditions": [
+        {
+          "field": "job",
+          "op": "eq",
+          "value": "foot"
+        }
+      ]
+    },
+    {
+      "id": "slice_hair",
+      "title": "一剪没的哲学",
+      "body": "店长拿着吹风机说：「发型这个事，主要还是看心态。」",
+      "enabled": true,
+      "chance": 100,
+      "weight": 1,
+      "conditions": [
+        {
+          "field": "job",
+          "op": "eq",
+          "value": "hair"
+        }
+      ]
+    },
+    {
+      "id": "slice_club",
+      "title": "后台的镜子",
+      "body": "东方魅力的休息室里，八个人同时打开前置摄像头。没有一个人在照镜子。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 1,
+      "conditions": [
+        {
+          "field": "job",
+          "op": "eq",
+          "value": "club"
+        }
+      ]
+    },
+    {
+      "id": "slice_biz",
+      "title": "商K的果盘",
+      "body": "果盘里每种水果只有两片。你看了一眼价格，决定尊重它们的身价。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 1,
+      "conditions": [
+        {
+          "field": "job",
+          "op": "eq",
+          "value": "biz"
+        }
+      ]
+    },
+    {
+      "id": "slice_mall",
+      "title": "万o的消费观",
+      "body": "你路过一家店，发现一只购物袋比你以前一周的房租还贵。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 1,
+      "conditions": [
+        {
+          "field": "district",
+          "op": "eq",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "slice_charm",
+      "title": "陌生人的误会",
+      "body": "便利店老板问你是不是楼上的模特。你说不是。他说：「那你应该去试试。」",
+      "enabled": true,
+      "chance": 100,
+      "weight": 3,
+      "conditions": [
+        {
+          "field": "charm",
+          "op": "gte",
+          "value": 18
+        }
+      ]
+    },
+    {
+      "id": "slice_power",
+      "title": "半条街的和平",
+      "body": "曾经和你争过位置的同行远远看见你，吓得抱头鼠窜。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 3,
+      "conditions": [
+        {
+          "field": "power",
+          "op": "gte",
+          "value": 18
+        }
+      ]
+    },
+    {
+      "id": "slice_fame",
+      "title": "被认出来了",
+      "body": "你买东西时有人突然问：「你是不是那个公主请上班？」你还没回答，老板已经开始看热闹了。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 3,
+      "conditions": [
+        {
+          "field": "fame",
+          "op": "gte",
+          "value": 15
+        }
+      ]
+    },
+    {
+      "id": "slice_tech",
+      "title": "科技的代价",
+      "body": "商场门禁连续三次没有认出你。你站在原地，和机器进行了一次长达五秒的对视。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 3,
+      "conditions": [
+        {
+          "field": "tech",
+          "op": "gte",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "slice_mind",
+      "title": "今天不想笑",
+      "body": "你在电梯里盯着楼层数字。门开了才发现自己已经忘记要去哪一层。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 3,
+      "conditions": [
+        {
+          "field": "mind",
+          "op": "lte",
+          "value": 24
+        }
+      ]
+    },
+    {
+      "id": "slice_cash",
+      "title": "财务自由的幻觉",
+      "body": "你第一次认真研究存款利息。算完发现，距离靠利息生活还差一位数。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 2,
+      "conditions": [
+        {
+          "field": "cash",
+          "op": "gte",
+          "value": 1500
+        }
+      ]
+    },
+    {
+      "id": "slice_hong",
+      "title": "红姐的塑料凳",
+      "body": "红姐给你发了张照片：原来的位置还留着那把凳子。她说：「有空回来坐坐。」",
+      "enabled": true,
+      "chance": 100,
+      "weight": 3,
+      "conditions": [
+        {
+          "field": "known:hong",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "relation:hong",
+          "op": "gte",
+          "value": 3
+        },
+        {
+          "field": "district",
+          "op": "gte",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "slice_li",
+      "title": "小丽发来新照片",
+      "body": "小丽发来两张自拍，问你哪一张好看。你仔细对比了五分钟，唯一的区别是时间戳。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 2,
+      "conditions": [
+        {
+          "field": "known:li",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "slice_ting",
+      "title": "仙子动态",
+      "body": "小婷在朋友圈发布了新的单曲，你才发现仙子完全是才女来的！",
+      "enabled": true,
+      "chance": 100,
+      "weight": 2,
+      "conditions": [
+        {
+          "field": "known:ting",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "slice_bro",
+      "title": "阿杰的新业务",
+      "body": "阿杰给你发来一段直播切片。他在镜头里叫大家「家人」，下播后发给你一句「累死了姐妹」。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 2,
+      "conditions": [
+        {
+          "field": "flag:bro_met",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "day",
+          "op": "gte",
+          "value": 7
+        }
+      ]
+    },
+    {
+      "id": "slice_model",
+      "title": "米娜的自拍",
+      "body": "米娜发来一张镜子自拍，手机已经举到门框那么高。你问她是不是需要另一面镜子。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 2,
+      "conditions": [
+        {
+          "field": "known:model",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "slice_gray",
+      "title": "灰哥的未读消息",
+      "body": "灰灰男发来一个猫猫表情包，过了一分钟撤回，又发了一个一模一样的。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 2,
+      "conditions": [
+        {
+          "field": "flag:gray_met",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:gray_declined",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "slice_fan",
+      "title": "直播间的老熟人",
+      "body": "榜一今天没有打赏，只发了一句「吃了吗」。这是你今天收到的最短一条消息。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 2,
+      "conditions": [
+        {
+          "field": "flag:fan_gift",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:fan_declined",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "slice_yu",
+      "title": "小宇的消息",
+      "body": "小宇给你转了一篇英语教程，说你喜欢可以学习一下。过了半小时后，他又发一条消息，说这是他编写的。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 2,
+      "conditions": [
+        {
+          "field": "flag:yu_met",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:yu_survived",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "seen:event_mx7kcn3j",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "slice_online",
+      "title": "弹幕的二创",
+      "body": "你刷到一个用你声音做的表情包。转发数比原直播观看人数还多。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 3,
+      "conditions": [
+        {
+          "field": "online",
+          "op": "gte",
+          "value": 12
+        }
+      ]
+    },
+    {
+      "id": "slice_late",
+      "title": "月末",
+      "body": "你翻了一遍手机相册。这些天的照片，有些你记得，有些已经不知道是在哪条街拍的。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 2,
+      "conditions": [
+        {
+          "field": "day",
+          "op": "gte",
+          "value": 24
+        }
+      ]
+    },
+    {
+      "id": "slice_anon_phone",
+      "title": "两个昵称",
+      "body": "手机的两个通知几乎同时响起。你先看了一眼左边，再看了一眼右边，忽然觉得自己像在给两家公司打工。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 2,
+      "conditions": [
+        {
+          "field": "flag:anon_opened",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:anon_closed",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "slice_anon_quiet",
+      "title": "通知静音",
+      "body": "你关掉了陌生人消息提醒。手机安静下来的时候，你才发现自己已经很久没有把它反扣在桌上了。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 2,
+      "conditions": [
+        {
+          "field": "flag:anon_leaked",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "slice_gray_passport",
+      "title": "出差",
+      "body": "灰灰男说要去出差，回来给你带点东西。你问去哪，他只回了一个猫猫表情包。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 2,
+      "conditions": [
+        {
+          "field": "flag:gray_met",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "charm",
+          "op": "gte",
+          "value": 28
+        },
+        {
+          "field": "flag:gray_declined",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "slice_fan_family",
+      "title": "未接电话",
+      "body": "榜一给你打来电话，又在响起的第二声时挂断。过了一会儿，他发消息说刚才不方便。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 2,
+      "conditions": [
+        {
+          "field": "flag:fan_family_continue",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:fan_declined",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "slice_tech_stream",
+      "title": "系统维护",
+      "body": "昨天还在夸你美颜参数的观众，今天开始问主播本人是不是又把手术台躺热了。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 2,
+      "conditions": [
+        {
+          "field": "flag:live_face_crashed",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "slice_hong_rescue",
+      "title": "红姐的消息",
+      "body": "红姐问你头皮还疼不疼。你说好多了。她回：「那就好，下次别一个人扛。」",
+      "enabled": true,
+      "chance": 100,
+      "weight": 3,
+      "conditions": [
+        {
+          "field": "flag:hong_rescue_fan",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "slice_bro_rescue",
+      "title": "阿杰发来晚安",
+      "body": "阿杰发了一张猫睡觉的图。配文只有四个字：禁止加班。",
+      "enabled": true,
+      "chance": 100,
+      "weight": 3,
+      "conditions": [
+        {
+          "field": "flag:bro_rescue_stalker",
+          "op": "eq",
+          "value": true
+        }
+      ]
     }
   ]
 };

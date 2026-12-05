@@ -1,15 +1,21 @@
 
 'use strict';
-let DATA=window.STREET_DATA; let DAYS=DATA.settings.days; const KEY='street_text_flex_v7';
+let DATA=window.STREET_DATA; let DAYS=DATA.settings.days; const KEY='street_text_flex_v8';
 let DIST=DATA.settings.districts;
 // All locations, companies, events, values and adult characters are fictional game labels.
 let JOBS=Object.fromEntries(DATA.jobs.map(j=>[j.id,j]));
 const STATS={cash:'存款',charm:'魅力',power:'战力',fame:'名声',energy:'体力',mind:'精神',tech:'科技值',online:'网络人气'};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const fresh=(seed=Date.now()>>>0)=>({v:7,relations:{},indie:0,cardStyle:null,gray:0,grayMet:0,xzMet:0,seed:seed||1,day:1,phase:'day',district:0,arrived:1,job:'solo',cash:130,charm:4,power:4,fame:0,online:0,energy:76,mind:85,tech:0,flags:{},hong:0,li:0,bro:0,closed:{},arrears:0,arrearsSince:0,earned:0,ssr:0,clients:[],seen:[],last:{},lastOffer:0,history:[],event:null,dayResult:null,result:null,ending:null});
+const fresh=(seed=Date.now()>>>0)=>({v:8,dayActions:[],actionCounts:{},actionTextHistory:{},relations:{},storyQueue:{},ambientSeen:[],knownPeople:[],achievements:[],achievementDays:{},indie:0,cardStyle:null,gray:0,grayMet:0,xzMet:0,seed:seed||1,day:1,phase:'day',district:0,arrived:1,job:'solo',cash:130,charm:4,power:4,fame:0,online:0,energy:76,mind:85,tech:0,flags:{},hong:0,li:0,bro:0,closed:{},arrears:0,arrearsSince:0,earned:0,ssr:0,clients:[],seen:[],last:{},lastOffer:0,history:[],event:null,dayResult:null,result:null,ending:null});
 function rng(s){s.seed=(Math.imul(s.seed,1664525)+1013904223)>>>0;return s.seed/4294967296;}
 const rand=(s,a,b)=>a+Math.floor(rng(s)*(b-a+1));
 const has=(s,f)=>!!s.flags[f];const set=(s,f)=>s.flags[f]=true;
+// Account activity is independent of historical reputation and achievement flags.
+const liveAccountActive=s=>!has(s,'live_closed')&&(has(s,'stream_started')||s.indie>=4)?1:0;
+const anonAccountActive=s=>has(s,'anon_opened')&&!has(s,'anon_closed')?1:0;
+const activeAccounts=s=>liveAccountActive(s)+anonAccountActive(s);
+const grayPending=s=>has(s,'gray_account_request')&&!has(s,'gray_account_agreed');
+const grayAccountReady=s=>((s.actionCounts?.gray_date||0)>=2&&!activeAccounts(s)&&!grayPending(s)&&!has(s,'gray_declined'))?1:0;
 const money=n=>(n<0?'−':'')+'¥'+Math.abs(n).toLocaleString('zh-CN');
 const cut=j=>Math.round(JOBS[j].cut*100)+'%';
 const job=s=>JOBS[s.job]; const solo=s=>s.job==='solo';const closed=s=>(s.closed[s.job]||0)>=s.day;
@@ -26,7 +32,7 @@ const movingCost=s=>DATA.settings.moveCost[s.district]??0;
 const livingCost=s=>DATA.settings.living[s.district];
 const risks=s=>solo(s)?{raid:DATA.settings.raidSolo[s.district]/100,delay:0}:{raid:DATA.settings.raidJob[s.district]/100,delay:DATA.settings.delayJob[s.district]/100};
 const rescueLimit=s=>DATA.settings.debtLimit[s.district];
-const mindForAction=(id,s)=>({rest:18,meal:[8,12,20][s.district],power:-3,look:4,network:15,host:34,tech:-6,stream:-7,quit:6,shiftprep:-5,solo:0,move:-10,indie_wechat:-2,indie_account:-4,indie_card_a:-2,indie_card_b:-2,indie_card_c:2,indie_content:-6,gray_date:5,ting_pray:24}[id]??0);
+const mindForAction=(id,s)=>({rest:12,meal:[24,30,36][s.district],power:-3,look:4,network:20,host:45,tech:-6,stream:-7,quit:6,shiftprep:-5,solo:0,move:-10,indie_wechat:-2,indie_account:-4,indie_card_a:-2,indie_card_b:-2,indie_card_c:2,indie_content:-6,gray_date:5,ting_pray:24}[id]??0);
 const shortTitle={rest:'补觉',meal:'',power:'',look:'',network:'姐妹局',host:'逛牛郎店',tech:'医美升级',stream:'开直播',quit:'辞职',shiftprep:'参加班前会',solo:'灵活就业'};
 const INDIE=['散户','初代主播','收获打赏','社交好友','自媒体人','个人品牌'];
 const highJob=s=>['club','biz'].includes(s.job)&&!closed(s);
@@ -39,6 +45,7 @@ const legacyActions=(s)=>{
  const afford=(n)=>s.cash>=n; const energy=s.energy>=10;
  add('rest','日常','睡到自然醒','体力 +32','早八不存在，晚八不能迟到。',true,()=>res('睡醒发现太阳已经准备下班。',{energy:32}));
  if(s.district===0){
+ add('network','人物关系','姐妹局：街口喝奶茶','−¥20 · 名声 +1 · 体力 +5 · 姐妹好感 +1','红姐和小丽都在。',afford(20),()=>res('红姐、小丽和你凑在一张小桌边。',{cash:-20,fame:1,energy:5,mind:10},{relations:{hong:1,li:1}}));
  add('meal','日常','路边嗦粉，加个蛋','−¥12 · 体力 +22','今天也是淡村路尾的高净值消费者。',afford(12),()=>res('老板问要不要辣，你说要有生活的那种。',{cash:-12,energy:22}));
  add('power','养成','跟红姐练习扯头花防身','战力 +3 · 体力 −12','不一定打得过，但不能输在气势。',energy,()=>res('红姐说头发是消耗品，尊严不是。',{power:3,energy:-12}));
  add('look','养成','十元店全套战袍','−¥20 · 魅力 +2 · 名声 +1','豹纹、亮片、塑料珍珠，一个都不能少。',afford(20),()=>res('你全身上下最贵的东西是自信。',{cash:-20,charm:2,fame:1}));
@@ -55,7 +62,7 @@ const legacyActions=(s)=>{
  add('network','养成','去商场姐妹局','−¥60 · 名声 +5 · 体力 +10','合影九张，实际消费两杯柠檬水。',afford(60),()=>res('你们的朋友圈看起来已经实现财务自由。',{cash:-60,fame:5,energy:10}));
  }
  const cost=techCost(s);const gain=3+Math.floor(s.district/1);add('tech','养成',s.tech<2?'永远十八·医美体验':s.tech<5?'科技与狠活·进阶项目':'亲妈不识·终极返厂',`−${money(cost)} · 魅力 +${gain} · 科技 +1 · 体力 −8`,'本作虚构属性，不是现实医疗建议。',afford(cost)&&energy,()=>res(s.tech<2?'老板递来镜子，说这叫原生感。':s.tech<5?'人脸识别已经开始跟你保持距离。':'系统提示：请上传本人照片。',{cash:-cost,charm:gain,tech:1,energy:-8}));
- add('stream',solo(s)?'个体成长':'养成','开直播：灵活就业的一天','名声 +2～5 · 网络人气 +4～6 · 体力 −9','互联网有没有记忆不清楚，房东肯定有。',energy,()=>{let hit=rng(s)<.18+Math.min(s.fame,.12*10)/25+(s.tech>=3?.18:0);return res(hit?'直播间忽然涌进一群人问你什么工种。弹幕：公主请上班。':'直播间三个人，你、红姐，以及一个卖减肥药的机器人。',{fame:hit?5:2,online:hit?6:4,cash:hit?40:5,energy:-9},{flags:hit?['viral','stream_started']:['stream_started'],indie:solo(s)?Math.max(s.indie,1):s.indie});});
+ add('stream',solo(s)?'个体成长':'养成','开直播：灵活就业的一天','名声 +2～5 · 网络人气 +4～6 · 体力 −9'+(s.tech>=3?' · 科技：走红概率 +18个百分点':''),'互联网有没有记忆不清楚，房东肯定有。',energy,()=>{let hit=rng(s)<.18+Math.min(s.fame,.12*10)/25+(s.tech>=3?.18:0);return res(hit?'直播间忽然涌进一群人问你什么工种。弹幕：公主请上班。':'直播间三个人，你、红姐，以及一个卖减肥药的机器人。',{fame:hit?5:2,online:hit?6:4,cash:hit?40:5,energy:-9},{flags:hit?['viral','stream_started']:['stream_started'],indie:solo(s)?Math.max(s.indie,1):s.indie});});
  if(!solo(s)){
  add('quit','工作','向领班提交口头离职','切回个体户 · 无抽成','从被资本压榨到自我压榨。',true,()=>res('领班说年轻人别冲动。你说年轻人已经冲动好几天了。',{fame:1},{job:'solo'}));
  add('shiftprep','工作','今天准时参加班前会','体力 −8 · 名声 +2','员工手册比你的劳动合同还厚。',!closed(s)&&energy,()=>res('领班讲了半天服务意识，最后宣布纸巾要自带。',{fame:2,energy:-8},{flags:['briefed']}));
@@ -72,7 +79,7 @@ const legacyActions=(s)=>{
  if(s.indie===5)add('indie_content','个体成长','更新个人账号','直播礼物 ¥15～55 · 名声 +2 · 网络人气 +3 · 体力 −8','一人公司，全年无休。',energy,()=>res('有人发弹幕问你有没有团队。你说有，前台后台都是我。',{cash:rand(s,15,55),fame:2,online:3,energy:-8},{flags:['stream_started']}));
  }
  if(s.district===0&&has(s,'ting_revealed'))add('ting_pray','人物关系','参拜小婷','免费 · 体力 +6','小婷：别求财，先别急。',true,()=>res('你双手合十。小婷说：「随缘。」你说：「好的仙子。」你们对着一只塑料凳静坐了五分钟，世界突然不急着让你成功了。',{energy:6}));
- if(has(s,'gray_met')&&!has(s,'gray_declined')&&s.gray<6&&s.day>s.grayMet&&highJob(s))add('gray_date','人物关系','灰灰男：下班吃宵夜','−¥50 · 好感 +2 · 体力 +12','他说他不打工，工作打他。',afford(50),()=>res('你们吃完烧烤。他接了三个电话，每个电话的开头都是「这事不能在电话里说」。',{cash:-50,energy:12},{gray:2}));
+ if(has(s,'gray_met')&&!has(s,'gray_declined')&&s.day>(s.last.gray_meet||s.grayMet||0))add('gray_date','人物关系','灰灰男：一起吃饭','−¥50 · 好感 +2（上限10） · 体力 +12','他说他不打工，工作打他。',(afford(50)||(grayPending(s)&&activeAccounts(s)>0)),()=>res('你们吃了顿饭。他接了三个电话，每个电话的开头都是「这事不能在电话里说」。',{cash:-50,energy:12},{gray:2}));
  for(const j of Object.keys(JOBS).filter(j=>j!=='solo'&&JOBS[j].tier===s.district&&s.job!==j)){
  const q=JOBS[j];let allowed=offerable(s,j);add('join_'+j,'工作',`入职：${q.name}`,allowed?`底薪 ${money(q.base)} · 客卡抽成 ${cut(j)} · SSR ${q.rar[3]}%`:`${(s.closed[j]||0)>=s.day?'停业中':'尚未收到拉拢'} · ${q.desc}`,allowed?'有班上了，未必有自由。':'等待对应招募事件。',allowed,()=>res('领班把你拉进了一个叫「相亲相爱一家人」的工作群。',{fame:1},{job:j}));
  }
@@ -83,12 +90,12 @@ let clients=DATA.clients;let CL=Object.fromEntries(clients.map(c=>[c.id,c]));
 const tiers=['N','R','SR','SSR'];
 function odds(s,j=s.job){if(j!=='solo')return JOBS[j].rar;return DATA.settings.soloRarity[s.district];}
 function draw(s,j,forced){let r;if(forced)r=forced;else {let roll=rng(s)*100;let a=odds(s,j);r=tiers[3];for(let i=0;i<4;i++){roll-=a[i];if(roll<0){r=tiers[i];break;}}}let list=clients.filter(c=>c.r===r);return list[rand(s,0,list.length-1)];}
-function nightIncome(s,o,startJob){const q=JOBS[startJob];let isSolo=startJob==='solo';let x={j:startJob,base:0,gross:0,cut:0,net:0,card:null,held:0,why:'',energy:0};
+function nightIncome(s,o,startJob,selectedCard=undefined){const q=JOBS[startJob];let isSolo=startJob==='solo';let x={j:startJob,base:0,gross:0,cut:0,net:0,card:null,held:0,why:'',energy:0};
  if(o.skip||s.energy===0){x.why=o.skipReason||(s.energy===0?'体力耗尽，今日休班。':'今天休班，收入为零。');return x;}
  if(!isSolo&&(s.closed[startJob]||0)>=s.day){x.why='门店停业，领班群里只剩一个「收到」。';return x;}
  let empty=isSolo?clamp(.43-.008*s.charm-.004*s.fame,.22,.43):[.06,.09,.12][s.district];
- if(!o.force&&!o.karaoke&&rng(s)<empty){x.why=isSolo?'今晚空军。你成功在路灯下完成了八千步。':'今晚空台，工资条只剩底薪。';x.energy=isSolo?-10:-12;x.base=q.base;x.net=q.base;if(o.hold){x.held=x.net;x.net=0;s.arrears+=x.held;}return x;}
- let c=draw(s,startJob,o.force);x.card=c.id;if(!s.clients.includes(c.id))s.clients.push(c.id);if(c.r==='SSR')s.ssr++;
+ if(selectedCard===null||selectedCard===undefined&&!o.force&&!o.karaoke&&rng(s)<empty){x.why=isSolo?'今晚空军。你成功在路灯下完成了八千步。':'今晚空台，工资条只剩底薪。';x.energy=isSolo?-10:-12;x.base=q.base;x.net=q.base;if(o.hold){x.held=x.net;x.net=0;s.arrears+=x.held;}return x;}
+ let c=selectedCard===undefined?draw(s,startJob,o.force):CL[selectedCard];x.card=c.id;if(!s.clients.includes(c.id))s.clients.push(c.id);if(c.r==='SSR')s.ssr++;
  let mult=(.91+s.district*.12+Math.min(s.charm,20)*.012)*(s.mind<30?.8:1);
  x.gross=Math.round(c.value*mult*(o.mult??1));x.base=q.base;x.cut=Math.round(x.gross*q.cut);x.songAdjustment=o.songAdjustment||0;x.net=x.base+x.gross-x.cut+x.songAdjustment;
  if(o.hold){x.hold=true;x.why='财务把今晚的工资发到了未来。';}
@@ -306,34 +313,68 @@ const legacyEvents=[
  C('休班','体力 +32 · 无班次收入',s=>res('今天的最大成就是没有把自己累坏。',{energy:32},{skip:true,skipReason:'主动休班。'}))],{repeat:true,fallback:true})
 ];
 let events=[],EV={};
+// Story queue: chance controls early appearance, never the overdue guarantee.
+// Crisis shifts do not count as available story slots. If several are overdue,
+// the longest-waiting one wins; the others retain their place.
+function storyQueue(s,eligibleEvents){
+ const q=s.storyQueue??={};const active=new Set(eligibleEvents.map(e=>e.id));
+ for(const id of Object.keys(q))if(!active.has(id))delete q[id];
+ for(const e of eligibleEvents){let v=q[e.id]??={count:0,first:s.day,last:0};q[e.id]=v;if(v.last!==s.day){v.count++;v.last=s.day;}}
+ return eligibleEvents.filter(e=>q[e.id].count>=Math.max(1,e.maxWait||3)).sort((a,b)=>q[b.id].count-q[a.id].count||q[a.id].first-q[b.id].first||(b.priority||0)-(a.priority||0)||a.id.localeCompare(b.id));
+}
 function pickEvent(s){
  const available=e=>!!e&&e.enabled!==false&&(!e.when||e.when(s))&&e.choices.some(c=>c.ok(s));
  const eligible=(id,gap=2)=>s.day-(s.last[id]??-100)>=gap;
- const possible=e=>available(e)&&e.choices.some(c=>c.ok(s))&&(e.repeat||!s.seen.includes(e.id));
+ const possible=e=>available(e)&&!e.opening&&!e.dayMessage&&!e.afterActions?.length&&(e.repeat?eligible(e.id,e.cooldown??DATA.settings.repeatCooldown??4):!s.seen.includes(e.id));
  const chances=new Map();const chance=e=>{if(!e||e.chance===undefined||e.chance===100)return true;if(!chances.has(e.id))chances.set(e.id,rng(s)*100<e.chance);return chances.get(e.id)};
- const get=id=>EV[id];const specialAvailable=id=>{let d=DATA.events.find(e=>e.id===id);return !!d&&d.enabled!==false&&d.trigger!=='linked'&&conditionsPass(s,d.conditions)&&get(id).choices.some(c=>c.ok(s))};const fallback=()=>get('ordinary');
- const choose=arr=>{if(!arr.length)return fallback();if(arr.every(e=>(e.weight??1)===1))return arr[rand(s,0,arr.length-1)];let n=rng(s)*arr.reduce((a,e)=>a+(e.weight??1),0);for(const e of arr){n-=e.weight??1;if(n<0)return e;}return arr[arr.length-1];};
- if(s.day===1)return get('first');
+ const get=id=>EV[id];const specialAvailable=id=>{let e=get(id);return available(e)&&(e.repeat||!s.seen.includes(id));};
+ const choose=arr=>{if(!arr.length)return get('ordinary');let n=rng(s)*arr.reduce((a,e)=>a+(e.weight??1),0);for(const e of arr){n-=e.weight??1;if(n<0)return e;}return arr[arr.length-1];};
+ // Livestream gifts are dispatched immediately after a livestream action, outside the night pool.
+ if(s.day===1){const openings=events.filter(e=>e.opening&&available(e)&&!s.seen.includes(e.id)&&chance(e));return openings.length?choose(openings):get('first');}
  if(!solo(s)&&closed(s))return get('closed');
  if(s.energy<=12)return get('tired');
  if(s.mind<=14)return get('burnout');
+ // A newly entered venue introduces its unique people before ordinary business interruptions.
+ if(DATA.settings.venueIntroPriority!==false&&highJob(s)){
+   const intro=events.filter(e=>e.venueIntro&&possible(e));
+   const exclusive=intro.filter(e=>e.id!=='gray_meet');
+   if(exclusive.length||intro.length)return choose(exclusive.length?exclusive:intro);
+ }
  let risk=risks(s),r=rng(s),raidId=solo(s)?'scan':'raid';
- if(s.day>=3&&eligible(raidId,3)&&r<risk.raid&&specialAvailable(raidId)&&chance(get(raidId)))return get(raidId);
- if(!solo(s)&&s.day>=4&&eligible('delay',2)&&r>=risk.raid&&r<risk.raid+risk.delay&&specialAvailable('delay')&&chance(get('delay')))return get('delay');
- if(s.arrears>0&&s.day-s.arrearsSince>=3&&eligible('payback',3)&&rng(s)<.35&&specialAvailable('payback')&&chance(get('payback')))return get('payback');
- for(const id of ['xz_rumor','gray_proposal','xz_offer','fan_offer','indie_gift','ting_fairy']){let e=get(id);if(e&&!s.seen.includes(id)&&available(e)&&chance(e))return e;}
+ const lastRaid=Math.max(s.last.scan??-100,s.last.raid??-100);
+ if(s.day>=3&&s.day-lastRaid>=Math.max(1,DATA.settings.raidCooldown??7)&&eligible(raidId,get(raidId)?.cooldown??7)&&r<risk.raid&&specialAvailable(raidId)&&chance(get(raidId)))return get(raidId);
+ if(!solo(s)&&s.day>=4&&eligible('delay',get('delay')?.cooldown??2)&&r>=risk.raid&&r<risk.raid+risk.delay&&specialAvailable('delay')&&chance(get('delay')))return get('delay');
+ if(s.arrears>0&&s.day-s.arrearsSince>=3&&eligible('payback',get('payback')?.cooldown??3)&&rng(s)<.35&&specialAvailable('payback')&&chance(get('payback')))return get('payback');
+ const reserved=new Set(['scan','raid','delay','payback','first','closed','tired','burnout','broke','final','ordinary','indie_gift']);
+ const stories=events.filter(e=>!reserved.has(e.id)&&e.schedule==='story'&&possible(e));
+ const due=storyQueue(s,stories);if(due.length)return due[0];
  const early=['street_bag','street_harass'].map(get).filter(e=>e&&possible(e)&&chance(e));
  if(early.length&&rng(s)<.28)return choose(early);
- const npcs=['xz_meet','gray_meet','ting_meet','model_meet','fan_meet'].map(get).filter(e=>e&&!s.seen.includes(e.id)&&available(e)&&chance(e));
- if(npcs.length&&rng(s)<.7)return choose(npcs);
- let offer=events.filter(e=>e.recruit&&available(e)&&chance(e));if(offer.length&&rng(s)<.52)return offer[0];
- if(available(get('k歌'))&&eligible('k歌',2)&&rng(s)<.42&&chance(get('k歌')))return get('k歌');
- let pool=events.filter(e=>!e.fallback&&!e.recruit&&!['scan','raid','delay','payback','first','closed','tired','burnout','broke','final'].includes(e.id)&&possible(e)&&(e.id!=='k歌'||eligible('k歌',2))&&chance(e));
+ const offer=stories.filter(e=>e.recruit&&chance(e));if(offer.length&&rng(s)<.52)return choose(offer);
+ const plot=stories.filter(e=>!e.recruit&&chance(e));if(plot.length&&rng(s)<.70)return choose(plot);
  if(s.day===DAYS)return get('final');
  if(s.cash<0&&eligible('broke',3)&&rng(s)<.35&&specialAvailable('broke')&&chance(get('broke')))return get('broke');
- let urgent=pool.filter(e=>(e.priority||0)>=65);if(urgent.length&&rng(s)<.42)return choose(urgent);
- if(rng(s)<.15)return fallback();
- return choose(pool);
+ let pool=events.filter(e=>!e.fallback&&!reserved.has(e.id)&&possible(e)&&e.id!=='k歌'&&chance(e));
+ // Exhaust unseen content before repeatables. Karaoke can still recur, but less frequently.
+ const unseen=pool.filter(e=>!s.seen.includes(e.id));
+ const karaoke=get('k歌');if(possible(karaoke)&&chance(karaoke)&&rng(s)<(DATA.settings.karaokeChance??24)/100)return karaoke;
+ if(unseen.length){const urgent=unseen.filter(e=>(e.priority||0)>=65);return choose(urgent.length&&rng(s)<.42?urgent:unseen);}
+ if(pool.length)return choose(pool);
+ return get('ordinary');
+}
+// Narrative-only slices use a separate deterministic random stream so reading
+// them cannot alter the job/customer RNG or the player's resources.
+function pickAmbient(s){
+ if(s.forcedEnd)return null;
+ const seen=s.ambientSeen??=[];if(s.ambientDay===s.day)return null;s.ambientDay=s.day;
+ const list=(DATA.ambient||[]).filter(a=>a.enabled!==false&&!seen.includes(a.id)&&conditionsPass(s,a.conditions));
+ let seed=(s.seed^Math.imul(s.day,2654435761)^0x42cafe11)>>>0;
+ const roll=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+ if(!list.length||roll()*100>=(DATA.settings.ambientChance??75))return null;
+ const pool=list.filter(a=>roll()*100<(a.chance??100));if(!pool.length)return null;
+ let n=roll()*pool.reduce((x,a)=>x+(a.weight??1),0),a=pool.at(-1);
+ for(const c of pool){n-=c.weight??1;if(n<0){a=c;break;}}
+ seen.push(a.id);return {id:a.id,title:a.title,body:a.body};
 }
 function mindForEvent(id,i,o,s){
  if(id==='burnout'||o.e.mind!==undefined)return o.e.mind||0;
@@ -342,18 +383,84 @@ function mindForEvent(id,i,o,s){
  if(id==='hairpull'&&i===0)return s.power>=8?-4:-14;
  let energy=o.e.energy||0;return clamp(Math.round(energy*.3),-8,12);
 }
-function dayHint(a,s){let m=a.customMind??mindForAction(a.id,s);return a.hint+(m?` · 精神 ${m>0?'+':''}${m}`:'');}
+function dayHint(a,s){if(a.id==='gray_date'&&grayPending(s))return '联系他 · 若见面才扣 ¥50';let m=a.customMind??mindForAction(a.id,s);return a.hint+(m?` · 精神 ${m>0?'+':''}${m}`:'');}
 function eventMindHint(e,c,i,s){let h=txt(c.hint,s);if(e.id==='burnout'||!c.ok(s))return h;let copy=JSON.parse(JSON.stringify(s)),o=c.fn(copy),m=mindForEvent(e.id,c.legacyIndex??i,o,copy);return h+(m?` · 精神 ${m>0?'+':''}${m}`:'');}
 
-function dayAct(s,id){if(s.phase!=='day')return false;let cashStart=s.cash;let a=actions(s).find(v=>v.id===id);if(!a||!a.ok)return false;let o=a.fn();let delta=apply(s,{...o.e,mind:o.e.mind??mindForAction(id,s)});for(let f of o.flags||[])set(s,f);if(o.indie!==undefined)s.indie=o.indie;applyRelations(s,o.relations);if(o.cardStyle)s.cardStyle=o.cardStyle;if(o.gray)s.gray=clamp(s.gray+o.gray,0,10);let extra='';if(o.job)join(s,o.job);if(o.move){s.district++;s.arrived=s.day;if(!solo(s)){s.job='solo';extra=' 原门店离职，等待新街区招募。';}}s.dayStartCash=cashStart;s.dayResult={title:a.title,text:o.text+extra,delta};let e=o.nextEvent&&EV[o.nextEvent]?EV[o.nextEvent]:pickEvent(s);if(o.end){s.forcedEnd=o.end;finish(s);return true;}s.event=e.id;s.phase=e.id==='indie_gift'?'dayextra':'night';return true;}
-function nightAct(s,i){if(!['night','dayextra'].includes(s.phase))return false;let dayExtra=s.phase==='dayextra';let e=EV[s.event],a=e?.choices[i];if(!a||!a.ok(s))return false;let startJob=s.job,o=a.fn(s);if(o.nextEvent){let linkDelta=apply(s,o.e);s.linkDelta=merge(s.linkDelta||{},linkDelta);applyRelations(s,o.relations);for(let f of o.flags||[])set(s,f);s.last[e.id]=s.day;if(!s.seen.includes(e.id))s.seen.push(e.id);s.event=o.nextEvent;return true;}let hadArrears=s.arrears;let mental=mindForEvent(e.id,a.legacyIndex??i,o,s);let delta=merge(s.linkDelta||{},apply(s,{...o.e,mind:mental}));delete s.linkDelta;s.last[e.id]=s.day;if(e.recruit)s.lastOffer=s.day;for(let f of o.flags||[])set(s,f);for(let j of o.offers||[])eventOffers(s,j);if(o.indie!==undefined)s.indie=o.indie;applyRelations(s,o.relations);if(o.gray)s.gray=clamp(s.gray+o.gray,0,10);if(o.grayMet)s.grayMet=o.grayMet;if(o.xzMet)s.xzMet=o.xzMet;s.hong=clamp(s.hong+(o.hong||0),-10,15);s.li=clamp(s.li+(o.li||0),-10,15);s.bro=clamp(s.bro+(o.bro||0),-10,15);if(o.close!==undefined&&startJob!=='solo')s.closed[startJob]=s.day+o.close;if(o.clearArrears)s.arrears=0;if(o.recover)s.arrears=Math.max(0,s.arrears-o.recover);
+// The original slot IDs are retained for save compatibility. They now mean morning and afternoon.
+const dayCapacity=s=>s.district>=1?2:1;
+const mainUsed=s=>(s.dayActions||[]).some(x=>x.slot==='main');
+const freeUsed=s=>(s.dayActions||[]).some(x=>x.slot==='free');
+const dayStage=s=>s.phase!=='day'?'done':!mainUsed(s)?'main':s.district>=1&&!freeUsed(s)?'free':'done';
+const dayRemaining=s=>dayStage(s)==='main'?dayCapacity(s):dayStage(s)==='free'?1:0;
+// One development/career action per day, in either time slot. Leisure is not subject to that quota.
+function majorAction(a){if(a.id==='rest'||a.id==='meal'||a.id==='walk_free'||a.id==='network')return false;if(a.id==='move'||a.id.startsWith('join_')||a.id.startsWith('indie_')||['power','look','tech','stream','solo','quit','shiftprep'].includes(a.id))return true;return a.slot==='main'||(a.slot==null&&!['日常','消费','人物关系'].includes(a.group));}
+function usedMajor(s){return (s.dayActions||[]).some(x=>x.major??majorAction(DATA.customActions?.find(a=>a.id===x.id)||DATA.actions?.find(a=>a.id===x.id)||{id:x.id}));}
+const canUseMain=s=>dayStage(s)!=='done'&&!usedMajor(s);
+function readyDayMessages(s){return events.filter(e=>e.dayMessage&&e.enabled!==false&&e.when(s)&&e.choices.some(c=>c.ok(s))&&!s.seen.includes(e.id)).sort((a,b)=>b.priority-a.priority);}
+function finishDay(s){
+ // Final invitations are guaranteed daytime messages, not night-pool competitors.
+ if(!s.dayLinkedEvent){const message=readyDayMessages(s)[0];if(message){s.event=message.id;s.phase='dayextra';s.dayMessage=true;s.dayExtraResume='night';s.dayExtraSlot=s.dayActions?.at(-1)?.slot||'main';s.awaitDayExtra=true;delete s.awaitNight;return true;}}
+ delete s.dayMessage;let e=s.dayLinkedEvent&&EV[s.dayLinkedEvent]?EV[s.dayLinkedEvent]:pickEvent(s);delete s.dayLinkedEvent;s.event=e.id;s.phase=e.id==='indie_gift'?'dayextra':'night';if(s.phase==='night')s.awaitNight=true;else delete s.awaitNight;return true;}
+function skipFree(s){if(dayStage(s)!=='free')return false;delete s.dayExtraReceipt;s.freeSkipped=true;return finishDay(s);}
+function maybeDayGift(s,id,stage){
+ const eligible=e=>e&&e.enabled!==false&&e.when(s)&&e.choices.some(c=>c.ok(s))&&(e.repeat?s.day-(s.last[e.id]??-100)>=(e.cooldown||4):!s.seen.includes(e.id));
+ const rolls=e=>e.chance>=100||rng(s)*100<e.chance;
+ let e=null;const gift=EV.indie_gift;
+ if(['stream','indie_content'].includes(id)&&s.day>1&&eligible(gift)&&rolls(gift))e=gift;
+ if(!e){const pool=events.filter(v=>v.afterActions?.includes(id)&&eligible(v)).sort((a,b)=>(b.priority||0)-(a.priority||0));e=pool.find(rolls);}
+ if(!e)return false;
+ s.dayExtraResume=dayStage(s)==='free'?'day':'night';s.dayExtraSlot=stage;s.event=e.id;s.phase='dayextra';s.awaitDayExtra=true;return true;
+}
+function dayAct(s,id){if(s.phase!=='day')return false;let stage=dayStage(s);if(stage==='done')return false;let a=actions(s).find(v=>v.id===id);if(!a||!a.ok)return false;delete s.dayExtraReceipt;let cashStart=s.cash;if(!Number.isFinite(s.dayStartCash))s.dayStartCash=cashStart;let o=actionNarrative(s,id,awardOutcome(s,a.fn()));let delta=apply(s,{...o.e,mind:o.e.mind??mindForAction(id,s)});for(let f of o.flags||[])set(s,f);if(o.indie!==undefined)s.indie=o.indie;applyRelations(s,o.relations);if(o.cardStyle)s.cardStyle=o.cardStyle;if(o.gray)s.gray=clamp(s.gray+o.gray,0,10);let extra='';
+ if(has(s,'gray_account_agreed')&&!has(s,'gray_declined')&&activeAccounts(s)){set(s,'gray_declined');set(s,'gray_blocked');extra+='\n你重新开通了账号。灰灰男的消息不再送达。';}
+if(o.job)join(s,o.job);if(o.move){s.district++;s.arrived=s.day;if(!solo(s)){s.job='solo';extra=' 原门店离职，等待新街区招募。';}}let item={id,slot:stage,major:majorAction(a),title:a.title,text:o.text+extra,delta};(s.dayActions??=[]).push(item);s.dayResult??={title:'',text:'',delta:{},actions:[]};(s.dayResult.actions??=[]).push(item);s.dayResult.title=s.dayResult.actions.map(x=>x.title).join(' / ');s.dayResult.text=s.dayResult.actions.map(x=>x.text).join('\n');merge(s.dayResult.delta,delta);rememberNpcs(s);if(o.end){s.forcedEnd=o.end;finish(s);return true;}if(o.nextEvent){s.dayLinkedEvent=o.nextEvent;return finishDay(s);}if(maybeDayGift(s,id,stage))return true;if(dayStage(s)==='free')return true;return finishDay(s);}
+// Fictional street-crowd encounter. All outcomes are locked when the screen is generated.
+const huntHints={
+ good:[['穿拖鞋的大叔','衣着普通，谈吐倒很从容。','round'],['安静的西装男','不太爱说话，手机屏幕一直亮着。','suit'],['拎着购物袋的人','看上去刚从商场出来，似乎很赶时间。','student'],['戴表的大哥','手腕上金光闪闪，正低头回消息。','suit']],
+ mixed:[['戴表的大哥','一直说自己是做生意的。','suit'],['格子衫青年','手机里全是工作群消息。','glasses'],['戴帽子的青年','他说自己是第一次来这条街。','cap'],['打扮精致的青年','在街口东张西望，似乎还没拿定主意。','student']],
+ poor:[['名牌哥','张口闭口都是格局，付款页面倒是半天没打开。','suit'],['团购型青年','一直在看手机，问了半天又说再想想。','glasses'],['路过的大叔','他在街口走来走去，似乎在等别人。','round'],['自拍达人','对着手机整理了半天头发。','cap']]
+};
+function canHunt(s,o,j,eventId){return j==='solo'&&s.energy>=10&&!o.skip&&!o.noCard&&!o.force&&!o.karaoke&&!o.end&&!o.hold&&o.hunt!==false&&(DATA.settings.huntChance?.[s.district]??0)>0&&(eventId==='opening_hunt'||rng(s)*100<(DATA.settings.huntChance?.[s.district]??0));}
+function createHunt(s){
+ const empty=clamp(.43-.008*s.charm-.004*s.fame,.22,.43), used=new Set(), candidates=[];
+ for(let i=0;i<3;i++){
+   // Alternative leads are a little less reliable than the regular draw. No unchosen card enters the archive.
+   const c=rng(s)<Math.min(.85,empty+(i===0?0:.14))?null:draw(s,'solo');
+   const signal=rng(s)<.65?(c?(c.r==='SR'||c.r==='SSR'?'good':c.r==='R'?'mixed':'poor'):'poor'):(['good','mixed','poor'][rand(s,0,2)]);
+   let pool=huntHints[signal].filter(v=>!used.has(v[0]));if(!pool.length)pool=huntHints[signal];const hint=pool[rand(s,0,pool.length-1)];used.add(hint[0]);
+   candidates.push({card:c?.id??null,name:['c6','c15'].includes(c?.id)?'独自来的姐姐':hint[0],clue:['c6','c15'].includes(c?.id)?'她在街口停了一会儿，似乎还没拿定主意。':hint[1],silhouette:['c6','c15'].includes(c?.id)?'woman':hint[2],competing:false});
+ }
+ // Randomize order so the baseline lead is not always in the first row.
+ for(let i=candidates.length-1;i>0;i--){let j=rand(s,0,i);[candidates[i],candidates[j]]=[candidates[j],candidates[i]];}
+ if(rng(s)<.66)candidates[rand(s,0,2)].competing=true;
+ return candidates;
+}
+function huntOptions(s){return (s.pending?.hunt||[]).map((c,i)=>{
+ const charmGate=12+s.district*3, protectedByFame=s.fame>=15+s.district*4;
+ const cost=c.competing&&s.charm<charmGate&&!protectedByFame?(s.power>=8?4:8):0;
+ return {index:i,name:c.name,clue:c.clue,silhouette:c.silhouette,competing:c.competing,energy:cost,mind:cost?(s.power>=8?2:4):0,ok:s.energy>cost};
+ });}
+function huntAct(s,i){if(s.phase!=='hunt'||!s.pending?.hunt)return false;
+ let p=s.pending,options=huntOptions(s);if(i===-1){const safe=options.filter(a=>!a.competing&&a.ok);if(!safe.length)return false;i=safe[rand(s,0,safe.length-1)].index;}
+ const a=options[i],c=p.hunt[i];if(!a?.ok||!c)return false;
+ const change=apply(s,{energy:-a.energy,mind:-a.mind});merge(p.delta,change);
+ const x=nightIncome(s,p.o,p.startJob,c.card);
+ const note=c.card?(c.name.includes('戴表')&&['N','R'].includes(CL[c.card].r)?'你这才发现，那块金光闪闪的表是假的。真身份和他的自我介绍相去甚远。':c.competing?(a.energy?'你和同行争了几句，好在最终获得了这次机会。':'同行也在留意对方，但这次对方主动选择了你。'):'你走近后，终于看清了来人的身份。'):'聊了半天，对方说自己只是路过。今晚的这条线索落空了。';
+ x.huntNote=note;x.huntDelta=change;if(!c.card)x.why=note;
+ p.income=x;delete p.hunt;s.encounterReadDay=s.day;
+ if(x.card){s.phase='client';return true;}return settleClient(s,0);
+}
+function nightAct(s,i){if(!['night','dayextra'].includes(s.phase))return false;let dayExtra=s.phase==='dayextra';if(dayExtra)delete s.awaitDayExtra;let e=EV[s.event],a=e?.choices[i];if(!a||!a.ok(s))return false;let startJob=s.job,o=awardOutcome(s,a.fn(s));if(o.nextEvent){let linkDelta=apply(s,o.e);s.linkDelta=merge(s.linkDelta||{},linkDelta);applyRelations(s,o.relations);for(let f of o.flags||[])set(s,f);s.last[e.id]=s.day;if(!s.seen.includes(e.id))s.seen.push(e.id);rememberNpcs(s);s.event=o.nextEvent;return true;}let hadArrears=s.arrears;let mental=mindForEvent(e.id,a.legacyIndex??i,o,s);let delta=merge(s.linkDelta||{},apply(s,{...o.e,mind:mental}));delete s.linkDelta;s.last[e.id]=s.day;if(e.recruit)s.lastOffer=s.day;for(let f of o.flags||[])set(s,f);for(let j of o.offers||[])eventOffers(s,j);if(o.indie!==undefined)s.indie=o.indie;applyRelations(s,o.relations);if(o.gray)s.gray=clamp(s.gray+o.gray,0,10);if(o.grayMet)s.grayMet=o.grayMet;if(o.xzMet)s.xzMet=o.xzMet;s.hong=clamp(s.hong+(o.hong||0),-10,15);s.li=clamp(s.li+(o.li||0),-10,15);s.bro=clamp(s.bro+(o.bro||0),-10,15);if(o.close!==undefined&&startJob!=='solo')s.closed[startJob]=s.day+o.close;if(o.clearArrears)s.arrears=0;if(o.recover)s.arrears=Math.max(0,s.arrears-o.recover);
 
  // The original livestream reward is a daytime follow-up, not a customer receipt.
  if(dayExtra&&!o.end&&!o.skip&&!o.noCard&&!o.hold&&!o.karaoke&&!o.job&&o.force===undefined&&o.mult===undefined){
    s.dayResult??={title:'白班行动',text:'',delta:{}};s.dayResult.delta=merge(s.dayResult.delta||{},delta);
-   (s.dayResult.extra??=[]).push({title:a.title,text:o.text,delta});
-   if(!s.seen.includes(e.id))s.seen.push(e.id);s.event=pickEvent(s).id;s.phase='night';s.awaitNight=true;return true;
+   const receipt={title:a.title,text:o.text,delta,slot:s.dayExtraSlot||s.dayActions?.at(-1)?.slot||'main'};
+   (s.dayResult.extra??=[]).push(receipt);s.dayExtraReceipt=receipt;
+   if(!s.seen.includes(e.id))s.seen.push(e.id);rememberNpcs(s);const resume=s.dayExtraResume;delete s.dayExtraResume;delete s.dayExtraSlot;
+   if(resume==='day'){s.phase='day';s.event=null;return true;}return finishDay(s);
  }
+ if(canHunt(s,o,startJob,e.id)){s.pending={eventId:e.id,title:e.title,choice:a.title,text:o.text,delta,income:null,hadArrears,o,startJob,hunt:createHunt(s)};s.phase='hunt';return true;}
  let x;if(o.noCard&&!solo(s)&&!closed(s)&&!o.skip&&s.energy>0){let q=job(s);x={j:s.job,base:q.base,gross:0,cut:0,net:q.base,held:0,card:null,energy:-10,why:'今晚空台，仅结算底薪。'};}else x=nightIncome(s,o,startJob);
  s.pending={eventId:e.id,title:e.title,choice:a.title,text:o.text,delta,income:x,hadArrears,o,startJob};
  if(x.card&&!o.karaoke&&!o.end){s.phase='client';return true;}
@@ -371,9 +478,10 @@ function settleClient(s,i){let p=s.pending;if(!p)return false;let x=p.income,o=p
  let encounterDelta={...p.delta};let delta=p.delta;merge(delta,apply(s,{cash:x.net,energy:x.energy,...extra}));s.earned+=x.net;
  if(o.job)join(s,o.job);if(!s.seen.includes(p.eventId))s.seen.push(p.eventId);
  const fee=livingCost(s);merge(delta,apply(s,{cash:-fee,mind:s.cash<fee?-5:0}));if(o.end)s.forcedEnd=o.end;else if(s.cash<rescueLimit(s))s.forcedEnd='insolvent';else if(s.mind===0)s.forcedEnd='burnout';
+ rememberNpcs(s);const ambient=pickAmbient(s);
  const dayNet=Number.isFinite(s.dayStartCash)?s.cash-s.dayStartCash:(s.dayResult?.delta?.cash||0)+(delta.cash||0);
- s.result={eventId:p.eventId,encounterDelta,title:p.title,choice:p.choice,text:p.text,delta,income:x,fee,karaoke:!!o.karaoke,jobChanged:p.startJob!==s.job,dayNet,otherCash:(delta.cash||0)-x.net+fee};
- s.history.push({day:s.day,district:s.district,job:p.startJob,action:s.dayResult?.title||'白班',event:p.title,eventId:p.eventId,choice:p.choice,delta:{...delta},income:x.net,card:x.card,cash:s.cash,dayNet,service:x.service||''});delete s.pending;s.phase='result';return true;
+ s.result={ambient,eventId:p.eventId,encounterDelta,title:p.title,choice:p.choice,text:p.text,delta,income:x,fee,karaoke:!!o.karaoke,jobChanged:p.startJob!==s.job,dayNet,otherCash:(delta.cash||0)-x.net+fee};
+ s.history.push({ambient,day:s.day,district:s.district,job:p.startJob,action:s.dayResult?.title||'白班',event:p.title,eventId:p.eventId,choice:p.choice,delta:{...delta},income:x.net,card:x.card,cash:s.cash,dayNet,service:x.service||''});delete s.pending;s.phase='result';return true;
 }
 function clientAct(s,i){return s.phase==='client'&&settleClient(s,i);}
 const legacyEndings=[
@@ -397,26 +505,63 @@ const legacyEndings=[
  {id:'worker',name:'本店优秀家人',test:s=>!solo(s),desc:'你从灵活就业进入了有组织的就业。领班说你很有潜力，希望你把潜力留在店里。'},
  {id:'ordinary',name:'淡村路尾·仍在营业',test:s=>true,desc:'三十天不算太长，也不算太短。你还在努力过日子。今晚先吃饭，明天再说。'}
 ];
-let ENDS=[];function finish(s){s.ending=(ENDS.find(e=>e.id===s.forcedEnd)||ENDS.find(e=>e.test(s))||ENDS.find(e=>e.id==='ordinary')||{id:'ordinary'}).id;s.phase='end';return s.ending;}
-function nextDay(s){if(s.phase!=='result')return false;if(s.day>=DAYS||s.forcedEnd){finish(s);return true;}s.day++;s.phase='day';delete s.dayStartCash;delete s.pending;delete s.linkDelta;delete s.awaitNight;s.event=null;s.result=null;s.dayResult=null;apply(s,DATA.settings.recovery);return true;}
+let ENDS=[],ACHIEVEMENTS=[];
+function collectAchievements(s){
+ const unlocked=s.achievements??=[];const days=s.achievementDays??={};
+ for(const a of ACHIEVEMENTS)if(!unlocked.includes(a.id)&&a.test(s)){unlocked.push(a.id);days[a.id]=s.day;}
+ return unlocked;
+}
+function finish(s){collectAchievements(s);s.ending=(ENDS.find(e=>e.id===s.forcedEnd)||ENDS.find(e=>e.test(s))||ENDS.find(e=>e.id==='ordinary')||{id:'ordinary'}).id;s.phase='end';return s.ending;}
+function nextDay(s){if(s.phase!=='result')return false;if(s.day>=DAYS||s.forcedEnd){finish(s);return true;}s.day++;s.phase='day';delete s.dayStartCash;s.dayActions=[];delete s.dayLinkedEvent;delete s.freeSkipped;delete s.dayExtraReceipt;delete s.awaitDayExtra;delete s.dayExtraResume;delete s.dayExtraSlot;delete s.dayMessage;delete s.pending;delete s.linkDelta;delete s.awaitNight;s.event=null;s.result=null;s.dayResult=null;apply(s,DATA.settings.recovery);collectAchievements(s);return true;}
 
 const ORIGINAL_EVENTS=Object.fromEntries(legacyEvents.map(e=>[e.id,e]));
 const ORIGINAL_ENDS=Object.fromEntries(legacyEndings.map(e=>[e.id,e]));
 const deepCopy=x=>JSON.parse(JSON.stringify(x));
 function relation(s,id){return ['hong','li','bro','gray'].includes(id)?(s[id]||0):(s.relations?.[id]||0)}
 function applyRelations(s,rels){for(const [id,n] of Object.entries(rels||{})){const npc=DATA.npcs.find(n=>n.id===id);if(!npc)continue;const v=clamp(relation(s,id)+Number(n),npc.min??-10,npc.max??15);if(['hong','li','bro','gray'].includes(id))s[id]=v;else(s.relations??={})[id]=v;}}
-function conditionValue(s,f){if(f.startsWith('flag:'))return has(s,f.slice(5));if(f.startsWith('seen:'))return s.seen.includes(f.slice(5));if(f.startsWith('relation:'))return relation(s,f.slice(9));if(f==='closed')return closed(s);if(f==='daysHere')return s.day-s.arrived;if(f==='online')return s.online||0;return s[f];}
+function knownNpc(s,n){return !!(s.knownPeople?.includes(n.id)||relation(s,n.id)!==0||(n.meetFlag&&has(s,n.meetFlag))||(n.meetEvents||[]).some(id=>s.seen.includes(id)));}
+function knownNpcs(s){return DATA.npcs.filter(n=>knownNpc(s,n));}
+function rememberNpcs(s){s.knownPeople=[...new Set([...(s.knownPeople||[]),...knownNpcs(s).map(n=>n.id)])];collectAchievements(s);}
+function conditionValue(s,f){if(f==='activeAccounts')return activeAccounts(s);if(f==='liveAccountActive')return liveAccountActive(s);if(f==='anonAccountActive')return anonAccountActive(s);if(f==='grayAccountReady')return grayAccountReady(s);if(f.startsWith('actionCount:'))return Number(s.actionCounts?.[f.slice(12)]||0);if(f.startsWith('clientSeen:'))return (s.clients||[]).includes(f.slice(11));if(f.startsWith('known:')){const n=DATA.npcs.find(n=>n.id===f.slice(6));return !!n&&knownNpc(s,n);}if(f.startsWith('flag:'))return has(s,f.slice(5));if(f.startsWith('seen:'))return s.seen.includes(f.slice(5));if(f.startsWith('daysSince:')){let k=f.slice(10);return Number.isFinite(s.last[k])?s.day-s.last[k]:k==='gray_meet'&&s.grayMet>0?s.day-s.grayMet:-1;}if(f.startsWith('relation:'))return relation(s,f.slice(9));if(f==='closed')return closed(s);if(f==='daysHere')return s.day-s.arrived;if(f==='online')return s.online||0;return s[f];}
 function conditionsPass(s,conditions=[]){return conditions.every(c=>{const a=conditionValue(s,c.field),b=c.value;switch(c.op){case 'eq':return a===b;case 'ne':return a!==b;case 'gte':return a>=b;case 'lte':return a<=b;case 'gt':return a>b;case 'lt':return a<b;case 'in':return Array.isArray(b)&&b.includes(a);default:return false;}})}
-function configuredOutcome(config,s,legacy){let branch=(config.branches||[]).find(b=>conditionsPass(s,b.conditions));if(branch)return deepCopy(branch.result);if(config.outcome==='legacy'&&legacy)return legacy();return deepCopy(config.result||{text:'',e:{}});}
+// Text-only variation: first matching group, deterministic shuffle without using the gameplay RNG.
+function actionNarrative(s,id,o){
+ const config=DATA.actions.find(a=>a.id===id&&a.district===s.district)||DATA.customActions?.find(a=>a.id===id);
+ const groups=Array.isArray(config?.textPool)?config.textPool:[];
+ const counts=s.actionCounts??={};const count=Number(counts[id]||0);
+ const history=s.actionTextHistory??={};
+ const groupKey=(g,i)=>g.key||id+':'+(config?.district??'all')+':'+i;
+ const roll=(g,i)=>{let h=(s.seed^Math.imul(count+1,2246822519))>>>0;for(const ch of groupKey(g,i))h=Math.imul(h^ch.codePointAt(0),16777619)>>>0;return (h%10000)/100;};
+ const ix=groups.findIndex((g,i)=>Array.isArray(g.texts)&&g.texts.some(t=>typeof t==='string'&&t.trim())&&conditionsPass(s,g.conditions||[])&&(g.maxUses==null||Number(history['uses:'+groupKey(g,i)]||0)<g.maxUses)&&(g.chance==null||roll(g,i)<g.chance));
+ counts[id]=count+1;
+ if(id==='gray_date'&&o.flags?.some(f=>['gray_account_request','gray_account_agreed','gray_blocked'].includes(f)))return o;
+ if(ix<0)return o;
+ const texts=[...new Set(groups[ix].texts.filter(t=>typeof t==='string'&&t.trim()).map(t=>t.trim()))];
+ const group=groups[ix],key=groupKey(group,ix);if(group.maxUses!=null)history['uses:'+key]=Number(history['uses:'+key]||0)+1;
+ const previous=history[id+':last'];let used=(history[key]||[]).filter(t=>texts.includes(t));let available=texts.filter(t=>!used.includes(t));
+ if(!available.length){used=[];available=texts.slice();}
+ if(available.length>1&&previous)available=available.filter(t=>t!==previous);
+ // independent deterministic hash; never call rng(s) here.
+ let h=(s.seed^Math.imul(count+1,2654435761))>>>0;for(const ch of key)h=Math.imul(h^ch.codePointAt(0),16777619)>>>0;
+ const chosen=available[h%available.length];history[key]=[...used,chosen];history[id+':last']=chosen;
+ const success=id==='stream'&&o.flags?.includes('viral');
+ return {...o,text:chosen+(success?'\n本场直播意外走红。':'')};
+}
+function configuredOutcome(config,s,legacy){let branch=(config.branches||[]).find(b=>conditionsPass(s,b.conditions));return branch?deepCopy(branch.result):config.outcome==='legacy'&&legacy?legacy():deepCopy(config.result||{text:'',e:{}});}
+function awardOutcome(s,o){if(o.end&&ACHIEVEMENTS.some(a=>a.id===o.end)){const unlocked=s.achievements??=[];if(!unlocked.includes(o.end)){unlocked.push(o.end);(s.achievementDays??={})[o.end]=s.day;}delete o.end;}return o;}
 function choiceFrom(c,original){return {title:c.title,hint:c.hint===null?(original?.hint??''):c.hint,legacyIndex:c.legacyIndex,ok:s=>(c.availability==='legacy'?(!original||original.ok(s)):true)&&conditionsPass(s,c.conditions),fn:s=>configuredOutcome(c,s,original?()=>original.fn(s):null)};}
 function configureData(d){DATA=d;DAYS=d.settings.days;DIST=d.settings.districts;reqs=d.settings.promotion;JOBS=Object.fromEntries(d.jobs.map(j=>[j.id,j]));clients=d.clients;CL=Object.fromEntries(clients.map(c=>[c.id,c]));SONGS=d.songs;
- events=d.events.map(def=>{const orig=ORIGINAL_EVENTS[def.id];return {id:def.id,title:def.title,body:def.body===null?(orig?.body||def.bodyExample||''):def.body,choices:def.choices.map(c=>choiceFrom(c,orig?.choices[c.legacyIndex])),enabled:def.system==='core'||def.enabled!==false,repeat:!!def.repeat,priority:def.priority||0,chance:def.chance??100,weight:def.weight??1,recruit:!!orig?.recruit,fallback:!!orig?.fallback,when:s=>def.enabled!==false&&def.trigger!=='linked'&&(def.trigger==='legacy'?(!orig?.when||orig.when(s)):true)&&conditionsPass(s,def.conditions)};});
+ events=d.events.map(def=>{const orig=ORIGINAL_EVENTS[def.id];return {id:def.id,title:def.title,body:def.body===null?(orig?.body||def.bodyExample||''):def.body,choices:def.choices.map(c=>choiceFrom(c,orig?.choices[c.legacyIndex])),enabled:def.system==='core'||def.enabled!==false,repeat:!!def.repeat,priority:def.priority||0,chance:def.chance??100,weight:def.weight??1,schedule:def.schedule||'normal',opening:!!def.opening,dayMessage:!!def.dayMessage,venueIntro:!!def.venueIntro,afterActions:Array.isArray(def.afterActions)?def.afterActions:[],maxWait:def.maxWait??3,cooldown:def.cooldown??d.settings.repeatCooldown??4,recruit:!!orig?.recruit,fallback:!!orig?.fallback,when:s=>def.enabled!==false&&def.trigger!=='linked'&&(def.trigger==='legacy'?(!orig?.when||orig.when(s)):true)&&conditionsPass(s,def.conditions)};});
  events.unshift(...makeKaraokeEvents());EV=Object.fromEntries(events.map(e=>[e.id,e]));
- ENDS=d.endings.filter(e=>e.enabled!==false||e.id==='ordinary').map(e=>({id:e.id,name:e.name,desc:e.desc,hint:e.hint||'',test:s=>s.forcedEnd===e.id||(e.id==='ordinary'?true:(e.trigger==='legacy'?!!ORIGINAL_ENDS[e.id]?.test(s):e.trigger!=='linked')&&conditionsPass(s,e.conditions))}));
+ const outcomes=d.endings.filter(e=>e.enabled!==false||e.id==='ordinary');
+ const compile=e=>({id:e.id,name:e.name,desc:e.desc,hint:e.hint||'',test:s=>s.forcedEnd===e.id||(e.id==='ordinary'?true:(e.trigger==='legacy'?!!ORIGINAL_ENDS[e.id]?.test(s):e.trigger!=='linked')&&conditionsPass(s,e.conditions))});
+ const isAchievement=e=>e.kind==='achievement'&&!['ordinary','insolvent','burnout'].includes(e.id);
+ ENDS=outcomes.filter(e=>!isAchievement(e)).map(compile);
+ ACHIEVEMENTS=outcomes.filter(isAchievement).map(e=>({...compile(e),test:s=>(e.trigger==='legacy'?!!ORIGINAL_ENDS[e.id]?.test(s):e.trigger==='custom')&&conditionsPass(s,e.conditions)}));
  // Explicitly requested endings always take precedence, with fallback last.
  const fallback=ENDS.find(e=>e.id==='ordinary');ENDS=ENDS.filter(e=>e.id!=='ordinary');if(fallback)ENDS.push(fallback);
  return d;
 }
-function actions(s){const defs=DATA.actions;let out=legacyActions(s).filter(a=>defs.find(x=>x.id===a.id&&x.district===s.district)?.enabled!==false||a.id==='move').map(a=>{let c=defs.find(x=>x.id===a.id&&x.district===s.district);if(!c)return a;return {...a,group:c.group||a.group,title:c.title??a.title,editedTitle:c.title!==null&&c.title!==undefined,hint:c.hint??a.hint,flavor:c.flavor??a.flavor,ok:(c.availability==='custom'?true:a.ok)&&conditionsPass(s,c.conditions),customMind:c.outcome==='custom'?c.result?.e?.mind:undefined,fn:()=>configuredOutcome(c,s,a.fn)};});for(const c of DATA.customActions||[]){if(c.enabled===false||!conditionsPass(s,c.showConditions))continue;out.push({id:c.id,group:c.group||'养成',title:c.title,hint:c.hint||'',flavor:c.flavor||'',editedTitle:true,ok:conditionsPass(s,c.conditions),customMind:c.result?.e?.mind,fn:()=>configuredOutcome(c,s,null)});}return out;}
+function actions(s){const defs=DATA.actions;let out=legacyActions(s).filter(a=>defs.find(x=>x.id===a.id&&x.district===s.district)?.enabled!==false||a.id==='move').map(a=>{let c=defs.find(x=>x.id===a.id&&x.district===s.district);if(!c)return a;return {...a,slot:c.slot,group:c.group||a.group,title:c.title??a.title,editedTitle:c.title!==null&&c.title!==undefined,hint:c.hint??a.hint,flavor:c.flavor??a.flavor,ok:(c.availability==='custom'?true:a.ok)&&conditionsPass(s,c.conditions),customMind:c.outcome==='custom'?c.result?.e?.mind:undefined,fn:()=>configuredOutcome(c,s,a.fn)};});for(const c of DATA.customActions||[]){if(c.enabled===false||!conditionsPass(s,c.showConditions))continue;out.push({id:c.id,slot:c.slot,group:c.group||'养成',title:c.title,hint:c.hint||'',flavor:c.flavor||'',editedTitle:true,ok:conditionsPass(s,c.conditions),customMind:((c.branches||[]).find(b=>conditionsPass(s,b.conditions))?.result||c.result)?.e?.mind,fn:()=>configuredOutcome(c,s,null)});}if(has(s,'live_closed'))out=out.filter(a=>!['stream','indie_content','indie_account','indie_wechat','fan_date'].includes(a.id));if(s.phase!=='day')return out;return out.map(a=>{let reason='';if(dayStage(s)==='done')reason='今天的行动已经结束';else if(majorAction(a)&&usedMajor(s))reason='今日已安排提升或事业行动';else if(a.id!=='rest'&&(s.dayActions||[]).some(x=>x.id===a.id))reason='今天已经做过这项行动';return {...a,ok:a.ok&&!reason,disabledReason:reason||(!a.ok?'当前条件不足':'')};});}
 configureData(DATA);
-window.StreetEngine={configureData,get data(){return DATA},get events(){return events},get endings(){return ENDS},get jobs(){return JOBS},fresh,actions,dayAct,nightAct,clientAct,clientOptions,serviceQuote,nextDay,pickEvent,finish,conditionsPass,relation,apply,stats:STATS,txt,eventMindHint,dayHint,applyRelations};
+window.StreetEngine={configureData,get data(){return DATA},get events(){return events},get endings(){return ENDS},get achievements(){return ACHIEVEMENTS},collectAchievements,activeAccounts,liveAccountActive,anonAccountActive,grayAccountReady,readyDayMessages,get jobs(){return JOBS},fresh,actions,dayAct,skipFree,knownNpcs,pickAmbient,dayStage,dayCapacity,dayRemaining,canUseMain,usedMajor,majorAction,nightAct,huntAct,huntOptions,clientAct,clientOptions,serviceQuote,nextDay,pickEvent,finish,conditionsPass,relation,apply,stats:STATS,txt,eventMindHint,dayHint,applyRelations};
