@@ -6,7 +6,7 @@ let DIST=DATA.settings.districts;
 let JOBS=Object.fromEntries(DATA.jobs.map(j=>[j.id,j]));
 const STATS={cash:'存款',charm:'魅力',power:'战力',fame:'名声',energy:'体力',mind:'精神',tech:'科技值',online:'网络人气'};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const fresh=(seed=Date.now()>>>0)=>({v:8,dayActions:[],actionCounts:{},actionTextHistory:{},relations:{},storyQueue:{},ambientSeen:[],knownPeople:[],achievements:[],achievementDays:{},indie:0,cardStyle:null,gray:0,grayMet:0,xzMet:0,seed:seed||1,day:1,phase:'day',district:0,arrived:1,job:'solo',cash:130,charm:4,power:4,fame:0,online:0,energy:76,mind:85,tech:0,flags:{},hong:0,li:0,bro:0,closed:{},arrears:0,arrearsSince:0,earned:0,ssr:0,clients:[],seen:[],last:{},lastOffer:0,history:[],event:null,dayResult:null,result:null,ending:null});
+const fresh=(seed=Date.now()>>>0)=>({v:8,hostSpent:0,dayActions:[],actionCounts:{},actionTextHistory:{},relations:{},storyQueue:{},ambientSeen:[],knownPeople:[],achievements:[],achievementDays:{},indie:0,cardStyle:null,gray:0,grayMet:0,xzMet:0,seed:seed||1,day:1,phase:'day',district:0,arrived:1,job:'solo',cash:130,charm:4,power:4,fame:0,online:0,energy:76,mind:85,tech:0,flags:{},hong:0,li:0,bro:0,closed:{},arrears:0,arrearsSince:0,earned:0,ssr:0,clients:[],seen:[],last:{},lastOffer:0,history:[],event:null,dayResult:null,result:null,ending:null});
 function rng(s){s.seed=(Math.imul(s.seed,1664525)+1013904223)>>>0;return s.seed/4294967296;}
 const rand=(s,a,b)=>a+Math.floor(rng(s)*(b-a+1));
 const has=(s,f)=>!!s.flags[f];const set=(s,f)=>s.flags[f]=true;
@@ -89,13 +89,23 @@ const legacyActions=(s)=>{
 let clients=DATA.clients;let CL=Object.fromEntries(clients.map(c=>[c.id,c]));
 const tiers=['N','R','SR','SSR'];
 function odds(s,j=s.job){if(j!=='solo')return JOBS[j].rar;return DATA.settings.soloRarity[s.district];}
-function draw(s,j,forced){let r;if(forced)r=forced;else {let roll=rng(s)*100;let a=odds(s,j);r=tiers[3];for(let i=0;i<4;i++){roll-=a[i];if(roll<0){r=tiers[i];break;}}}let list=clients.filter(c=>c.r===r);return list[rand(s,0,list.length-1)];}
+/* NS_V10_15 */
+// Draw from available rarity pools without repeating a real card in the same encounter.
+function draw(s,j,forced,excluded=new Set()){
+ const available=clients.filter(c=>c&&c.id&&!excluded.has(c.id));if(!available.length)return null;
+ let pool=forced?available.filter(c=>c.r===forced):[];
+ if(!pool.length){const a=odds(s,j)||[100,0,0,0];const groups=tiers.map((r,i)=>({cards:available.filter(c=>c.r===r),weight:Math.max(0,Number(a[i])||0)})).filter(g=>g.cards.length&&g.weight>0);const total=groups.reduce((n,g)=>n+g.weight,0);
+ if(total>0){let roll=rng(s)*total;pool=groups.at(-1).cards;for(const g of groups){roll-=g.weight;if(roll<0){pool=g.cards;break;}}}else return null;}
+ return pool[rand(s,0,pool.length-1)];
+}
 function nightIncome(s,o,startJob,selectedCard=undefined){const q=JOBS[startJob];let isSolo=startJob==='solo';let x={j:startJob,base:0,gross:0,cut:0,net:0,card:null,held:0,why:'',energy:0};
+ if(Number.isFinite(o.fixedNightPay)&&o.fixedNightPay>=0){x.fixedPay=true;x.gross=Math.round(o.fixedNightPay);x.net=x.gross;x.why=o.skipReason||'额外工作已结算。';return x;}
  if(o.skip||s.energy===0){x.why=o.skipReason||(s.energy===0?'体力耗尽，今日休班。':'今天休班，收入为零。');return x;}
  if(!isSolo&&(s.closed[startJob]||0)>=s.day){x.why='门店停业，领班群里只剩一个「收到」。';return x;}
+ if(startJob==='biz'){x.bizShift=true;x.ringFee=ringFee();}
  let empty=isSolo?clamp(.43-.008*s.charm-.004*s.fame,.22,.43):[.06,.09,.12][s.district];
- if(selectedCard===null||selectedCard===undefined&&!o.force&&!o.karaoke&&rng(s)<empty){x.why=isSolo?'今晚空军。你成功在路灯下完成了八千步。':'今晚空台，工资条只剩底薪。';x.energy=isSolo?-10:-12;x.base=q.base;x.net=q.base;if(o.hold){x.held=x.net;x.net=0;s.arrears+=x.held;}return x;}
- let c=selectedCard===undefined?draw(s,startJob,o.force):CL[selectedCard];x.card=c.id;if(!s.clients.includes(c.id))s.clients.push(c.id);if(c.r==='SSR')s.ssr++;
+ if(selectedCard===null||selectedCard===undefined&&!o.force&&!o.karaoke&&rng(s)<empty){x.why=isSolo?'今晚空军。你成功在路灯下完成了八千步。':startJob==='biz'?'打白板：没有接待收入，入场费照付。':'今晚空台，工资条只剩底薪。';x.energy=isSolo?-10:-12;x.base=startJob==='biz'?0:q.base;x.net=x.base;if(o.hold){x.held=x.net;x.net=0;s.arrears+=x.held;}return x;}
+ let c=selectedCard===undefined?draw(s,startJob,o.force):CL[selectedCard];if(!c)return nightIncome(s,o,startJob,null);x.card=c.id;if(!s.clients.includes(c.id))s.clients.push(c.id);x.ssrPending=c.r==='SSR';
  let mult=(.91+s.district*.12+Math.min(s.charm,20)*.012)*(s.mind<30?.8:1);
  x.gross=Math.round(c.value*mult*(o.mult??1));x.base=q.base;x.cut=Math.round(x.gross*q.cut);x.songAdjustment=o.songAdjustment||0;x.net=x.base+x.gross-x.cut+x.songAdjustment;
  if(o.hold){x.hold=true;x.why='财务把今晚的工资发到了未来。';}
@@ -411,49 +421,95 @@ function maybeDayGift(s,id,stage){
  if(!e)return false;
  s.dayExtraResume=dayStage(s)==='free'?'day':'night';s.dayExtraSlot=stage;s.event=e.id;s.phase='dayextra';s.awaitDayExtra=true;return true;
 }
-function dayAct(s,id){if(s.phase!=='day')return false;let stage=dayStage(s);if(stage==='done')return false;let a=actions(s).find(v=>v.id===id);if(!a||!a.ok)return false;delete s.dayExtraReceipt;let cashStart=s.cash;if(!Number.isFinite(s.dayStartCash))s.dayStartCash=cashStart;let o=actionNarrative(s,id,awardOutcome(s,a.fn()));let delta=apply(s,{...o.e,mind:o.e.mind??mindForAction(id,s)});for(let f of o.flags||[])set(s,f);if(o.indie!==undefined)s.indie=o.indie;applyRelations(s,o.relations);if(o.cardStyle)s.cardStyle=o.cardStyle;if(o.gray)s.gray=clamp(s.gray+o.gray,0,10);let extra='';
+/* NS_V10_13 */
+/* NS_V10_16: fictional game finance and venue rank. All persistent data stays in the existing save. */
+const financeRules=()=>{
+ const c=DATA.settings.finance||{},n=(k,d,min,max)=>Number.isFinite(c[k])?clamp(c[k],min,max):d;
+ return {sisterRelation:Math.round(n('sisterRelation',3,0,15)),sisterPenalty:Math.round(n('sisterPenalty',2,0,15)),sisterLimit:Math.round(n('sisterLimit',450,1,5000)),microLimit:Math.round(n('microLimit',700,1,5000)),microRate:n('microRate',2,0,20),microTerm:Math.round(n('microTerm',7,1,30))};
+};
+const loanList=s=>Array.isArray(s.loans)?s.loans:[];
+const loanBalance=l=>Math.max(0,Number(l.principal)||0)+Math.max(0,Number(l.interest)||0);
+const debtBalance=s=>loanList(s).reduce((a,l)=>a+loanBalance(l),0);
+const loanOverdue=s=>loanList(s).some(l=>l.source==='micro'&&loanBalance(l)>0&&s.day>l.dueDay);
+const netWorth=s=>s.cash-debtBalance(s);
+const ringFee=()=>Math.round(clamp(Number.isFinite(DATA.settings.ringFee)?DATA.settings.ringFee:35,0,500));
+const ringRank=s=>has(s,'ring_black')?2:has(s,'ring_orange')?1:0;
+const ringNames=['红环·新人','橙环·资深员工','黑环·门店红牌'];
+const bizShifts=s=>(s.history||[]).filter(h=>h.bizShift===true).length;
+const bizServed=s=>(s.history||[]).filter(h=>h.bizShift===true&&!!h.card&&!h.rejected).length;
+const bizLastEmpty=s=>{const h=s.history?.at(-1);return !!(h?.bizShift&&!h.card);};
+function loanTick(s){let total=0;for(const l of loanList(s)){if(l.source!=='micro'||!loanBalance(l))continue;const days=Math.max(0,s.day-(l.lastDay??l.day));if(!days)continue;const fee=Math.ceil(l.principal*l.rate/100)*days;l.interest+=fee;l.lastDay=s.day;total+=fee;}return total;}
+function financeOptions(s){
+ if(s.phase!=='result'||s.forcedEnd&&s.forcedEnd!=='insolvent')return [];
+ const rules=financeRules(),loans=loanList(s),opts=[];
+ if(s.cash<0&&s.day<DAYS){
+  const needed=Math.max(-s.cash+livingCost(s),[120,220,350][s.district]);
+  for(const source of ['hong','li','micro']){
+   if(loans.some(l=>l.source===source))continue;
+   const micro=source==='micro',npc=DATA.npcs.find(n=>n.id===source);
+   if(!micro&&(!npc||!knownNpc(s,npc)||relation(s,source)<rules.sisterRelation))continue;
+   const amount=Math.min(needed,micro?rules.microLimit:rules.sisterLimit);
+   if(amount<=0)continue;
+   opts.push({id:'borrow:'+source,kind:'borrow',source,amount,title:micro?'借一笔小贷':'向'+npc.name+'借钱',hint:micro?`到账 ${money(amount)} · 每日按剩余本金计息 ${rules.microRate}%（游戏数值） · ${rules.microTerm}天到期`:`到账 ${money(amount)} · 无息 · ${npc.name}好感 −${rules.sisterPenalty}`});
+  }
+ }
+ if(s.cash>0){for(const l of loans){const amount=Math.min(Math.floor(s.cash),loanBalance(l));if(amount<=0)continue;const title=l.source==='micro'?'小贷':DATA.npcs.find(n=>n.id===l.source)?.name||'姐妹';opts.push({id:'repay:'+l.source+':'+amount,kind:'repay',source:l.source,amount,title:'还'+title+' '+money(amount),hint:amount===loanBalance(l)?'一次还清':'部分偿还，先还利息'});if(amount>100)opts.push({id:'repay:'+l.source+':100',kind:'repay',source:l.source,amount:100,title:'先还'+title+' ¥100',hint:'保留其余现金'});}}
+ return opts;
+}
+function financeAct(s,id){const opt=financeOptions(s).find(x=>x.id===id);if(!opt)return false;const rules=financeRules();let change=0;
+ if(opt.kind==='borrow'){
+  const micro=opt.source==='micro';const l={source:opt.source,day:s.day,lastDay:s.day,dueDay:micro?s.day+rules.microTerm:null,principal:opt.amount,interest:0,rate:micro?rules.microRate:0,borrowed:opt.amount,penalty:micro?0:rules.sisterPenalty};(s.loans??=[]).push(l);change=opt.amount;
+  if(!micro)applyRelations(s,{[opt.source]:-l.penalty});
+ }else{
+  const l=loanList(s).find(l=>l.source===opt.source);const toInterest=Math.min(l.interest,opt.amount),toPrincipal=opt.amount-toInterest;l.interest-=toInterest;l.principal-=toPrincipal;s.loanPaid=(Number(s.loanPaid)||0)+toPrincipal;change=-opt.amount;
+  if(!loanBalance(l)&&l.source!=='micro'&&!l.repaid){applyRelations(s,{[l.source]:l.penalty});l.repaid=true;}
+ }
+ apply(s,{cash:change});const r=s.result;const move={kind:opt.kind,source:opt.source,title:opt.title,amount:change};(r.financeMoves??=[]).push(move);r.financeNet=(r.financeNet||0)+change;r.delta??={};r.delta.cash=(r.delta.cash||0)+change;r.dayNet=(r.dayNet??0)+change;const h=s.history?.at(-1);if(h&&h.day===s.day){h.delta??={};h.delta.cash=(h.delta.cash||0)+change;h.dayNet=(h.dayNet??0)+change;h.cash=s.cash;(h.financeMoves??=[]).push({...move});h.debtBalance=debtBalance(s);}
+ if(s.forcedEnd==='insolvent'&&s.cash>=rescueLimit(s)){delete s.forcedEnd;if(s.mind===0)s.forcedEnd='burnout';}collectAchievements(s);return true;
+}
+
+function countHostSpend(s,a,d){if(a.hostSpend&&Number.isFinite(d.cash)&&d.cash<0)s.hostSpent=Math.max(0,Number(s.hostSpent)||0)-d.cash;}
+function dayAct(s,id){if(s.phase!=='day')return false;let stage=dayStage(s);if(stage==='done')return false;let a=actions(s).find(v=>v.id===id);if(!a||!a.ok)return false;delete s.dayExtraReceipt;let cashStart=s.cash;if(!Number.isFinite(s.dayStartCash))s.dayStartCash=cashStart;let o=actionNarrative(s,id,awardOutcome(s,a.fn()));let delta=apply(s,{...o.e,mind:o.e.mind??mindForAction(id,s)});countHostSpend(s,a,delta);for(let f of o.flags||[])set(s,f);if(o.indie!==undefined)s.indie=o.indie;applyRelations(s,o.relations);if(o.cardStyle)s.cardStyle=o.cardStyle;if(o.gray)s.gray=clamp(s.gray+o.gray,0,10);let extra='';
  if(has(s,'gray_account_agreed')&&!has(s,'gray_declined')&&activeAccounts(s)){set(s,'gray_declined');set(s,'gray_blocked');extra+='\n你重新开通了账号。灰灰男的消息不再送达。';}
 if(o.job)join(s,o.job);if(o.move){s.district++;s.arrived=s.day;if(!solo(s)){s.job='solo';extra=' 原门店离职，等待新街区招募。';}}let item={id,slot:stage,major:majorAction(a),title:a.title,text:o.text+extra,delta};(s.dayActions??=[]).push(item);s.dayResult??={title:'',text:'',delta:{},actions:[]};(s.dayResult.actions??=[]).push(item);s.dayResult.title=s.dayResult.actions.map(x=>x.title).join(' / ');s.dayResult.text=s.dayResult.actions.map(x=>x.text).join('\n');merge(s.dayResult.delta,delta);rememberNpcs(s);if(o.end){s.forcedEnd=o.end;finish(s);return true;}if(o.nextEvent){s.dayLinkedEvent=o.nextEvent;return finishDay(s);}if(maybeDayGift(s,id,stage))return true;if(dayStage(s)==='free')return true;return finishDay(s);}
-// Fictional street-crowd encounter. All outcomes are locked when the screen is generated.
-const huntHints={
- good:[['穿拖鞋的大叔','衣着普通，谈吐倒很从容。','round'],['安静的西装男','不太爱说话，手机屏幕一直亮着。','suit'],['拎着购物袋的人','看上去刚从商场出来，似乎很赶时间。','student'],['戴表的大哥','手腕上金光闪闪，正低头回消息。','suit']],
- mixed:[['戴表的大哥','一直说自己是做生意的。','suit'],['格子衫青年','手机里全是工作群消息。','glasses'],['戴帽子的青年','他说自己是第一次来这条街。','cap'],['打扮精致的青年','在街口东张西望，似乎还没拿定主意。','student']],
- poor:[['名牌哥','张口闭口都是格局，付款页面倒是半天没打开。','suit'],['团购型青年','一直在看手机，问了半天又说再想想。','glasses'],['路过的大叔','他在街口走来走去，似乎在等别人。','round'],['自拍达人','对着手机整理了半天头发。','cap']]
-};
-function canHunt(s,o,j,eventId){return j==='solo'&&s.energy>=10&&!o.skip&&!o.noCard&&!o.force&&!o.karaoke&&!o.end&&!o.hold&&o.hunt!==false&&(DATA.settings.huntChance?.[s.district]??0)>0&&(eventId==='opening_hunt'||rng(s)*100<(DATA.settings.huntChance?.[s.district]??0));}
+// Each observation belongs to its locked card ID. Empty leads have their own plausible clues.
+const huntPassers=[
+ {name:'在路边等人的来客',clue:'反复看着路口，似乎约好了在这里碰头。',silhouette:'round'},
+ {name:'边走边看地图的人',clue:'手机上开着导航，不停确认前面的路名。',silhouette:'cap'},
+ {name:'拎东西赶路的人',clue:'手里拎着刚买的东西，脚步一直没有停下来。',silhouette:'suit'}
+];
+const huntSilhouetteNames={suit:'衣着整齐的来客',student:'背包来客',cap:'戴帽子的来客',helmet:'戴安全帽的来客',glasses:'戴眼镜的来客',round:'站在路边的来客',fit:'穿运动衣的来客',woman:'独自来的姐姐'};
+function huntProfile(c,i=0){if(!c)return {...huntPassers[i%huntPassers.length]};const silhouette=Object.hasOwn(huntSilhouetteNames,c.silhouette)?c.silhouette:'suit';return {name:typeof c.huntName==='string'&&c.huntName.trim()?c.huntName:huntSilhouetteNames[silhouette],clue:typeof c.huntClue==='string'&&c.huntClue.trim()?c.huntClue:'暂时看不出更多信息。',silhouette};}
+function canHunt(s,o,j,eventId){return j==='solo'&&s.energy>=10&&!Number.isFinite(o.fixedNightPay)&&!o.skip&&!o.noCard&&!o.force&&!o.karaoke&&!o.end&&!o.hold&&o.hunt!==false&&(DATA.settings.huntChance?.[s.district]??0)>0&&(eventId==='opening_hunt'||rng(s)*100<(DATA.settings.huntChance?.[s.district]??0));}
 function createHunt(s){
- const empty=clamp(.43-.008*s.charm-.004*s.fame,.22,.43), used=new Set(), candidates=[];
- for(let i=0;i<3;i++){
-   // Alternative leads are a little less reliable than the regular draw. No unchosen card enters the archive.
-   const c=rng(s)<Math.min(.85,empty+(i===0?0:.14))?null:draw(s,'solo');
-   const signal=rng(s)<.65?(c?(c.r==='SR'||c.r==='SSR'?'good':c.r==='R'?'mixed':'poor'):'poor'):(['good','mixed','poor'][rand(s,0,2)]);
-   let pool=huntHints[signal].filter(v=>!used.has(v[0]));if(!pool.length)pool=huntHints[signal];const hint=pool[rand(s,0,pool.length-1)];used.add(hint[0]);
-   candidates.push({card:c?.id??null,name:['c6','c15'].includes(c?.id)?'独自来的姐姐':hint[0],clue:['c6','c15'].includes(c?.id)?'她在街口停了一会儿，似乎还没拿定主意。':hint[1],silhouette:['c6','c15'].includes(c?.id)?'woman':hint[2],competing:false});
- }
- // Randomize order so the baseline lead is not always in the first row.
- for(let i=candidates.length-1;i>0;i--){let j=rand(s,0,i);[candidates[i],candidates[j]]=[candidates[j],candidates[i]];}
- if(rng(s)<.66)candidates[rand(s,0,2)].competing=true;
- return candidates;
+ const empty=clamp(.43-.008*s.charm-.004*s.fame,.22,.43),used=new Set(),candidates=[];
+ for(let i=0;i<3;i++){const c=rng(s)<Math.min(.85,empty+(i===0?0:.14))?null:draw(s,'solo',undefined,used);if(c)used.add(c.id);candidates.push({v:2,card:c?.id??null,...huntProfile(c,i),competing:false});}
+ // A screen with no viable answer has no deduction value. Guarantee one real lead, when cards exist.
+ if(!used.size&&clients.length){const c=draw(s,'solo');if(c){const i=rand(s,0,2);candidates[i]={v:2,card:c.id,...huntProfile(c,i),competing:false};}}
+ for(let i=candidates.length-1;i>0;i--){const j=rand(s,0,i);[candidates[i],candidates[j]]=[candidates[j],candidates[i]];}
+ if(rng(s)<.66)candidates[rand(s,0,2)].competing=true;return candidates;
 }
-function huntOptions(s){return (s.pending?.hunt||[]).map((c,i)=>{
- const charmGate=12+s.district*3, protectedByFame=s.fame>=15+s.district*4;
+// Old pending encounters may contain duplicate/removed card IDs or unrelated public-library clues.
+// Repair display without rolling RNG or changing the first occurrence of any real identity.
+function resolvedHunt(s){const used=new Set();return (s.pending?.hunt||[]).map((raw,i)=>{const c=raw||{},card=c.card&&Object.hasOwn(CL,c.card)&&!used.has(c.card)?CL[c.card]:null;if(card)used.add(card.id);if(c.v===2&&c.card===(card?.id??null)&&c.name&&c.clue&&c.silhouette)return c;return {v:2,card:card?.id??null,...huntProfile(card,i),competing:!!c.competing};});}
+function huntOptions(s){return resolvedHunt(s).map((c,i)=>{
+ const charmGate=12+s.district*3,protectedByFame=s.fame>=15+s.district*4;
  const cost=c.competing&&s.charm<charmGate&&!protectedByFame?(s.power>=8?4:8):0;
- return {index:i,name:c.name,clue:c.clue,silhouette:c.silhouette,competing:c.competing,energy:cost,mind:cost?(s.power>=8?2:4):0,ok:s.energy>cost};
- });}
+ return {index:i,name:c.name,clue:c.clue,silhouette:c.silhouette,competing:c.competing,energy:cost,mind:cost?(s.power>=8?2:4):0,ok:s.energy>cost};});}
 function huntAct(s,i){if(s.phase!=='hunt'||!s.pending?.hunt)return false;
- let p=s.pending,options=huntOptions(s);if(i===-1){const safe=options.filter(a=>!a.competing&&a.ok);if(!safe.length)return false;i=safe[rand(s,0,safe.length-1)].index;}
- const a=options[i],c=p.hunt[i];if(!a?.ok||!c)return false;
+ const p=s.pending,leads=resolvedHunt(s),options=huntOptions(s);if(i===-1){const safe=options.filter(a=>!a.competing&&a.ok);if(!safe.length)return false;i=safe[rand(s,0,safe.length-1)].index;}
+ const a=options[i],c=leads[i];if(!a?.ok||!c)return false;
  const change=apply(s,{energy:-a.energy,mind:-a.mind});merge(p.delta,change);
  const x=nightIncome(s,p.o,p.startJob,c.card);
- const note=c.card?(c.name.includes('戴表')&&['N','R'].includes(CL[c.card].r)?'你这才发现，那块金光闪闪的表是假的。真身份和他的自我介绍相去甚远。':c.competing?(a.energy?'你和同行争了几句，好在最终获得了这次机会。':'同行也在留意对方，但这次对方主动选择了你。'):'你走近后，终于看清了来人的身份。'):'聊了半天，对方说自己只是路过。今晚的这条线索落空了。';
- x.huntNote=note;x.huntDelta=change;if(!c.card)x.why=note;
- p.income=x;delete p.hunt;s.encounterReadDay=s.day;
+ const note=c.card?(c.competing?(a.energy?'你和同行争了几句，好在最终获得了这次机会。':'同行也在留意对方，但这次对方主动选择了你。'):'你走近后，终于认出了这位来客。'):'你走近才发现，对方只是路过。今晚的这条线索落空了。';
+ x.huntNote=note;x.huntDelta=change;if(!c.card)x.why=note;p.income=x;delete p.hunt;s.encounterReadDay=s.day;
  if(x.card){s.phase='client';return true;}return settleClient(s,0);
 }
-function nightAct(s,i){if(!['night','dayextra'].includes(s.phase))return false;let dayExtra=s.phase==='dayextra';if(dayExtra)delete s.awaitDayExtra;let e=EV[s.event],a=e?.choices[i];if(!a||!a.ok(s))return false;let startJob=s.job,o=awardOutcome(s,a.fn(s));if(o.nextEvent){let linkDelta=apply(s,o.e);s.linkDelta=merge(s.linkDelta||{},linkDelta);applyRelations(s,o.relations);for(let f of o.flags||[])set(s,f);s.last[e.id]=s.day;if(!s.seen.includes(e.id))s.seen.push(e.id);rememberNpcs(s);s.event=o.nextEvent;return true;}let hadArrears=s.arrears;let mental=mindForEvent(e.id,a.legacyIndex??i,o,s);let delta=merge(s.linkDelta||{},apply(s,{...o.e,mind:mental}));delete s.linkDelta;s.last[e.id]=s.day;if(e.recruit)s.lastOffer=s.day;for(let f of o.flags||[])set(s,f);for(let j of o.offers||[])eventOffers(s,j);if(o.indie!==undefined)s.indie=o.indie;applyRelations(s,o.relations);if(o.gray)s.gray=clamp(s.gray+o.gray,0,10);if(o.grayMet)s.grayMet=o.grayMet;if(o.xzMet)s.xzMet=o.xzMet;s.hong=clamp(s.hong+(o.hong||0),-10,15);s.li=clamp(s.li+(o.li||0),-10,15);s.bro=clamp(s.bro+(o.bro||0),-10,15);if(o.close!==undefined&&startJob!=='solo')s.closed[startJob]=s.day+o.close;if(o.clearArrears)s.arrears=0;if(o.recover)s.arrears=Math.max(0,s.arrears-o.recover);
+
+function nightAct(s,i){if(!['night','dayextra'].includes(s.phase))return false;let dayExtra=s.phase==='dayextra';if(dayExtra)delete s.awaitDayExtra;let e=EV[s.event],a=e?.choices[i];if(!a||!a.ok(s))return false;let startJob=s.job,o=awardOutcome(s,a.fn(s));if(o.nextEvent){let linkDelta=apply(s,o.e);countHostSpend(s,a,linkDelta);s.linkDelta=merge(s.linkDelta||{},linkDelta);applyRelations(s,o.relations);for(let f of o.flags||[])set(s,f);s.last[e.id]=s.day;if(!s.seen.includes(e.id))s.seen.push(e.id);rememberNpcs(s);s.event=o.nextEvent;return true;}let hadArrears=s.arrears;let mental=mindForEvent(e.id,a.legacyIndex??i,o,s);let directDelta=apply(s,{...o.e,mind:mental});countHostSpend(s,a,directDelta);let delta=merge(s.linkDelta||{},directDelta);delete s.linkDelta;s.last[e.id]=s.day;if(e.recruit)s.lastOffer=s.day;for(let f of o.flags||[])set(s,f);for(let j of o.offers||[])eventOffers(s,j);if(o.indie!==undefined)s.indie=o.indie;applyRelations(s,o.relations);if(o.gray)s.gray=clamp(s.gray+o.gray,0,10);if(o.grayMet)s.grayMet=o.grayMet;if(o.xzMet)s.xzMet=o.xzMet;s.hong=clamp(s.hong+(o.hong||0),-10,15);s.li=clamp(s.li+(o.li||0),-10,15);s.bro=clamp(s.bro+(o.bro||0),-10,15);if(o.close!==undefined&&startJob!=='solo')s.closed[startJob]=s.day+o.close;if(o.clearArrears)s.arrears=0;if(o.recover)s.arrears=Math.max(0,s.arrears-o.recover);
 
  // The original livestream reward is a daytime follow-up, not a customer receipt.
- if(dayExtra&&!o.end&&!o.skip&&!o.noCard&&!o.hold&&!o.karaoke&&!o.job&&o.force===undefined&&o.mult===undefined){
+ if(dayExtra&&!o.end&&!o.skip&&!o.noCard&&!o.hold&&!o.karaoke&&!o.job&&o.force===undefined&&o.mult===undefined&&!Number.isFinite(o.fixedNightPay)){
    s.dayResult??={title:'白班行动',text:'',delta:{}};s.dayResult.delta=merge(s.dayResult.delta||{},delta);
    const receipt={title:a.title,text:o.text,delta,slot:s.dayExtraSlot||s.dayActions?.at(-1)?.slot||'main'};
    (s.dayResult.extra??=[]).push(receipt);s.dayExtraReceipt=receipt;
@@ -461,27 +517,28 @@ function nightAct(s,i){if(!['night','dayextra'].includes(s.phase))return false;l
    if(resume==='day'){s.phase='day';s.event=null;return true;}return finishDay(s);
  }
  if(canHunt(s,o,startJob,e.id)){s.pending={eventId:e.id,title:e.title,choice:a.title,text:o.text,delta,income:null,hadArrears,o,startJob,hunt:createHunt(s)};s.phase='hunt';return true;}
- let x;if(o.noCard&&!solo(s)&&!closed(s)&&!o.skip&&s.energy>0){let q=job(s);x={j:s.job,base:q.base,gross:0,cut:0,net:q.base,held:0,card:null,energy:-10,why:'今晚空台，仅结算底薪。'};}else x=nightIncome(s,o,startJob);
+ let x;if(o.noCard&&!solo(s)&&!closed(s)&&!o.skip&&s.energy>0){let q=job(s);x={j:s.job,base:s.job==='biz'?0:q.base,gross:0,cut:0,net:s.job==='biz'?0:q.base,held:0,card:null,energy:-10,why:s.job==='biz'?'打白板，仍需支付手环费。':'今晚空台，仅结算底薪。',bizShift:s.job==='biz',ringFee:s.job==='biz'?ringFee():0};}else x=nightIncome(s,o,startJob);
  s.pending={eventId:e.id,title:e.title,choice:a.title,text:o.text,delta,income:x,hadArrears,o,startJob};
  if(x.card&&!o.karaoke&&!o.end){s.phase='client';return true;}
  return settleClient(s,0);
 }
 // Card-specific actions use the very same accounting pipeline as the regular shift.
-function clientOptions(s){let x=s.pending?.income,c=x?.card?CL[x.card]:null;if(!c)return [];return [{id:'normal',title:'正常服务',desc:'按本班规则结算。',result:'本班服务结束。',mode:'normal',tip:0,energy:0,mind:0},...(Array.isArray(c.options)?c.options:[])];}
-function serviceQuote(s,a){let p=s.pending,x=p.income,q=JOBS[x.j],isFree=a.mode==='free';let gross=isFree?0:x.gross,tip=isFree?0:Math.max(0,Math.round(a.tip||0));let cut=Math.round((gross+tip)*q.cut);let energy=x.energy+(a.energy||0);let stress=energy<0?-(x.j==='solo'?[5,8,11][s.district]:[8,11,15][s.district]):0;
+function clientOptions(s){let x=s.pending?.income,c=x?.card?CL[x.card]:null;if(!c)return [];const opts=Array.isArray(c.options)?c.options:[];return [{id:'normal',title:'正常服务',desc:'按本班规则结算。',result:'本班服务结束。',mode:'normal',tip:0,energy:0,mind:0},...opts.filter(o=>o.mode!=='reject'),...opts.filter(o=>o.mode==='reject')];}
+function serviceQuote(s,a){let p=s.pending,x=p.income,q=JOBS[x.j],isFree=a.mode==='free';if(a.mode==='reject'){const due=x.bizShift?0:x.base||0;return {gross:0,tip:0,cut:0,energy:0,mind:0,due,net:x.hold?0:due,rejected:true};}let gross=isFree?0:x.gross,tip=isFree?0:Math.max(0,Math.round(a.tip||0));let cut=Math.round((gross+tip)*q.cut);let energy=x.energy+(a.energy||0);let stress=energy<0?-(x.j==='solo'?[5,8,11][s.district]:[8,11,15][s.district]):0;
  // Free service restores mind after the baseline job stress; no customer fee or tip.
  let mental=isFree?(a.mind||0):stress+(a.mind||0);let due=x.base+gross+tip-cut+(x.songAdjustment||0);return {gross,tip,cut,energy,mind:mental,due,net:x.hold?0:due};}
 function settleClient(s,i){let p=s.pending;if(!p)return false;let x=p.income,o=p.o,a=clientOptions(s)[i];if(x.card&&!a)return false;
- let extra={};if(x.card){let q=serviceQuote(s,a);Object.assign(x,{gross:q.gross,tip:q.tip,cut:q.cut,energy:q.energy,net:q.net,held:x.hold?q.due:0});if(x.hold)s.arrears+=x.held;extra={mind:q.mind};if(!o.karaoke){x.service=a.title;x.serviceText=a.result||'';if(a.id!=='normal')s.serviceCounts??={};if(a.id!=='normal')s.serviceCounts[a.id]=(s.serviceCounts[a.id]||0)+1;}}
+ let extra={};if(x.card){let q=serviceQuote(s,a);if(q.rejected){x.rejected=true;if(x.bizShift)x.base=0;x.songAdjustment=0;x.why=x.base?'主动拒接，今晚空台，仅结算底薪。':'主动拒接，今晚挂零。';if(x.ssrPending===undefined&&CL[x.card]?.r==='SSR')s.ssr=Math.max(0,s.ssr-1);}else if(x.ssrPending)s.ssr++;delete x.ssrPending;Object.assign(x,{gross:q.gross,tip:q.tip,cut:q.cut,energy:q.energy,net:q.net,held:x.hold?q.due:0});if(x.hold)s.arrears+=x.held;extra={mind:q.mind};if(!o.karaoke){x.service=a.title;x.serviceText=a.result||'';if(a.id!=='normal')s.serviceCounts??={};if(a.id!=='normal')s.serviceCounts[a.id]=(s.serviceCounts[a.id]||0)+1;}}
  else {let worked=x.energy<0;extra={mind:worked?-(x.j==='solo'?[5,8,11][s.district]:[8,11,15][s.district]):0};}
  if(s.arrears>p.hadArrears&&(!p.hadArrears||o.clearArrears))s.arrearsSince=s.day;if(!s.arrears)s.arrearsSince=0;
+ if(x.bizShift)x.net-=x.ringFee||0;
  let encounterDelta={...p.delta};let delta=p.delta;merge(delta,apply(s,{cash:x.net,energy:x.energy,...extra}));s.earned+=x.net;
  if(o.job)join(s,o.job);if(!s.seen.includes(p.eventId))s.seen.push(p.eventId);
- const fee=livingCost(s);merge(delta,apply(s,{cash:-fee,mind:s.cash<fee?-5:0}));if(o.end)s.forcedEnd=o.end;else if(s.cash<rescueLimit(s))s.forcedEnd='insolvent';else if(s.mind===0)s.forcedEnd='burnout';
+ const fee=livingCost(s);merge(delta,apply(s,{cash:-fee,mind:s.cash<fee?-5:0}));const debtInterest=loanTick(s);if(o.end)s.forcedEnd=o.end;else if(s.cash<rescueLimit(s))s.forcedEnd='insolvent';else if(s.mind===0)s.forcedEnd='burnout';
  rememberNpcs(s);const ambient=pickAmbient(s);
  const dayNet=Number.isFinite(s.dayStartCash)?s.cash-s.dayStartCash:(s.dayResult?.delta?.cash||0)+(delta.cash||0);
- s.result={ambient,eventId:p.eventId,encounterDelta,title:p.title,choice:p.choice,text:p.text,delta,income:x,fee,karaoke:!!o.karaoke,jobChanged:p.startJob!==s.job,dayNet,otherCash:(delta.cash||0)-x.net+fee};
- s.history.push({ambient,day:s.day,district:s.district,job:p.startJob,action:s.dayResult?.title||'白班',event:p.title,eventId:p.eventId,choice:p.choice,delta:{...delta},income:x.net,card:x.card,cash:s.cash,dayNet,service:x.service||''});delete s.pending;s.phase='result';return true;
+ s.result={ambient,debtInterest,financeNet:0,financeMoves:[],eventId:p.eventId,encounterDelta,title:p.title,choice:p.choice,text:p.text,delta,income:x,fee,karaoke:!!o.karaoke,jobChanged:p.startJob!==s.job,dayNet,otherCash:(delta.cash||0)-x.net+fee};
+ s.history.push({ambient,bizShift:!!x.bizShift,ringFee:x.ringFee||0,debtInterest,debtBalance:debtBalance(s),day:s.day,district:s.district,job:p.startJob,action:s.dayResult?.title||'白班',event:p.title,eventId:p.eventId,choice:p.choice,delta:{...delta},income:x.net,card:x.rejected?null:x.card,encounteredCard:x.card,rejected:!!x.rejected,cash:s.cash,dayNet,service:x.service||''});delete s.pending;s.phase='result';return true;
 }
 function clientAct(s,i){return s.phase==='client'&&settleClient(s,i);}
 const legacyEndings=[
@@ -511,7 +568,7 @@ function collectAchievements(s){
  for(const a of ACHIEVEMENTS)if(!unlocked.includes(a.id)&&a.test(s)){unlocked.push(a.id);days[a.id]=s.day;}
  return unlocked;
 }
-function finish(s){collectAchievements(s);s.ending=(ENDS.find(e=>e.id===s.forcedEnd)||ENDS.find(e=>e.test(s))||ENDS.find(e=>e.id==='ordinary')||{id:'ordinary'}).id;s.phase='end';return s.ending;}
+function finish(s){collectAchievements(s);s.ending=(ENDS.find(e=>e.id===s.forcedEnd)||ENDS.find(e=>e.id==='debt'&&e.test(s))||ENDS.find(e=>e.test(s))||ENDS.find(e=>e.id==='ordinary')||{id:'ordinary'}).id;s.phase='end';return s.ending;}
 function nextDay(s){if(s.phase!=='result')return false;if(s.day>=DAYS||s.forcedEnd){finish(s);return true;}s.day++;s.phase='day';delete s.dayStartCash;s.dayActions=[];delete s.dayLinkedEvent;delete s.freeSkipped;delete s.dayExtraReceipt;delete s.awaitDayExtra;delete s.dayExtraResume;delete s.dayExtraSlot;delete s.dayMessage;delete s.pending;delete s.linkDelta;delete s.awaitNight;s.event=null;s.result=null;s.dayResult=null;apply(s,DATA.settings.recovery);collectAchievements(s);return true;}
 
 const ORIGINAL_EVENTS=Object.fromEntries(legacyEvents.map(e=>[e.id,e]));
@@ -522,7 +579,7 @@ function applyRelations(s,rels){for(const [id,n] of Object.entries(rels||{})){co
 function knownNpc(s,n){return !!(s.knownPeople?.includes(n.id)||relation(s,n.id)!==0||(n.meetFlag&&has(s,n.meetFlag))||(n.meetEvents||[]).some(id=>s.seen.includes(id)));}
 function knownNpcs(s){return DATA.npcs.filter(n=>knownNpc(s,n));}
 function rememberNpcs(s){s.knownPeople=[...new Set([...(s.knownPeople||[]),...knownNpcs(s).map(n=>n.id)])];collectAchievements(s);}
-function conditionValue(s,f){if(f==='activeAccounts')return activeAccounts(s);if(f==='liveAccountActive')return liveAccountActive(s);if(f==='anonAccountActive')return anonAccountActive(s);if(f==='grayAccountReady')return grayAccountReady(s);if(f.startsWith('actionCount:'))return Number(s.actionCounts?.[f.slice(12)]||0);if(f.startsWith('clientSeen:'))return (s.clients||[]).includes(f.slice(11));if(f.startsWith('known:')){const n=DATA.npcs.find(n=>n.id===f.slice(6));return !!n&&knownNpc(s,n);}if(f.startsWith('flag:'))return has(s,f.slice(5));if(f.startsWith('seen:'))return s.seen.includes(f.slice(5));if(f.startsWith('daysSince:')){let k=f.slice(10);return Number.isFinite(s.last[k])?s.day-s.last[k]:k==='gray_meet'&&s.grayMet>0?s.day-s.grayMet:-1;}if(f.startsWith('relation:'))return relation(s,f.slice(9));if(f==='closed')return closed(s);if(f==='daysHere')return s.day-s.arrived;if(f==='online')return s.online||0;return s[f];}
+function conditionValue(s,f){if(f==='debtBalance')return debtBalance(s);if(f==='netWorth')return netWorth(s);if(f==='loanOverdue')return loanOverdue(s);if(f==='loanPaid')return Number(s.loanPaid)||0;if(f==='ringRank')return ringRank(s);if(f==='bizShifts')return bizShifts(s);if(f==='bizServed')return bizServed(s);if(f==='bizLastEmpty')return bizLastEmpty(s);if(f==='hostSpent')return Math.max(0,Number(s.hostSpent)||0);if(f==='liveUpdates')return Number(s.actionCounts?.stream||0)+Number(s.actionCounts?.indie_content||0);if(f==='activeAccounts')return activeAccounts(s);if(f==='liveAccountActive')return liveAccountActive(s);if(f==='anonAccountActive')return anonAccountActive(s);if(f==='grayAccountReady')return grayAccountReady(s);if(f.startsWith('actionCount:'))return Number(s.actionCounts?.[f.slice(12)]||0);if(f.startsWith('clientSeen:'))return (s.clients||[]).includes(f.slice(11));if(f.startsWith('known:')){const n=DATA.npcs.find(n=>n.id===f.slice(6));return !!n&&knownNpc(s,n);}if(f.startsWith('flag:'))return has(s,f.slice(5));if(f.startsWith('seen:'))return s.seen.includes(f.slice(5));if(f.startsWith('daysSince:')){let k=f.slice(10);return Number.isFinite(s.last[k])?s.day-s.last[k]:k==='gray_meet'&&s.grayMet>0?s.day-s.grayMet:-1;}if(f.startsWith('relation:'))return relation(s,f.slice(9));if(f==='closed')return closed(s);if(f==='daysHere')return s.day-s.arrived;if(f==='online')return s.online||0;return s[f];}
 function conditionsPass(s,conditions=[]){return conditions.every(c=>{const a=conditionValue(s,c.field),b=c.value;switch(c.op){case 'eq':return a===b;case 'ne':return a!==b;case 'gte':return a>=b;case 'lte':return a<=b;case 'gt':return a>b;case 'lt':return a<b;case 'in':return Array.isArray(b)&&b.includes(a);default:return false;}})}
 // Text-only variation: first matching group, deterministic shuffle without using the gameplay RNG.
 function actionNarrative(s,id,o){
@@ -547,9 +604,14 @@ function actionNarrative(s,id,o){
  const success=id==='stream'&&o.flags?.includes('viral');
  return {...o,text:chosen+(success?'\n本场直播意外走红。':'')};
 }
-function configuredOutcome(config,s,legacy){let branch=(config.branches||[]).find(b=>conditionsPass(s,b.conditions));return branch?deepCopy(branch.result):config.outcome==='legacy'&&legacy?legacy():deepCopy(config.result||{text:'',e:{}});}
+function configuredOutcome(config,s,legacy){let branch=(config.branches||[]).find(b=>conditionsPass(s,b.conditions));let o=branch?deepCopy(branch.result):config.outcome==='legacy'&&legacy?legacy():deepCopy(config.result||{text:'',e:{}});
+ // The real decision advances the seeded RNG; eventMindHint already uses a deep-cloned state.
+ const links=Object.entries(o.randomNext||{}).filter(([id,w])=>EV[id]?.enabled!==false&&EV[id]&&Number.isFinite(w)&&w>0);
+ if(links.length&&!o.nextEvent&&!o.end){let roll=rng(s)*links.reduce((n,[,w])=>n+w,0);o.nextEvent=links.at(-1)[0];for(const [id,w] of links){roll-=w;if(roll<0){o.nextEvent=id;break;}}}
+ delete o.randomNext;return o;}
+
 function awardOutcome(s,o){if(o.end&&ACHIEVEMENTS.some(a=>a.id===o.end)){const unlocked=s.achievements??=[];if(!unlocked.includes(o.end)){unlocked.push(o.end);(s.achievementDays??={})[o.end]=s.day;}delete o.end;}return o;}
-function choiceFrom(c,original){return {title:c.title,hint:c.hint===null?(original?.hint??''):c.hint,legacyIndex:c.legacyIndex,ok:s=>(c.availability==='legacy'?(!original||original.ok(s)):true)&&conditionsPass(s,c.conditions),fn:s=>configuredOutcome(c,s,original?()=>original.fn(s):null)};}
+function choiceFrom(c,original){return {id:c.id,hiddenWhenLocked:c.hiddenWhenLocked===true,hostSpend:c.hostSpend===true,title:c.title,hint:c.hint===null?(original?.hint??''):c.hint,legacyIndex:c.legacyIndex,ok:s=>(c.availability==='legacy'?(!original||original.ok(s)):true)&&conditionsPass(s,c.conditions),fn:s=>configuredOutcome(c,s,original?()=>original.fn(s):null)};}
 function configureData(d){DATA=d;DAYS=d.settings.days;DIST=d.settings.districts;reqs=d.settings.promotion;JOBS=Object.fromEntries(d.jobs.map(j=>[j.id,j]));clients=d.clients;CL=Object.fromEntries(clients.map(c=>[c.id,c]));SONGS=d.songs;
  events=d.events.map(def=>{const orig=ORIGINAL_EVENTS[def.id];return {id:def.id,title:def.title,body:def.body===null?(orig?.body||def.bodyExample||''):def.body,choices:def.choices.map(c=>choiceFrom(c,orig?.choices[c.legacyIndex])),enabled:def.system==='core'||def.enabled!==false,repeat:!!def.repeat,priority:def.priority||0,chance:def.chance??100,weight:def.weight??1,schedule:def.schedule||'normal',opening:!!def.opening,dayMessage:!!def.dayMessage,venueIntro:!!def.venueIntro,afterActions:Array.isArray(def.afterActions)?def.afterActions:[],maxWait:def.maxWait??3,cooldown:def.cooldown??d.settings.repeatCooldown??4,recruit:!!orig?.recruit,fallback:!!orig?.fallback,when:s=>def.enabled!==false&&def.trigger!=='linked'&&(def.trigger==='legacy'?(!orig?.when||orig.when(s)):true)&&conditionsPass(s,def.conditions)};});
  events.unshift(...makeKaraokeEvents());EV=Object.fromEntries(events.map(e=>[e.id,e]));
@@ -562,6 +624,6 @@ function configureData(d){DATA=d;DAYS=d.settings.days;DIST=d.settings.districts;
  const fallback=ENDS.find(e=>e.id==='ordinary');ENDS=ENDS.filter(e=>e.id!=='ordinary');if(fallback)ENDS.push(fallback);
  return d;
 }
-function actions(s){const defs=DATA.actions;let out=legacyActions(s).filter(a=>defs.find(x=>x.id===a.id&&x.district===s.district)?.enabled!==false||a.id==='move').map(a=>{let c=defs.find(x=>x.id===a.id&&x.district===s.district);if(!c)return a;return {...a,slot:c.slot,group:c.group||a.group,title:c.title??a.title,editedTitle:c.title!==null&&c.title!==undefined,hint:c.hint??a.hint,flavor:c.flavor??a.flavor,ok:(c.availability==='custom'?true:a.ok)&&conditionsPass(s,c.conditions),customMind:c.outcome==='custom'?c.result?.e?.mind:undefined,fn:()=>configuredOutcome(c,s,a.fn)};});for(const c of DATA.customActions||[]){if(c.enabled===false||!conditionsPass(s,c.showConditions))continue;out.push({id:c.id,slot:c.slot,group:c.group||'养成',title:c.title,hint:c.hint||'',flavor:c.flavor||'',editedTitle:true,ok:conditionsPass(s,c.conditions),customMind:((c.branches||[]).find(b=>conditionsPass(s,b.conditions))?.result||c.result)?.e?.mind,fn:()=>configuredOutcome(c,s,null)});}if(has(s,'live_closed'))out=out.filter(a=>!['stream','indie_content','indie_account','indie_wechat','fan_date'].includes(a.id));if(s.phase!=='day')return out;return out.map(a=>{let reason='';if(dayStage(s)==='done')reason='今天的行动已经结束';else if(majorAction(a)&&usedMajor(s))reason='今日已安排提升或事业行动';else if(a.id!=='rest'&&(s.dayActions||[]).some(x=>x.id===a.id))reason='今天已经做过这项行动';return {...a,ok:a.ok&&!reason,disabledReason:reason||(!a.ok?'当前条件不足':'')};});}
+function actions(s){const defs=DATA.actions;let out=legacyActions(s).filter(a=>defs.find(x=>x.id===a.id&&x.district===s.district)?.enabled!==false||a.id==='move').map(a=>{let c=defs.find(x=>x.id===a.id&&x.district===s.district);if(!c)return a;return {...a,hostSpend:c.hostSpend===true,slot:c.slot,group:c.group||a.group,title:c.title??a.title,editedTitle:c.title!==null&&c.title!==undefined,hint:c.hint??a.hint,flavor:c.flavor??a.flavor,ok:(c.availability==='custom'?true:a.ok)&&conditionsPass(s,c.conditions),customMind:c.outcome==='custom'?c.result?.e?.mind:undefined,fn:()=>configuredOutcome(c,s,a.fn)};});for(const c of DATA.customActions||[]){if(c.enabled===false||!conditionsPass(s,c.showConditions))continue;out.push({id:c.id,hostSpend:c.hostSpend===true,slot:c.slot,group:c.group||'养成',title:c.title,hint:c.hint||'',flavor:c.flavor||'',editedTitle:true,ok:conditionsPass(s,c.conditions),customMind:((c.branches||[]).find(b=>conditionsPass(s,b.conditions))?.result||c.result)?.e?.mind,fn:()=>configuredOutcome(c,s,null)});}if(has(s,'live_closed'))out=out.filter(a=>!['stream','indie_content','indie_account','indie_wechat','fan_date'].includes(a.id));if(s.phase!=='day')return out;return out.map(a=>{let reason='';if(dayStage(s)==='done')reason='今天的行动已经结束';else if(majorAction(a)&&usedMajor(s))reason='今日已安排提升或事业行动';else if(a.id!=='rest'&&(s.dayActions||[]).some(x=>x.id===a.id))reason='今天已经做过这项行动';return {...a,ok:a.ok&&!reason,disabledReason:reason||(!a.ok?'当前条件不足':'')};});}
 configureData(DATA);
-window.StreetEngine={configureData,get data(){return DATA},get events(){return events},get endings(){return ENDS},get achievements(){return ACHIEVEMENTS},collectAchievements,activeAccounts,liveAccountActive,anonAccountActive,grayAccountReady,readyDayMessages,get jobs(){return JOBS},fresh,actions,dayAct,skipFree,knownNpcs,pickAmbient,dayStage,dayCapacity,dayRemaining,canUseMain,usedMajor,majorAction,nightAct,huntAct,huntOptions,clientAct,clientOptions,serviceQuote,nextDay,pickEvent,finish,conditionsPass,relation,apply,stats:STATS,txt,eventMindHint,dayHint,applyRelations};
+window.StreetEngine={financeOptions,financeAct,debtBalance,ringRank,bizShifts,bizServed,configureData,get data(){return DATA},get events(){return events},get endings(){return ENDS},get achievements(){return ACHIEVEMENTS},collectAchievements,activeAccounts,liveAccountActive,anonAccountActive,grayAccountReady,readyDayMessages,get jobs(){return JOBS},fresh,actions,dayAct,skipFree,knownNpcs,pickAmbient,dayStage,dayCapacity,dayRemaining,canUseMain,usedMajor,majorAction,nightAct,huntAct,huntOptions,clientAct,clientOptions,serviceQuote,nextDay,pickEvent,finish,conditionsPass,relation,apply,stats:STATS,txt,eventMindHint,dayHint,applyRelations};

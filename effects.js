@@ -1,4 +1,4 @@
-/* NIGHT SHIFT V10.10 — presentation only. No game RNG, state mutations, or network assets. */
+/* NIGHT SHIFT V10.16 Motion 3 — presentation only. No game RNG, state mutations, or network assets. */
 (() => {
   'use strict';
   const PREF_KEY = KEY+'_av', old = read(PREF_KEY)||{};
@@ -10,8 +10,8 @@
   const $$ = (s,root=document)=>Array.from(root.querySelectorAll(s));
   const reduced=()=>!prefs.motion||media.matches;
   const activeAnimations=new Set(), audioNodes=new Set();
-  let audio=null, master=null, audioEpoch=0, rolling=[], frame=0, toast=null, toastTimer=0, prior=null;
-  const debug={cues:[],animations:0,reveals:0,settlements:0,upgrades:0};
+  let audio=null, master=null, audioEpoch=0, rolling=[], frame=0, toast=null, toastTimer=0, prior=null, revealStage=null, revealTimer=0, revealFocus=null, deferredNotices=null;
+  const debug={cues:[],animations:0,reveals:0,settlements:0,upgrades:0,promotions:0,firstAchievements:0,endings:0,payRecords:0};
   const safeLog=(name)=>{debug.cues.push(name);if(debug.cues.length>50)debug.cues.shift()};
   function savePrefs(){write(PREF_KEY,prefs);document.documentElement.classList.toggle('motion-off',!prefs.motion);}
   savePrefs();
@@ -26,18 +26,22 @@
     upgrade:[[0,523,.12,.17,'sine'],[.09,659,.12,.16,'sine'],[.18,784,.26,.19,'sine']],
     cardN:[[0,440,.09,.15,'triangle']],
     cardR:[[0,523,.08,.15,'triangle'],[.07,659,.12,.13,'sine']],
-    cardSR:[[0,523,.13,.16,'sine'],[.085,659,.16,.16,'sine'],[.17,880,.21,.18,'sine']],
-    cardSSR:[[0,392,.20,.17,'sine'],[.09,523,.18,.16,'triangle'],[.18,659,.22,.16,'sine'],[.28,880,.29,.18,'sine'],[.37,1047,.35,.12,'sine']],
-    money:[[0,784,.10,.18,'sine'],[.085,1047,.16,.15,'sine']],
+    cardSR:[[0,220,.12,.13,'triangle',440],[.10,659,.18,.17,'sine'],[.19,880,.25,.18,'sine'],[.26,1319,.22,.08,'sine']],
+    cardSSR:[[0,110,.44,.14,'triangle',440],[.10,220,.32,.07,'sine',880],[.46,88,.24,.24,'triangle',42],[.46,523.25,.52,.14,'triangle'],[.46,659.25,.50,.12,'sine'],[.46,783.99,.56,.13,'sine'],[.49,1046.5,.36,.13,'sine'],[.64,1318.5,.28,.12,'sine'],[.79,1568,.33,.10,'sine'],[.92,2093,.28,.08,'sine']],
+    money:[[0,660,.07,.12,'triangle'],[.10,784,.12,.15,'sine'],[.21,988,.12,.14,'sine'],[.34,1319,.24,.13,'sine']],
+    moneyRecord:[[0,523,.12,.14,'triangle'],[.10,659,.12,.13,'sine'],[.20,784,.12,.13,'sine'],[.34,1047,.34,.15,'triangle'],[.48,1568,.20,.10,'sine']],
     message:[[0,740,.12,.16,'sine'],[.115,554,.15,.13,'sine']],
     danger:[[0,145,.19,.17,'triangle',103],[.15,110,.19,.13,'sine',82]],
     comedy:[[0,587,.065,.15,'triangle'],[.07,392,.11,.14,'sine',330]],
     emotion:[[0,440,.17,.15,'sine'],[.11,523,.22,.12,'sine']],
     twist:[[0,294,.13,.15,'sine'],[.12,440,.21,.14,'triangle']],
-    promotion:[[0,392,.13,.17,'sine'],[.09,587,.18,.17,'sine'],[.18,784,.28,.19,'sine']],
+    promotion:[[0,130,.32,.15,'triangle',260],[.22,392,.20,.15,'triangle'],[.43,523,.44,.14,'triangle'],[.43,659,.43,.13,'sine'],[.43,784,.55,.13,'sine'],[.61,1047,.42,.12,'sine'],[.80,1319,.35,.09,'sine']],
     achievement:[[0,659,.10,.16,'sine'],[.08,784,.14,.16,'sine'],[.17,988,.26,.15,'sine']],
+    achievementFirst:[[0,440,.12,.12,'triangle'],[.12,659,.18,.15,'sine'],[.23,880,.24,.15,'sine'],[.34,1175,.30,.12,'triangle'],[.40,1760,.22,.06,'sine']],
     ending:[[0,392,.27,.15,'sine'],[.14,523,.28,.15,'sine'],[.30,659,.37,.13,'sine'],[.48,784,.37,.13,'sine']],
-    endingQuiet:[[0,330,.25,.14,'sine'],[.19,262,.33,.13,'sine']]
+    endingRare:[[0,196,.45,.10,'triangle',294],[.32,392,.52,.13,'sine'],[.32,523,.6,.13,'sine'],[.32,659,.6,.12,'sine'],[.65,784,.45,.15,'triangle'],[.83,1047,.5,.12,'sine'],[1.04,1319,.45,.09,'sine']],
+    endingSecret:[[0,110,.33,.12,'triangle'],[.22,660,.08,.08,'sine'],[.37,880,.08,.08,'sine'],[.61,80,.28,.20,'triangle',48],[.61,392,.67,.13,'triangle'],[.61,523,.67,.11,'sine'],[.61,659,.7,.10,'sine'],[.92,1047,.45,.12,'sine'],[1.25,1568,.46,.08,'sine']],
+    endingQuiet:[[0,330,.42,.10,'sine'],[.23,262,.56,.09,'sine']]
   };
   function unlock(){
     if(!prefs.sound)return;
@@ -58,7 +62,16 @@
     };
     if(audio.state==='running')play();else audio.resume().then(play).catch(()=>{});
   }
+  function closeReveal(restore=true){
+    clearTimeout(revealTimer);revealTimer=0;
+    if(!revealStage)return;
+    const stage=revealStage;revealStage=null;stage.remove();
+    const focus=revealFocus;revealFocus=null;
+    if(restore&&focus?.isConnected)try{focus.focus({preventScroll:true})}catch{}
+    const pending=deferredNotices;deferredNotices=null;if(restore&&pending)notify(pending);
+  }
   function stopMotion(){
+    deferredNotices=null;closeReveal(false);
     for(const a of activeAnimations){try{a.cancel()}catch{}}activeAnimations.clear();
     if(frame)cancelAnimationFrame(frame);frame=0;
     for(const r of rolling)if(r.el.isConnected)r.el.textContent=r.final;rolling=[];
@@ -78,12 +91,57 @@
     const update=(now)=>{rolling=rolling.filter(r=>{if(!r.el.isConnected)return false;let p=Math.min(1,(now-r.start)/r.ms);r.el.textContent=p===1?r.final:r.fmt(Math.round(r.from+(r.to-r.from)*(1-Math.pow(1-p,3))));return p<1;});frame=rolling.length?requestAnimationFrame(update):0;};
     frame=requestAnimationFrame(update);
   }
+  // Independent badge designs. Unknown author-added achievements use the trophy fallback.
+  const badges={xz_escape:'shield',tech:'scan',queen:'crown',ssr:'spark',rich:'coins',sister:'people',pay:'receipt',model_friend:'mirror',xz_counter_hero:'shield',loan_free:'broken'};
+  const badgePaths={shield:'<path d="M12 2 21 6v6c0 5-9 10-9 10S3 17 3 12V6z"/><path d="m7.5 12 3 3 6-6"/>',scan:'<path d="M8 3H3v5m13-5h5v5m0 8v5h-5M3 16v5h5M2 12h20"/><path d="m12 6 2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/>',crown:'<path d="m3 6 5 5 4-7 4 7 5-5-2 12H5zM6 21h12"/>',spark:'<path d="m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z"/><path d="M20 2v4m-2-2h4"/>',coins:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 4 16 4 16 0V6M4 12v5c0 4 16 4 16 0v-5"/>',people:'<circle cx="8" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2 21v-4a6 6 0 0 1 12 0v4m1-7a5 5 0 0 1 7 4v3"/>',receipt:'<path d="M5 2h14v20l-3-2-4 2-4-2-3 2zM8 7h8M8 11h4m0 5 2 2 4-4"/>',mirror:'<ellipse cx="12" cy="9" rx="7" ry="8"/><path d="M12 17v5m-3 0h6M8 6l3-2"/>',broken:'<path d="M4 3h7l-2 6 4 2-4 4 2 6H4zM14 3h6v18h-6l2-6-4-2 4-4z"/>',trophy:'<path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v3a5 5 0 0 0 4 5m10-8h4v3a5 5 0 0 1-4 5M12 15v5m-5 1h10"/>'};
+  function badge(id){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${badgePaths[badges[id]]||badgePaths.trophy}</svg>`;}
   function notify(items){
     if(!items.length)return;
+    if(revealStage){deferredNotices=items;return;}
     if(toast)toast.remove();clearTimeout(toastTimer);
-    toast=document.createElement('div');toast.className='ns-feedback';toast.setAttribute('role','status');
-    toast.innerHTML=items.slice(0,4).map(x=>`<div class="ns-feedback-row"><span class="ns-feedback-symbol">${x.icon||'✦'}</span><div><small>${esc(x.label)}</small><strong>${esc(x.title)}</strong></div></div>`).join('');
-    document.body.appendChild(toast);appear(toast,240);toastTimer=setTimeout(()=>{toast?.remove();toast=null},2100);
+    const first=items.some(x=>x.first);toast=document.createElement('div');toast.className='ns-feedback'+(first?' ns-award-first':'');toast.setAttribute('role','status');
+    const sorted=[...items].sort((a,b)=>Number(!!b.first)-Number(!!a.first));
+    toast.innerHTML=sorted.slice(0,4).map(x=>`<div class="ns-feedback-row${x.first?' ns-award-row':''}"><span class="ns-feedback-symbol${x.id?' ns-medal':''}">${x.id?badge(x.id):(x.icon||'✦')}</span><div><small>${esc(x.label)}</small><strong>${esc(x.title)}</strong>${x.first?'<em>已收录至成就图鉴</em>':''}</div></div>`).join('')+(sorted.length>4?`<small class="ns-more-awards">另有 ${sorted.length-4} 项更新，详见图鉴或状态</small>`:'');
+    document.body.appendChild(toast);
+    if(!reduced()&&first){anim(toast,[{opacity:0,transform:'translateY(-25px) scale(.88)'},{opacity:1,transform:'translateY(2px) scale(1.035)',offset:.58},{opacity:1,transform:'translateY(0) scale(1)'}],480);$$('.ns-medal',toast).forEach((el,i)=>anim(el,[{opacity:0,transform:'rotate(-28deg) scale(.45)'},{opacity:1,transform:'rotate(6deg) scale(1.12)',offset:.65},{opacity:1,transform:'rotate(0) scale(1)'}],520,i*70));}
+    else appear(toast,240);
+    toastTimer=setTimeout(()=>{toast?.remove();toast=null},first?3200:2100);
+  }
+  // One full-screen stage at a time; no state changes. Reuse the skip/focus lifecycle.
+  function milestoneStage(kind,title,markup,ms,accent){
+    if(reduced()||document.hidden)return false;
+    closeReveal(false);
+    const layer=document.createElement('div');layer.className='ns-milestone ns-ms-'+kind;layer.style.setProperty('--ms-duration',ms+'ms');if(accent)layer.style.setProperty('--ms-accent',accent);
+    layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.setAttribute('aria-label',title);
+    layer.innerHTML=`<div class="ns-ms-aura" aria-hidden="true"></div><div class="ns-ms-rings" aria-hidden="true"></div><div class="ns-ms-inner">${markup}</div><button type="button" class="ns-jackpot-skip ns-ms-skip">点击跳过 <span>»</span></button>`;
+    revealFocus=document.activeElement?.isConnected&&document.activeElement!==document.body?document.activeElement:(!modal.hidden?$('button:not(:disabled)',modal):$('button:not(:disabled)',app));
+    revealStage=layer;document.body.appendChild(layer);
+    const skip=()=>{if(revealStage===layer){closeReveal();stopAudio();}};
+    layer.addEventListener('click',skip);layer.addEventListener('keydown',e=>{if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();skip()}else if(e.key==='Tab'){e.preventDefault();$('.ns-ms-skip',layer).focus({preventScroll:true});}});
+    $('.ns-ms-skip',layer).focus({preventScroll:true});revealTimer=setTimeout(()=>{if(revealStage===layer)closeReveal();},ms);return true;
+  }
+  function promotionReveal(tier,from){
+    debug.promotions++;
+    const jobs=Object.values(JOBS).filter(j=>j.tier===tier).map(j=>j.name);
+    const route=DIST.map((d,i)=>`<div class="${i===tier?'now':i<tier?'done':'locked'}"><i></i><b>${esc(d)}</b></div>`).join('');
+    const skyline=`<svg class="ns-ms-skyline" viewBox="0 0 360 104" aria-hidden="true"><path d="M0 98V69h21V45h18v18h14V33h22v36h22V18h29v24h18V9h21v13h20V0h25v31h19v15h18V22h29v34h21V39h18v25h21v34Z" fill="currentColor" opacity=".16"/><path d="M0 100h360M0 98V80h26V52h19v27h16V66h24V32h30v36h26V46h22V16h26v29h16V31h35v38h20V52h27v21h27V91h46" fill="none" stroke="currentColor" stroke-width="1.3"/><g stroke="currentColor" stroke-width="2" opacity=".48"><path d="M94 42v3m9-3v3m-9 7v3m9-3v3m67-29v5m10-5v5m-10 9v5m10-5v5m45-3v5m10-5v5m-10 8v5m10-5v5m39-3v4m10-4v4"/></g></svg>`;
+    return milestoneStage('promotion','晋升成功：'+DIST[tier],`${skyline}<div class="ns-ms-kicker">NIGHT SHIFT / DISTRICT ${String(tier+1).padStart(2,'0')}</div><div class="ns-ms-pill">${badge('queen')} 晋升成功</div><div class="ns-ms-heading">${esc(DIST[tier])}</div><div class="ns-ms-sub">新地盘已解锁</div><div class="ns-ms-route" style="--old-progress:${Math.max(0,from)*50}%;--new-progress:${tier*50}%"><div class="ns-ms-track"><i></i></div>${route}</div><div class="ns-ms-unlocks"><span>新场所 · 新人物 · 新剧情</span><small>${esc(tier===1?'上午 / 下午行动解锁':jobs.length?'新门店邀约待解锁':'全新街区，今晚开始')}</small></div>`,2050,tier===2?'#f2c980':'#d6a6ff');
+  }
+  const quietEndings=new Set(['missing','insolvent','burnout','debt']);
+  function endingReveal(e,day,amount){
+    if(!e)return;debug.endings++;
+    const tier=endingRarity(e),quiet=quietEndings.has(e.id),secret=e.id==='gray_spy';
+    const mode=quiet?'quiet':secret?'secret':tier==='SSR'?'grand':tier==='SR'?'rare':'ending';
+    const lead=secret?'机密档案 / 身份揭晓':quiet?'这一段夜班人生结束了':'人生结局已达成';
+    const duration=secret||tier==='SSR'&&!quiet?2550:quiet?1900:tier==='SR'?2200:1750;
+    const stamp=secret?'<div class="ns-ms-stamp">IDENTITY<br>REVEALED</div>':'';
+    milestoneStage(mode,'人生结局：'+e.name,`<div class="ns-ms-kicker">NIGHT SHIFT / DAY ${String(day).padStart(2,'0')}</div>${secret?'<div class="ns-ms-dossier"><span>FILE NO. J</span><span>CONFIDENTIAL</span><i></i></div>':''}<div class="ns-ms-sub">${lead}</div><div class="ns-ms-tier">${esc(tier)}</div><div class="ns-ms-heading ns-ms-ending-name">${esc(e.name)}</div>${stamp}<div class="ns-ms-final"><span>最终存款</span><b>${esc(money(amount))}</b></div>`,duration,quiet?'#b9aab9':secret?'#b2e0c9':endingRarityColors[tier]);
+    return quiet?'endingQuiet':secret||tier==='SSR'?'endingSecret':tier==='SR'?'endingRare':'ending';
+  }
+  function payMotion(root,amount,record){
+    if(!root)return;const val=$('.ns-pay-amount',root);number(val,0,amount,signedMoney,record?690:480);
+    if(reduced())return;appear(root,220);
+    if(amount>0){anim(val,[{transform:'scale(.92)',opacity:.5},{transform:'scale(1.075)',opacity:1,offset:.65},{transform:'scale(1)',opacity:1}],record?780:540);const strip=$('.ns-pay-stamp',root);anim(strip,[{opacity:0,transform:'scale(1.3) rotate(-9deg)'},{opacity:1,transform:'scale(1) rotate(-4deg)'}],260,400);if(record){debug.payRecords++;anim(root,[{boxShadow:'0 0 0 0 #ffd68d00'},{boxShadow:'0 0 22px 2px #ffd68d55',offset:.35},{boxShadow:'0 0 0 0 #ffd68d00'}],850,100);}}
   }
   function view(){
     if(!state)return 'home';
@@ -93,7 +151,7 @@
   }
   function snap(){
     const s=state,v=view();if(!s)return {v,root:app.firstElementChild,dialog:modal.firstElementChild};
-    return {v,root:app.firstElementChild,dialog:modal.firstElementChild,day:s.day,phase:s.phase,event:s.event,district:s.district,cash:s.cash,energy:s.energy,mind:s.mind,online:s.online,crisis:s.energy<20||s.mind<30||s.cash<0,card:s.pending?.income?.card||s.result?.income?.card,ending:s.ending,achievements:[...(s.achievements||[])],titles:Object.fromEntries(['charm','power','fame','tech'].map(k=>[k,growthState(s,k).index])),actionCount:s.dayActions?.length||0,lastAction:s.dayActions?.at(-1)?.id,seen:s.seen?.length||0};
+    return {v,root:app.firstElementChild,dialog:modal.firstElementChild,day:s.day,phase:s.phase,event:s.event,district:s.district,cash:s.cash,energy:s.energy,mind:s.mind,online:s.online,crisis:s.energy<20||s.mind<30||s.cash<0,card:s.pending?.income?.card||s.result?.income?.card,ending:s.ending,achievements:[...(s.achievements||[])],archiveAchievements:achievementArchive(),titles:Object.fromEntries(['charm','power','fame','tech'].map(k=>[k,growthState(s,k).index])),actionCount:s.dayActions?.length||0,lastAction:s.dayActions?.at(-1)?.id,seen:s.seen?.length||0};
   }
   // Authors may override the visual tone of an event; the setting never affects engine results.
   const dangerEvents=new Set(['street_bag','street_harass','hairpull','xz_trap','event_mx7kn3g2','fan_daughter','anon_leak','anon_stalker','burnout','broke','raid','scan','live_face_crash']);
@@ -105,14 +163,42 @@
     if(tone==='danger')anim(where,[{opacity:.85,transform:'translateX(-2px)'},{opacity:1,transform:'translateX(2px)'},{opacity:1,transform:'translateX(0)'}],170);
     else appear(where,tone==='twist'?300:220);
   }
+  // Premium reveal: only after the actual result is known. No extra RNG or state writes.
+  function premiumReveal(el){
+    if(reduced()||document.hidden||!el.animate)return false;
+    closeReveal(false);
+    const title=$('.customer-copy h2',el)?.textContent||'稀有客卡';
+    const layer=document.createElement('div');layer.className='ns-jackpot';
+    layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.setAttribute('aria-label','SSR 客卡揭晓：'+title);
+    layer.innerHTML=`<div class="ns-jackpot-veil"></div><div class="ns-jackpot-aura"></div><div class="ns-jackpot-rays"></div><div class="ns-jackpot-ring ns-jackpot-ring-a"></div><div class="ns-jackpot-ring ns-jackpot-ring-b"></div><div class="ns-jackpot-embers" aria-hidden="true"></div><div class="ns-jackpot-stage"><div class="ns-jackpot-kicker">NIGHT SHIFT <i></i> RARE ENCOUNTER</div><div class="ns-jackpot-back" aria-hidden="true"><span>✦</span></div><div class="ns-jackpot-copy"><div class="ns-jackpot-overline">超稀有来客</div><div class="ns-jackpot-rank">SSR</div><div class="ns-jackpot-name">${esc(title)}</div><div class="ns-jackpot-rule"></div></div></div><div class="ns-jackpot-flare"></div><button type="button" class="ns-jackpot-skip" aria-label="跳过SSR演出">点击跳过 <span>»</span></button>`;
+    const embers=$('.ns-jackpot-embers',layer);
+    // Fixed geometry, no game RNG, no perpetual animation.
+    for(let i=0;i<24;i++){
+      const dot=document.createElement('i'),angle=i*2.39996323,r=105+(i%6)*26;
+      dot.style.setProperty('--dx',Math.round(Math.cos(angle)*r)+'px');dot.style.setProperty('--dy',Math.round(Math.sin(angle)*r)+'px');dot.style.setProperty('--d',((i%5)*24)+'ms');dot.style.setProperty('--sz',(i%4===0?9:4+i%4)+'px');if(i%4===0)dot.className='spark';embers.appendChild(dot);
+    }
+    revealFocus=document.activeElement?.isConnected&&document.activeElement!==document.body?document.activeElement:$('.clientpage button:not(:disabled)',app)||$('.ns-demo-list button',modal);
+    revealStage=layer;document.body.appendChild(layer);
+    const skip=()=>{if(revealStage!==layer)return;closeReveal();stopAudio();};
+    layer.addEventListener('click',skip);layer.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();skip()}else if(e.key==='Tab'){e.preventDefault();$('.ns-jackpot-skip',layer).focus({preventScroll:true});}});
+    $('.ns-jackpot-skip',layer).focus({preventScroll:true});
+    revealTimer=setTimeout(()=>{if(revealStage===layer)closeReveal();},1660);
+    return true;
+  }
   function cardReveal(rarity,el=$('.customer-card',app)){
     if(!el)return;
     debug.reveals++;
-    let ms=rarity==='SSR'?820:rarity==='SR'?470:200;
-    anim(el,[{opacity:.60,transform:`perspective(900px) rotateY(${rarity==='SSR'?-45:-18}deg) scale(.97)`},{opacity:1,transform:'perspective(900px) rotateY(0) scale(1)'}],ms);
+    if(rarity==='SSR'&&premiumReveal(el))return;
+    if(rarity==='SR'){
+      anim(el,[{opacity:.42,transform:'perspective(900px) rotateY(-58deg) scale(.91)'},{opacity:1,transform:'perspective(900px) rotateY(0deg) scale(1.025)',offset:.63},{opacity:1,transform:'scale(1)'}],650,0,'cubic-bezier(.20,.76,.27,1)');
+      if(!reduced()){
+        const halo=document.createElement('span');halo.className='ns-card-bloom';halo.setAttribute('aria-hidden','true');el.appendChild(halo);
+        const burst=anim(halo,[{opacity:0,transform:'scale(.35)'},{opacity:.85,offset:.27},{opacity:0,transform:'scale(1.9)'}],420,170);if(burst)burst.finished.then(()=>halo.remove(),()=>halo.remove());else halo.remove();
+      }
+    }else anim(el,[{opacity:.60,transform:'perspective(900px) rotateY(-18deg) scale(.97)'},{opacity:1,transform:'perspective(900px) rotateY(0) scale(1)'}],200);
     if(rarity==='SSR'||rarity==='SR'){
       let sheen=document.createElement('span');sheen.className='ns-card-sheen';sheen.setAttribute('aria-hidden','true');el.appendChild(sheen);
-      if(!reduced()){let a=anim(sheen,[{opacity:0,transform:'translateX(-110%) skewX(-18deg)'},{opacity:.72,offset:.25},{opacity:0,transform:'translateX(180%) skewX(-18deg)'}],rarity==='SSR'?680:400,80);if(a)a.finished.then(()=>sheen.remove(),()=>sheen.remove());else sheen.remove();}else sheen.remove();
+      if(!reduced()){let a=anim(sheen,[{opacity:0,transform:'translateX(-110%) skewX(-18deg)'},{opacity:.85,offset:.25},{opacity:0,transform:'translateX(420%) skewX(-18deg)'}],460,140);if(a)a.finished.then(()=>sheen.remove(),()=>sheen.remove());else sheen.remove();}else sheen.remove();
       appear($('.rarity-label',el),250,120);
     }
   }
@@ -124,13 +210,16 @@
       const val=$$('.shift-vitals > div b',app)[i+1];number(val,before[k],after[k],String,250);
     });
   }
-  function settingsHTML(){return `<section class="ns-av-settings"><div class="ns-setting-row"><div><b>游戏音效</b><small>仅短促提示音，无背景音乐</small></div><button class="ns-toggle" data-act="av-sound" role="switch" aria-checked="${prefs.sound}">${prefs.sound?'开启':'关闭'}</button></div><div class="ns-setting-row"><div><b>动效演出</b><small>关闭后即时显示结果</small></div><button class="ns-toggle" data-act="av-motion" role="switch" aria-checked="${prefs.motion}">${prefs.motion?'开启':'关闭'}</button></div><label class="ns-volume">音量 <input aria-label="游戏音量" type="range" min="0" max="100" value="${Math.round(prefs.volume*100)}" data-av-volume><span>${Math.round(prefs.volume*100)}%</span></label><button class="secondary ns-demo-btn" data-act="av-demo">演出与音效试播 ›</button></section>`;}
-  const demos=[['cardN','N 客卡'],['cardR','R 客卡'],['cardSR','SR 客卡'],['cardSSR','SSR 客卡'],['upgrade','头衔升级'],['money','到账结算'],['message','人物消息'],['danger','危险遭遇'],['promotion','晋升地盘'],['achievement','成就解锁'],['ending','结局揭晓'],['endingQuiet','低落结局']];
+  function settingsHTML(){return `<section class="ns-av-settings"><div class="ns-setting-row"><div><b>游戏音效</b><small>仅短促提示音，无背景音乐</small></div><button class="ns-toggle" data-act="av-sound" role="switch" aria-checked="${prefs.sound}">${prefs.sound?'开启':'关闭'}</button></div><div class="ns-setting-row"><div><b>动效演出</b><small>全屏揭晓、晋升及结局可跳过，关闭后即时显示</small></div><button class="ns-toggle" data-act="av-motion" role="switch" aria-checked="${prefs.motion}">${prefs.motion?'开启':'关闭'}</button></div><label class="ns-volume">音量 <input aria-label="游戏音量" type="range" min="0" max="100" value="${Math.round(prefs.volume*100)}" data-av-volume><span>${Math.round(prefs.volume*100)}%</span></label><button class="secondary ns-demo-btn" data-act="av-demo">演出与音效试播 ›</button></section>`;}
+  const demos=[['cardN','N 客卡'],['cardR','R 客卡'],['cardSR','SR 客卡'],['cardSSR','SSR 客卡 · 全屏演出'],['upgrade','头衔升级'],['money','到账结算'],['moneyRecord','到账新纪录'],['message','人物消息'],['danger','危险遭遇'],['promotion','晋升地盘'],['achievementFirst','首次成就'],['ending','普通结局'],['endingRare','SR 结局'],['endingSecret','SSR 结局'],['endingQuiet','低落结局']];
   function showDemo(){openModal('演出与音效试播',`<p class="mini">仅演示表现效果，不会改变游戏进度。</p><div class="ns-demo-list">${demos.map(([k,t])=>`<button class="secondary" data-act="av-test:${k}">${t} <span>▶</span></button>`).join('')}</div><div class="ns-demo-output" aria-live="polite">选择一个项目试播</div><button class="secondary" data-act="menu">返回设置</button>`);appear($('.modalbox',modal),220);}
   function demo(name){
     const pair=demos.find(x=>x[0]===name);if(!pair)return;let output=$('.ns-demo-output',modal);if(!output)return;cue(name);
     if(name.startsWith('card')){let r=name.slice(4);output.innerHTML=`<div class="ns-demo-card rarity-${r}"><span class="ns-demo-rank">${r}</span><b>客卡揭晓</b></div>`;cardReveal(r,output.firstElementChild);}
-    else if(name==='money'){output.innerHTML='<small>今日结余</small><strong class="ns-demo-number">+¥328</strong>';number($('strong',output),0,328,signedMoney,440);appear(output,200);}
+    else if(name==='money'||name==='moneyRecord'){const amount=name==='money'?328:1380,record=name==='moneyRecord';output.innerHTML=payFeedbackHTML(amount,record);payMotion(output.firstElementChild,amount,record);}
+    else if(name==='promotion'){output.innerHTML='<small>演出预览 · 晋升成功</small><strong>'+esc(DIST[2])+'</strong>';promotionReveal(2,1);}
+    else if(name==='achievementFirst'){const item=ACHIEVEMENTS.find(e=>e.id==='loan_free')||ACHIEVEMENTS[0];if(item){output.innerHTML=`<small>演出预览 · 首次解锁</small><strong>${esc(item.name)}</strong>`;notify([{label:'首次解锁成就',title:item.name,id:item.id,first:true}]);}}
+    else if(name.startsWith('ending')){const id={ending:'ordinary',endingRare:'married',endingSecret:'gray_spy',endingQuiet:'burnout'}[name],base=ENDS.find(x=>x.id===id)||ENDS[0],e={...base,name:{ending:'普通人生 · 演出示例',endingRare:'稀有人生 · 演出示例',endingSecret:'隐藏人生 · 演出示例',endingQuiet:'夜班落幕 · 演出示例'}[name]};if(e){output.innerHTML=`<small>演出预览 · ${esc(endingRarity(e))} 结局</small><strong>${esc(e.name)}</strong>`;endingReveal(e,DAYS,name==='endingQuiet'?0:12480);}}
     else if(name==='upgrade'){output.innerHTML='<small>名声 · 新头衔</small><strong>街区红人</strong>';appear(output,260);}
     else{output.innerHTML=`<small>演出预览</small><strong>${esc(pair[1])}</strong>`;eventMotion(name==='danger'?'danger':'normal',output);}
   }
@@ -158,18 +247,19 @@
     const notices=[];let sound=null,changed=n.root!==b.root;
     if(changed){
       const vChanged=n.v!==b.v||(n.v==='event'||n.v==='message')&&n.event!==b.event||n.day!==b.day;
-      const realMutation=n.phase!==b.phase||n.day!==b.day||n.seen!==b.seen||n.actionCount!==b.actionCount||n.cash!==b.cash||n.energy!==b.energy||n.mind!==b.mind||n.district!==b.district;
+      const realMutation=n.achievements.some(x=>!b.achievements.includes(x))||n.phase!==b.phase||n.day!==b.day||n.seen!==b.seen||n.actionCount!==b.actionCount||n.cash!==b.cash||n.energy!==b.energy||n.mind!==b.mind||n.district!==b.district;
       if(realMutation){values(b,n);for(const k of Object.keys(n.titles||{}))if(n.titles[k]>b.titles[k]){const title=growthState(state,k).current[1];notices.push({label:growthStateName(k)+' · 新头衔',title,icon:'↑'});anim($(`.growth-status[data-stat="${k}"]`,app),[{opacity:.55,transform:'scale(.96)'},{opacity:1,transform:'scale(1)'}],260);debug.upgrades++;sound='upgrade';}
-        for(const id of n.achievements.filter(x=>!b.achievements.includes(x))){const item=ACHIEVEMENTS.find(x=>x.id===id);if(item)notices.push({label:'成就解锁',title:item.name,icon:'✦'});sound='achievement';}
+        for(const id of n.achievements.filter(x=>!b.achievements.includes(x))){const item=ACHIEVEMENTS.find(x=>x.id===id),first=!b.archiveAchievements.includes(id);if(item){notices.push({label:first?'首次解锁成就':'本局成就达成',title:item.name,id,first});if(first)debug.firstAchievements++;}sound=first?'achievementFirst':'achievement';}
       }
       if(vChanged){
         if(n.v==='client'){const r=CL[n.card]?.r||'N';cardReveal(r);sound='card'+r;}
         else if(n.v==='result'){
           debug.settlements++;const total=$('.net-total strong',app),net=state.result?.dayNet;if(Number.isFinite(net))number(total,0,net,signedMoney,440);
-          $$('.daily-total .receiptline',app).slice(-5).forEach((el,i)=>appear(el,180,i*28));appear($('.net-total',app),260,100);
-          $$('.achievement-item',app).slice(0,3).forEach((el,i)=>appear(el,240,120+i*40));sound=state.result?.income?.net>0?'money':'confirm';
+          const record=payRecord(state);payMotion($('.ns-pay-feedback',app),state.result?.income?.net||0,record);
+          $$('.daily-total .receiptline',app).slice(-5).forEach((el,i)=>appear(el,210,i*65));appear($('.net-total',app),300,120);
+          $$('.achievement-item',app).slice(0,3).forEach((el,i)=>appear(el,240,120+i*40));sound=state.result?.income?.net>0?(record?'moneyRecord':'money'):state.result?.income?.net<0?'loss':'confirm';
         }else if(n.v==='ending'){
-          appear($('.endingpage .eyebrow',app),250);anim($('.endingpage .unlockicon',app),[{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'scale(1)'}],420);appear($('.endtitle',app),430,100);appear($('.endingpage .resultmoney',app),300,180);sound=['missing','insolvent','burnout','debt'].includes(state.ending)?'endingQuiet':'ending';
+          appear($('.endingpage .eyebrow',app),250);anim($('.endingpage .unlockicon',app),[{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'scale(1)'}],420);appear($('.endtitle',app),430,100);appear($('.endingpage .resultmoney',app),300,180);sound=endingReveal(ENDS.find(e=>e.id===state.ending),state.day,state.cash)||'ending';
         }else if(n.v==='message'||n.v==='event'){
           const tone=toneFor(n.event);eventMotion(tone,$('.shift-event h1',app));sound=tone==='quiet'?null:tone==='danger'?'danger':n.v==='message'?'message':tone==='normal'?'confirm':tone;
         }else if(n.v==='encounter'){const id=state.pending?.eventId||state.result?.eventId;const tone=toneFor(id);eventMotion(tone,$('.encounterpage h1',app));sound=tone==='quiet'?null:tone==='danger'?'danger':tone==='normal'?'confirm':tone;}
@@ -178,11 +268,11 @@
       }
       if(realMutation&&n.v!=='ending'&&n.v!=='client'){
         const loss=n.mind-b.mind<=-15||n.energy-b.energy<=-22||(!b.crisis&&n.crisis);
-        if(loss&&n.v!=='result')sound='danger';
-        else if(n.district>b.district){appear($('.ip-label',app),300);appear($('.promotionhero',modal),330);sound='promotion';}
+        if(n.district>b.district){appear($('.ip-label',app),300);appear($('.promotionhero',modal),330);promotionReveal(n.district,b.district);sound='promotion';}
+        else if(loss&&n.v!=='result')sound='danger';
         else if(n.actionCount>b.actionCount){const tone=actionTone(n.lastAction);if(tone==='quiet')sound=null;else if(['comedy','danger','emotion','twist'].includes(tone)){sound=tone;eventMotion(tone,$('.day-receipt-item',app)||$('.daylanding h1',app));}else sound=sound||(n.cash>b.cash?'gain':'confirm');}
       }
-      if(notices.length&&n.v!=='ending'){notify(notices);if(n.v!=='client'&&sound!=='danger'&&sound!=='promotion')sound=notices.some(x=>x.label==='成就解锁')?'achievement':'upgrade';}
+      if(notices.length){notify(notices);if(n.v!=='client'&&n.v!=='ending'&&sound!=='danger'&&sound!=='promotion'){if(notices.some(x=>x.first))sound='achievementFirst';else if(notices.some(x=>x.id))sound='achievement';else sound=sound||'upgrade';}}
     }
     if(!sound&&/^select-action:/.test(a))sound='select';
     if(!sound&&/^(menu|open-actions|back-actions|stat-detail:|group:)/.test(a))sound='tap';
