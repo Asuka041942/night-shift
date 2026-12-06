@@ -47,22 +47,22 @@ const legacyActions=(s)=>{
  if(s.district===0){
  add('network','人物关系','姐妹局：街口喝奶茶','−¥20 · 名声 +1 · 体力 +5 · 姐妹好感 +1','红姐和小丽都在。',afford(20),()=>res('红姐、小丽和你凑在一张小桌边。',{cash:-20,fame:1,energy:5,mind:10},{relations:{hong:1,li:1}}));
  add('meal','日常','路边嗦粉，加个蛋','−¥12 · 体力 +22','今天也是淡村路尾的高净值消费者。',afford(12),()=>res('老板问要不要辣，你说要有生活的那种。',{cash:-12,energy:22}));
- add('power','养成','跟红姐练习扯头花防身','战力 +3 · 体力 −12','不一定打得过，但不能输在气势。',energy,()=>res('红姐说头发是消耗品，尊严不是。',{power:3,energy:-12}));
+ add('power','养成','跟红姐练习扯头花防身','战力 +2 · 体力 −12','不一定打得过，但不能输在气势。',energy,()=>res('红姐说头发是消耗品，尊严不是。',{power:2,energy:-12}));
  add('look','养成','十元店全套战袍','−¥20 · 魅力 +2 · 名声 +1','豹纹、亮片、塑料珍珠，一个都不能少。',afford(20),()=>res('你全身上下最贵的东西是自信。',{cash:-20,charm:2,fame:1}));
  }else if(s.district===1){
  add('meal','日常','吃猪脚饭，补一补','−¥28 · 体力 +30','一碗猪脚饭，夜场有盼头。',afford(28),()=>res('老板给你多舀了一勺卤汁，今日唯一的无条件的爱。',{cash:-28,energy:30}));
- add('power','养成','健身房办次卡','−¥35 · 战力 +4 · 体力 −14','扯头花也需要核心力量。',afford(35)&&energy,()=>res('教练说你非常适合爆发式运动。',{cash:-35,power:4,energy:-14}));
- add('look','养成','拼团做全套美甲美睫','−¥70 · 魅力 +4 · 名声 +2','指甲长度超过剩余存款位数。',afford(70),()=>res('你挥手打车，司机以为你在示意航班起飞。',{cash:-70,charm:4,fame:2}));
- add('network','养成','姐妹局：喝茶吃瓜','−¥35 · 名声 +4 · 体力 +8','这是一场非正式行业交流会。',afford(35),()=>res('三杯奶茶，四个版本的同一桩八卦。',{cash:-35,fame:4,energy:8}));
+ add('power','养成','健身房办次卡','−¥35 · 战力 +3 · 体力 −14','扯头花也需要核心力量。',afford(35)&&energy,()=>res('教练说你非常适合爆发式运动。',{cash:-35,power:3,energy:-14}));
+ add('look','养成','拼团做全套美甲美睫','−¥70 · 魅力 +3 · 名声 +2','指甲长度超过剩余存款位数。',afford(70),()=>res('你挥手打车，司机以为你在示意航班起飞。',{cash:-70,charm:3,fame:2}));
+ add('network','养成','姐妹局：喝茶吃瓜','−¥35 · 名声 +2 · 体力 +8','这是一场非正式行业交流会。',afford(35),()=>res('三杯奶茶，四个版本的同一桩八卦。',{cash:-35,fame:2,energy:8}));
  }else{
  add('meal','日常','商场做个水疗','−¥85 · 体力 +43','终于也轮到你在别人店里当顾客。',afford(85),()=>res('躺下的那一刻，你和资本达成短暂和解。',{cash:-85,energy:43}));
- add('power','养成','报私教：新时代女性力量','−¥110 · 战力 +6 · 体力 −12','主打一个体面地有战斗力。',afford(110)&&energy,()=>res('教练第一次见到做完深蹲还在骂领班的人。',{cash:-110,power:6,energy:-12}));
- add('look','养成','万o广场柜姐式改造','−¥180 · 魅力 +6 · 名声 +3','不买房，先买一个像有房的样子。',afford(180),()=>res('镜子里的你像终于从发工资的人变成发工资的人。',{cash:-180,charm:6,fame:3}));
+ add('power','养成','报私教：新时代女性力量','−¥110 · 战力 +4 · 体力 −12','主打一个体面地有战斗力。',afford(110)&&energy,()=>res('教练第一次见到做完深蹲还在骂领班的人。',{cash:-110,power:4,energy:-12}));
+ add('look','养成','万o广场柜姐式改造','−¥180 · 魅力 +4 · 名声 +3','不买房，先买一个像有房的样子。',afford(180),()=>res('镜子里的你像终于从发工资的人变成发工资的人。',{cash:-180,charm:4,fame:3}));
  add('host','消费','逛牛郎店：公主请消费','−¥220 · 体力 +20 · 名声 +2','角色互换。今天你是尊贵的甲方。',afford(220),()=>res('少爷叫你宝宝，你只想问有没有满减。',{cash:-220,energy:20,fame:2},{flags:['host_visit']}));
- add('network','养成','去商场姐妹局','−¥60 · 名声 +5 · 体力 +10','合影九张，实际消费两杯柠檬水。',afford(60),()=>res('你们的朋友圈看起来已经实现财务自由。',{cash:-60,fame:5,energy:10}));
+ add('network','养成','去商场姐妹局','−¥60 · 名声 +2 · 体力 +10','合影九张，实际消费两杯柠檬水。',afford(60),()=>res('你们的朋友圈看起来已经实现财务自由。',{cash:-60,fame:2,energy:10}));
  }
  const cost=techCost(s);const gain=3+Math.floor(s.district/1);add('tech','养成',s.tech<2?'永远十八·医美体验':s.tech<5?'科技与狠活·进阶项目':'亲妈不识·终极返厂',`−${money(cost)} · 魅力 +${gain} · 科技 +1 · 体力 −8`,'本作虚构属性，不是现实医疗建议。',afford(cost)&&energy,()=>res(s.tech<2?'老板递来镜子，说这叫原生感。':s.tech<5?'人脸识别已经开始跟你保持距离。':'系统提示：请上传本人照片。',{cash:-cost,charm:gain,tech:1,energy:-8}));
- add('stream',solo(s)?'个体成长':'养成','开直播：灵活就业的一天','名声 +2～5 · 网络人气 +4～6 · 体力 −9'+(s.tech>=3?' · 科技：走红概率 +18个百分点':''),'互联网有没有记忆不清楚，房东肯定有。',energy,()=>{let hit=rng(s)<.18+Math.min(s.fame,.12*10)/25+(s.tech>=3?.18:0);return res(hit?'直播间忽然涌进一群人问你什么工种。弹幕：公主请上班。':'直播间三个人，你、红姐，以及一个卖减肥药的机器人。',{fame:hit?5:2,online:hit?6:4,cash:hit?40:5,energy:-9},{flags:hit?['viral','stream_started']:['stream_started'],indie:solo(s)?Math.max(s.indie,1):s.indie});});
+ add('stream',solo(s)?'个体成长':'养成','开直播：灵活就业的一天','名声 +1～4 · 网络人气 +2～6 · 体力 −9'+(s.tech>=3?' · 科技：走红概率 +18个百分点':''),'互联网有没有记忆不清楚，房东肯定有。',energy,()=>{let hit=rng(s)<.18+Math.min(s.fame,.12*10)/25+(s.tech>=3?.18:0);return res(hit?'直播间忽然涌进一群人问你什么工种。弹幕：公主请上班。':'直播间三个人，你、红姐，以及一个卖减肥药的机器人。',{fame:hit?4:1,online:hit?6:2,cash:hit?40:5,energy:-9},{flags:hit?['viral','stream_started']:['stream_started'],indie:solo(s)?Math.max(s.indie,1):s.indie});});
  if(!solo(s)){
  add('quit','工作','向领班提交口头离职','切回个体户 · 无抽成','从被资本压榨到自我压榨。',true,()=>res('领班说年轻人别冲动。你说年轻人已经冲动好几天了。',{fame:1},{job:'solo'}));
  add('shiftprep','工作','今天准时参加班前会','体力 −8 · 名声 +2','员工手册比你的劳动合同还厚。',!closed(s)&&energy,()=>res('领班讲了半天服务意识，最后宣布纸巾要自带。',{fame:2,energy:-8},{flags:['briefed']}));
@@ -76,10 +76,10 @@ const legacyActions=(s)=>{
  add('indie_card_a','个体成长','印卡：今日营业，明日另说','−¥40 · 名声 +3','躺平文学版。',afford(40),()=>res('卡片印了五十张。红姐拿了一张贴在冰箱上提醒自己不要加班。',{cash:-40,fame:3},{indie:5,cardStyle:'今日营业，明日另说'}));
  add('indie_card_b','个体成长','印卡：老板就是本人','−¥40 · 魅力 +2 · 名声 +1','独立老板版。',afford(40),()=>res('名片上的职务写着董事长兼财务兼保洁。印刷店老板说你们同行。',{cash:-40,charm:2,fame:1},{indie:5,cardStyle:'老板就是本人'}));
  add('indie_card_c','个体成长','印卡：互联网有记忆，余额没有','−¥40 · 名声 +1','打工文学版。',afford(40),()=>res('新卡片获得了姐妹群一致好评。有人提议把它印在工资条背面。',{cash:-40,fame:1},{indie:5,cardStyle:'互联网有记忆，余额没有'}));}
- if(s.indie===5)add('indie_content','个体成长','更新个人账号','直播礼物 ¥15～55 · 名声 +2 · 网络人气 +3 · 体力 −8','一人公司，全年无休。',energy,()=>res('有人发弹幕问你有没有团队。你说有，前台后台都是我。',{cash:rand(s,15,55),fame:2,online:3,energy:-8},{flags:['stream_started']}));
+ if(s.indie===5)add('indie_content','个体成长','更新个人账号','直播礼物 ¥15～55 · 名声 +1 · 网络人气 +2 · 体力 −8','一人公司，全年无休。',energy,()=>res('有人发弹幕问你有没有团队。你说有，前台后台都是我。',{cash:rand(s,15,55),fame:1,online:2,energy:-8},{flags:['stream_started']}));
  }
  if(s.district===0&&has(s,'ting_revealed'))add('ting_pray','人物关系','参拜小婷','免费 · 体力 +6','小婷：别求财，先别急。',true,()=>res('你双手合十。小婷说：「随缘。」你说：「好的仙子。」你们对着一只塑料凳静坐了五分钟，世界突然不急着让你成功了。',{energy:6}));
- if(has(s,'gray_met')&&!has(s,'gray_declined')&&s.day>(s.last.gray_meet||s.grayMet||0))add('gray_date','人物关系','灰灰男：一起吃饭','−¥50 · 好感 +2（上限10） · 体力 +12','他说他不打工，工作打他。',(afford(50)||(grayPending(s)&&activeAccounts(s)>0)),()=>res('你们吃了顿饭。他接了三个电话，每个电话的开头都是「这事不能在电话里说」。',{cash:-50,energy:12},{gray:2}));
+ if(has(s,'gray_met')&&!has(s,'gray_declined')&&s.day>(s.last.gray_meet||s.grayMet||0)&&(!s.seen.includes('gray_absence')||s.day-(s.last.gray_absence||0)>=2))add('gray_date','人物关系','灰灰男：一起吃饭','−¥50 · 好感 +2（上限10） · 体力 +12','他说他不打工，工作打他。',(afford(50)||(grayPending(s)&&activeAccounts(s)>0)),()=>res('你们吃了顿饭。他接了三个电话，每个电话的开头都是「这事不能在电话里说」。',{cash:-50,energy:12},{gray:2}));
  for(const j of Object.keys(JOBS).filter(j=>j!=='solo'&&JOBS[j].tier===s.district&&s.job!==j)){
  const q=JOBS[j];let allowed=offerable(s,j);add('join_'+j,'工作',`入职：${q.name}`,allowed?`底薪 ${money(q.base)} · 客卡抽成 ${cut(j)} · SSR ${q.rar[3]}%`:`${(s.closed[j]||0)>=s.day?'停业中':'尚未收到拉拢'} · ${q.desc}`,allowed?'有班上了，未必有自由。':'等待对应招募事件。',allowed,()=>res('领班把你拉进了一个叫「相亲相爱一家人」的工作群。',{fame:1},{job:j}));
  }

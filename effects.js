@@ -3,7 +3,10 @@
   'use strict';
   const PREF_KEY = KEY+'_av', old = read(PREF_KEY)||{};
   const prefs = {sound:old.sound!==false,motion:old.motion!==false,volume:Number.isFinite(old.volume)?Math.max(0,Math.min(1,old.volume)):.38};
-  const media = matchMedia('(prefers-reduced-motion: reduce)');
+  const media = window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+  // Advanced presentation needs WAAPI + CSS animation; otherwise keep the normal UI, skip overlays.
+  const advanced = !!(window.Element&&Element.prototype.animate&&window.CSS&&CSS.supports&&CSS.supports('animation','ns-ms-in 1s linear'));
+  if(!advanced)document.documentElement.classList.add('motion-lite');
   const ease = 'cubic-bezier(0.23, 1, 0.32, 1)';
   const soft = 'cubic-bezier(0.32, 0.72, 0, 1)';
   const $ = (s,root=document)=>root.querySelector(s);
@@ -41,6 +44,8 @@
     ending:[[0,392,.27,.15,'sine'],[.14,523,.28,.15,'sine'],[.30,659,.37,.13,'sine'],[.48,784,.37,.13,'sine']],
     endingRare:[[0,196,.45,.10,'triangle',294],[.32,392,.52,.13,'sine'],[.32,523,.6,.13,'sine'],[.32,659,.6,.12,'sine'],[.65,784,.45,.15,'triangle'],[.83,1047,.5,.12,'sine'],[1.04,1319,.45,.09,'sine']],
     endingSecret:[[0,110,.33,.12,'triangle'],[.22,660,.08,.08,'sine'],[.37,880,.08,.08,'sine'],[.61,80,.28,.20,'triangle',48],[.61,392,.67,.13,'triangle'],[.61,523,.67,.11,'sine'],[.61,659,.7,.10,'sine'],[.92,1047,.45,.12,'sine'],[1.25,1568,.46,.08,'sine']],
+    champagne:[[0,392,.11,.15,'triangle'],[.20,523,.11,.15,'triangle'],[.40,659,.11,.15,'triangle'],[.65,523,.60,.14,'sine'],[.65,659,.60,.13,'sine'],[.65,784,.62,.13,'sine'],[.70,1047,.45,.12,'triangle'],[.97,1568,.38,.08,'sine']],
+    champagneSmash:[[0,165,.14,.17,'triangle',80],[.20,980,.10,.13,'sawtooth',430],[.26,1470,.18,.09,'triangle',550],[.34,210,.26,.17,'triangle',70]],
     endingQuiet:[[0,330,.42,.10,'sine'],[.23,262,.56,.09,'sine']]
   };
   function unlock(){
@@ -92,7 +97,7 @@
     frame=requestAnimationFrame(update);
   }
   // Independent badge designs. Unknown author-added achievements use the trophy fallback.
-  const badges={xz_escape:'shield',tech:'scan',queen:'crown',ssr:'spark',rich:'coins',sister:'people',pay:'receipt',model_friend:'mirror',xz_counter_hero:'shield',loan_free:'broken'};
+  const badges={xz_escape:'shield',tech:'scan',queen:'crown',ssr:'spark',rich:'coins',sister:'people',pay:'receipt',model_friend:'mirror',xz_counter_hero:'shield',loan_free:'broken',host_tower_smash_achievement:'broken'};
   const badgePaths={shield:'<path d="M12 2 21 6v6c0 5-9 10-9 10S3 17 3 12V6z"/><path d="m7.5 12 3 3 6-6"/>',scan:'<path d="M8 3H3v5m13-5h5v5m0 8v5h-5M3 16v5h5M2 12h20"/><path d="m12 6 2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/>',crown:'<path d="m3 6 5 5 4-7 4 7 5-5-2 12H5zM6 21h12"/>',spark:'<path d="m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z"/><path d="M20 2v4m-2-2h4"/>',coins:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 4 16 4 16 0V6M4 12v5c0 4 16 4 16 0v-5"/>',people:'<circle cx="8" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2 21v-4a6 6 0 0 1 12 0v4m1-7a5 5 0 0 1 7 4v3"/>',receipt:'<path d="M5 2h14v20l-3-2-4 2-4-2-3 2zM8 7h8M8 11h4m0 5 2 2 4-4"/>',mirror:'<ellipse cx="12" cy="9" rx="7" ry="8"/><path d="M12 17v5m-3 0h6M8 6l3-2"/>',broken:'<path d="M4 3h7l-2 6 4 2-4 4 2 6H4zM14 3h6v18h-6l2-6-4-2 4-4z"/>',trophy:'<path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v3a5 5 0 0 0 4 5m10-8h4v3a5 5 0 0 1-4 5M12 15v5m-5 1h10"/>'};
   function badge(id){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${badgePaths[badges[id]]||badgePaths.trophy}</svg>`;}
   function notify(items){
@@ -109,9 +114,9 @@
   }
   // One full-screen stage at a time; no state changes. Reuse the skip/focus lifecycle.
   function milestoneStage(kind,title,markup,ms,accent){
-    if(reduced()||document.hidden)return false;
+    if(!advanced||reduced()||document.hidden)return false;
     closeReveal(false);
-    const layer=document.createElement('div');layer.className='ns-milestone ns-ms-'+kind;layer.style.setProperty('--ms-duration',ms+'ms');if(accent)layer.style.setProperty('--ms-accent',accent);
+    const layer=document.createElement('div');layer.className='ns-milestone ns-ms-'+kind;layer.style.setProperty('--ms-duration',ms+'ms');if(accent){layer.style.setProperty('--ms-accent',accent);const m=/^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(accent);if(m)layer.style.setProperty('--ms-accent-rgb',[1,2,3].map(i=>parseInt(m[i],16)).join(','));}
     layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.setAttribute('aria-label',title);
     layer.innerHTML=`<div class="ns-ms-aura" aria-hidden="true"></div><div class="ns-ms-rings" aria-hidden="true"></div><div class="ns-ms-inner">${markup}</div><button type="button" class="ns-jackpot-skip ns-ms-skip">点击跳过 <span>»</span></button>`;
     revealFocus=document.activeElement?.isConnected&&document.activeElement!==document.body?document.activeElement:(!modal.hidden?$('button:not(:disabled)',modal):$('button:not(:disabled)',app));
@@ -119,6 +124,17 @@
     const skip=()=>{if(revealStage===layer){closeReveal();stopAudio();}};
     layer.addEventListener('click',skip);layer.addEventListener('keydown',e=>{if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();skip()}else if(e.key==='Tab'){e.preventDefault();$('.ns-ms-skip',layer).focus({preventScroll:true});}});
     $('.ns-ms-skip',layer).focus({preventScroll:true});revealTimer=setTimeout(()=>{if(revealStage===layer)closeReveal();},ms);return true;
+  }
+  /* NS_CHAMPAGNE_V1: two fictional story outcomes; never mutate game state. */
+  function champagneReveal(smash){
+    const cups=[];for(let row=0;row<5;row++){for(let col=0;col<=row;col++){
+      const x=120+(col-row/2)*37,y=19+row*31,dx=(col-row/2)*48+(col%2?20:-20),dy=70+row*13;
+      cups.push(`<g transform="translate(${x} ${y})"><g class="ns-champ-cup" style="--cx:${dx}px;--cy:${dy}px;--cr:${(col-row/2)*45+26}deg"><path class="ns-champ-glass" d="M-16 0H16Q13 13 0 14Q-13 13-16 0Z M0 14V27 M-9 27H9"/><path class="ns-champ-liquid" d="M-12 5H12Q8 11 0 12Q-8 11-12 5Z"/></g></g>`);
+    }}
+    const tower=`<svg class="ns-champ-tower" viewBox="0 0 240 182" aria-hidden="true">${cups.join('')}</svg>`;
+    const confetti=smash?'':`<div class="ns-champ-confetti" aria-hidden="true">${Array.from({length:22},(_,i)=>{const angle=i*Math.PI*2/22,dist=110+i%5*25;return `<i style="--cx:${Math.round(Math.cos(angle)*dist)}px;--cy:${Math.round(Math.sin(angle)*dist+46)}px;--cr:${i*77}deg"></i>`}).join('')}</div>`;
+    const heading=smash?'公主今天不营业':'CHAMPAGNE!';
+    return milestoneStage(smash?'smash':'champagne',smash?'香槟仪式中断':'香槟 Call',`${confetti}<div class="ns-ms-kicker">NIGHT SHIFT / CHAMPAGNE NIGHT</div>${tower}<div class="ns-champ-count">${smash?'咔——！':'3 · 2 · 1'}</div><div class="ns-champ-call">${heading}</div><div class="ns-champ-copy">${smash?'我的塔，我做主。':'今夜，你是全场的公主。'}</div>`,smash?1750:2600,smash?'#efb4d5':'#ffdc92');
   }
   function promotionReveal(tier,from){
     debug.promotions++;
@@ -165,7 +181,7 @@
   }
   // Premium reveal: only after the actual result is known. No extra RNG or state writes.
   function premiumReveal(el){
-    if(reduced()||document.hidden||!el.animate)return false;
+    if(!advanced||reduced()||document.hidden||!el.animate)return false;
     closeReveal(false);
     const title=$('.customer-copy h2',el)?.textContent||'稀有客卡';
     const layer=document.createElement('div');layer.className='ns-jackpot';
@@ -211,7 +227,7 @@
     });
   }
   function settingsHTML(){return `<section class="ns-av-settings"><div class="ns-setting-row"><div><b>游戏音效</b><small>仅短促提示音，无背景音乐</small></div><button class="ns-toggle" data-act="av-sound" role="switch" aria-checked="${prefs.sound}">${prefs.sound?'开启':'关闭'}</button></div><div class="ns-setting-row"><div><b>动效演出</b><small>全屏揭晓、晋升及结局可跳过，关闭后即时显示</small></div><button class="ns-toggle" data-act="av-motion" role="switch" aria-checked="${prefs.motion}">${prefs.motion?'开启':'关闭'}</button></div><label class="ns-volume">音量 <input aria-label="游戏音量" type="range" min="0" max="100" value="${Math.round(prefs.volume*100)}" data-av-volume><span>${Math.round(prefs.volume*100)}%</span></label><button class="secondary ns-demo-btn" data-act="av-demo">演出与音效试播 ›</button></section>`;}
-  const demos=[['cardN','N 客卡'],['cardR','R 客卡'],['cardSR','SR 客卡'],['cardSSR','SSR 客卡 · 全屏演出'],['upgrade','头衔升级'],['money','到账结算'],['moneyRecord','到账新纪录'],['message','人物消息'],['danger','危险遭遇'],['promotion','晋升地盘'],['achievementFirst','首次成就'],['ending','普通结局'],['endingRare','SR 结局'],['endingSecret','SSR 结局'],['endingQuiet','低落结局']];
+  const demos=[['cardN','N 客卡'],['cardR','R 客卡'],['cardSR','SR 客卡'],['cardSSR','SSR 客卡 · 全屏演出'],['upgrade','头衔升级'],['money','到账结算'],['moneyRecord','到账新纪录'],['message','人物消息'],['danger','危险遭遇'],['promotion','晋升地盘'],['achievementFirst','首次成就'],['ending','普通结局'],['endingRare','SR 结局'],['endingSecret','SSR 结局'],['endingQuiet','低落结局'],['champagne','香槟 Call'],['champagneSmash','香槟塔碎裂']];
   function showDemo(){openModal('演出与音效试播',`<p class="mini">仅演示表现效果，不会改变游戏进度。</p><div class="ns-demo-list">${demos.map(([k,t])=>`<button class="secondary" data-act="av-test:${k}">${t} <span>▶</span></button>`).join('')}</div><div class="ns-demo-output" aria-live="polite">选择一个项目试播</div><button class="secondary" data-act="menu">返回设置</button>`);appear($('.modalbox',modal),220);}
   function demo(name){
     const pair=demos.find(x=>x[0]===name);if(!pair)return;let output=$('.ns-demo-output',modal);if(!output)return;cue(name);
@@ -220,6 +236,7 @@
     else if(name==='promotion'){output.innerHTML='<small>演出预览 · 晋升成功</small><strong>'+esc(DIST[2])+'</strong>';promotionReveal(2,1);}
     else if(name==='achievementFirst'){const item=ACHIEVEMENTS.find(e=>e.id==='loan_free')||ACHIEVEMENTS[0];if(item){output.innerHTML=`<small>演出预览 · 首次解锁</small><strong>${esc(item.name)}</strong>`;notify([{label:'首次解锁成就',title:item.name,id:item.id,first:true}]);}}
     else if(name.startsWith('ending')){const id={ending:'ordinary',endingRare:'married',endingSecret:'gray_spy',endingQuiet:'burnout'}[name],base=ENDS.find(x=>x.id===id)||ENDS[0],e={...base,name:{ending:'普通人生 · 演出示例',endingRare:'稀有人生 · 演出示例',endingSecret:'隐藏人生 · 演出示例',endingQuiet:'夜班落幕 · 演出示例'}[name]};if(e){output.innerHTML=`<small>演出预览 · ${esc(endingRarity(e))} 结局</small><strong>${esc(e.name)}</strong>`;endingReveal(e,DAYS,name==='endingQuiet'?0:12480);}}
+    else if(name==='champagne'||name==='champagneSmash'){output.innerHTML=`<small>演出预览</small><strong>${esc(pair[1])}</strong>`;champagneReveal(name==='champagneSmash');}
     else if(name==='upgrade'){output.innerHTML='<small>名声 · 新头衔</small><strong>街区红人</strong>';appear(output,260);}
     else{output.innerHTML=`<small>演出预览</small><strong>${esc(pair[1])}</strong>`;eventMotion(name==='danger'?'danger':'normal',output);}
   }
@@ -272,7 +289,11 @@
         else if(loss&&n.v!=='result')sound='danger';
         else if(n.actionCount>b.actionCount){const tone=actionTone(n.lastAction);if(tone==='quiet')sound=null;else if(['comedy','danger','emotion','twist'].includes(tone)){sound=tone;eventMotion(tone,$('.day-receipt-item',app)||$('.daylanding h1',app));}else sound=sound||(n.cash>b.cash?'gain':'confirm');}
       }
-      if(notices.length){notify(notices);if(n.v!=='client'&&n.v!=='ending'&&sound!=='danger'&&sound!=='promotion'){if(notices.some(x=>x.first))sound='achievementFirst';else if(notices.some(x=>x.id))sound='achievement';else sound=sound||'upgrade';}}
+      if(realMutation&&b.event==='host_champagne_call'&&/^night:/.test(a)){
+        if(state.flags?.host_tower_smashed){champagneReveal(true);sound='champagneSmash';}
+        else if(state.flags?.host_ending_chosen){champagneReveal(false);sound='champagne';}
+      }
+      if(notices.length){notify(notices);if(n.v!=='client'&&n.v!=='ending'&&sound!=='danger'&&sound!=='promotion'&&sound!=='champagneSmash'&&sound!=='champagne'){if(notices.some(x=>x.first))sound='achievementFirst';else if(notices.some(x=>x.id))sound='achievement';else sound=sound||'upgrade';}}
     }
     if(!sound&&/^select-action:/.test(a))sound='select';
     if(!sound&&/^(menu|open-actions|back-actions|stat-detail:|group:)/.test(a))sound='tap';
