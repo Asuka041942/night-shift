@@ -905,16 +905,34 @@ window.STREET_DATA = {
           "hint": "战力 ≥ 6：获得街头威望；否则挨一顿嘴炮",
           "availability": "legacy",
           "conditions": [],
-          "outcome": "legacy",
+          "outcome": "custom",
           "result": {
-            "text": "红姐收回了她的豹纹袖子。你成功实现职场平权。",
+            "text": "你进行了三分钟有关公共资源的演讲。红姐问你是不是大学生。",
             "e": {
-              "fame": 3,
+              "fame": 1,
               "energy": -12
             },
             "hong": -1
           },
-          "branches": [],
+          "branches": [
+            {
+              "conditions": [
+                {
+                  "field": "power",
+                  "op": "gte",
+                  "value": 6
+                }
+              ],
+              "result": {
+                "text": "红姐收回了她的豹纹袖子。你成功实现职场平权。",
+                "e": {
+                  "fame": 3,
+                  "energy": -12
+                },
+                "hong": -1
+              }
+            }
+          ],
           "originalRule": "s=>s.power>=6?res('红姐收回了她的豹纹袖子。你成功实现职场平权。',{fame:3,energy:-12},{hong:-1}):res('你进行了三分钟有关公共资源的演讲。红姐问你是不是大学生。',{fame:1,energy:-12},{hong:-1})",
           "originalAvailability": "()=>true"
         },
@@ -977,7 +995,7 @@ window.STREET_DATA = {
           "hint": "明晚起入职 · 每班底薪 ¥48 · 抽成 25%",
           "availability": "legacy",
           "conditions": [],
-          "outcome": "legacy",
+          "outcome": "custom",
           "result": {
             "text": "你被拉进了工作群。群公告第一条：严禁在群内讨论工资。",
             "e": {
@@ -998,7 +1016,7 @@ window.STREET_DATA = {
           "hint": "保留入职机会 · 继续目前工作",
           "availability": "legacy",
           "conditions": [],
-          "outcome": "legacy",
+          "outcome": "custom",
           "result": {
             "text": "你把备注改成了「可能的甲方」。",
             "e": {
@@ -1018,7 +1036,7 @@ window.STREET_DATA = {
           "hint": "继续目前工作 · 名声 +1",
           "availability": "legacy",
           "conditions": [],
-          "outcome": "legacy",
+          "outcome": "custom",
           "result": {
             "text": "自由诚可贵，底薪价更高。你决定再考虑考虑。",
             "e": {
@@ -1057,7 +1075,7 @@ window.STREET_DATA = {
           "hint": "明晚起入职 · 每班底薪 ¥45 · 抽成 22%",
           "availability": "legacy",
           "conditions": [],
-          "outcome": "legacy",
+          "outcome": "custom",
           "result": {
             "text": "你被拉进了工作群。群公告第一条：严禁在群内讨论工资。",
             "e": {
@@ -1078,7 +1096,7 @@ window.STREET_DATA = {
           "hint": "保留入职机会 · 继续目前工作",
           "availability": "legacy",
           "conditions": [],
-          "outcome": "legacy",
+          "outcome": "custom",
           "result": {
             "text": "你把备注改成了「可能的甲方」。",
             "e": {
@@ -1098,7 +1116,7 @@ window.STREET_DATA = {
           "hint": "继续目前工作 · 名声 +1",
           "availability": "legacy",
           "conditions": [],
-          "outcome": "legacy",
+          "outcome": "custom",
           "result": {
             "text": "自由诚可贵，底薪价更高。你决定再考虑考虑。",
             "e": {
@@ -1137,7 +1155,7 @@ window.STREET_DATA = {
           "hint": "明晚起入职 · 每班底薪 ¥82 · 抽成 30%",
           "availability": "legacy",
           "conditions": [],
-          "outcome": "legacy",
+          "outcome": "custom",
           "result": {
             "text": "你被拉进了工作群。群公告第一条：严禁在群内讨论工资。",
             "e": {
@@ -1158,7 +1176,7 @@ window.STREET_DATA = {
           "hint": "保留入职机会 · 继续目前工作",
           "availability": "legacy",
           "conditions": [],
-          "outcome": "legacy",
+          "outcome": "custom",
           "result": {
             "text": "你把备注改成了「可能的甲方」。",
             "e": {
@@ -1178,7 +1196,7 @@ window.STREET_DATA = {
           "hint": "继续目前工作 · 名声 +1",
           "availability": "legacy",
           "conditions": [],
-          "outcome": "legacy",
+          "outcome": "custom",
           "result": {
             "text": "自由诚可贵，底薪价更高。你决定再考虑考虑。",
             "e": {
@@ -1217,7 +1235,7 @@ window.STREET_DATA = {
           "hint": "明晚起入职 · 每班底薪 ¥135 · 抽成 38%",
           "availability": "legacy",
           "conditions": [],
-          "outcome": "legacy",
+          "outcome": "custom",
           "result": {
             "text": "你被拉进了工作群。群公告第一条：严禁在群内讨论工资。",
             "e": {
@@ -1238,7 +1256,7 @@ window.STREET_DATA = {
           "hint": "保留入职机会 · 继续目前工作",
           "availability": "legacy",
           "conditions": [],
-          "outcome": "legacy",
+          "outcome": "custom",
           "result": {
             "text": "你把备注改成了「可能的甲方」。",
             "e": {
@@ -1258,7 +1276,7 @@ window.STREET_DATA = {
           "hint": "继续目前工作 · 名声 +1",
           "availability": "legacy",
           "conditions": [],
-          "outcome": "legacy",
+          "outcome": "custom",
           "result": {
             "text": "自由诚可贵，底薪价更高。你决定再考虑考虑。",
             "e": {
@@ -1318,7 +1336,7 @@ window.STREET_DATA = {
           "hint": "保留入职机会 · 继续目前工作",
           "availability": "legacy",
           "conditions": [],
-          "outcome": "legacy",
+          "outcome": "custom",
           "result": {
             "text": "你把备注改成了「可能的甲方」。",
             "e": {
@@ -1338,7 +1356,7 @@ window.STREET_DATA = {
           "hint": "继续目前工作 · 名声 +1",
           "availability": "legacy",
           "conditions": [],
-          "outcome": "legacy",
+          "outcome": "custom",
           "result": {
             "text": "自由诚可贵，底薪价更高。你决定再考虑考虑。",
             "e": {
@@ -1377,17 +1395,34 @@ window.STREET_DATA = {
           "hint": "战力 ≥ 8：名声 +4；不足则体力大降",
           "availability": "legacy",
           "conditions": [],
-          "outcome": "legacy",
+          "outcome": "custom",
           "result": {
-            "text": "一场短暂的卡通混战后，路灯下面多了两个空位。",
+            "text": "你的嘴是王者，你的体力是青铜。姐妹们扶你坐到了塑料凳上。",
             "e": {
-              "fame": 4,
-              "energy": -16
-            },
-            "hong": -1,
-            "li": -1
+              "energy": -28,
+              "fame": -1
+            }
           },
-          "branches": [],
+          "branches": [
+            {
+              "conditions": [
+                {
+                  "field": "power",
+                  "op": "gte",
+                  "value": 8
+                }
+              ],
+              "result": {
+                "text": "一场短暂的卡通混战后，路灯下面多了两个空位。",
+                "e": {
+                  "fame": 4,
+                  "energy": -16
+                },
+                "hong": -1,
+                "li": -1
+              }
+            }
+          ],
           "originalRule": "s=>s.power>=8?res('一场短暂的卡通混战后，路灯下面多了两个空位。',{fame:4,energy:-16},{hong:-1,li:-1}):res('你的嘴是王者，你的体力是青铜。姐妹们扶你坐到了塑料凳上。',{energy:-28,fame:-1})",
           "originalAvailability": "()=>true"
         },
@@ -1901,16 +1936,38 @@ window.STREET_DATA = {
           "hint": "科技 ≥ 2：名声 +6；否则 +2 · 网络人气提升",
           "availability": "legacy",
           "conditions": [],
-          "outcome": "legacy",
+          "outcome": "custom",
           "result": {
             "text": "网友说你最大的科技就是灯光。",
             "e": {
               "fame": 2,
+              "online": 2,
               "energy": -7
             },
             "flags": []
           },
-          "branches": [],
+          "branches": [
+            {
+              "conditions": [
+                {
+                  "field": "tech",
+                  "op": "gte",
+                  "value": 2
+                }
+              ],
+              "result": {
+                "text": "你的脸在美颜滤镜里触发了套娃效果。",
+                "e": {
+                  "fame": 6,
+                  "online": 4,
+                  "energy": -7
+                },
+                "flags": [
+                  "viral"
+                ]
+              }
+            }
+          ],
           "originalRule": "s=>res(s.tech>=2?'你的脸在美颜滤镜里触发了套娃效果。':'网友说你最大的科技就是灯光。',{fame:s.tech>=2?6:2,energy:-7},{flags:s.tech>=2?['viral']:[]})",
           "originalAvailability": "()=>true"
         },
@@ -1978,24 +2035,6 @@ window.STREET_DATA = {
             "flags": [
               "merch"
             ]
-          },
-          "branches": [],
-          "originalAvailability": "()=>true"
-        },
-        {
-          "legacyIndex": 1,
-          "title": "认真接受访谈",
-          "hint": "名声 +5 · 体力 −5 · 网络人气 +4",
-          "availability": "legacy",
-          "conditions": [],
-          "outcome": "custom",
-          "result": {
-            "text": "你给他上了一节有关工资、房租和抽成的公开课。",
-            "e": {
-              "fame": 5,
-              "energy": -5,
-              "online": 4
-            }
           },
           "branches": [],
           "originalAvailability": "()=>true"
@@ -2406,7 +2445,7 @@ window.STREET_DATA = {
       "choices": [
         {
           "legacyIndex": 0,
-          "title": "从容接待，不搞个人崇拜",
+          "title": "从容接待",
           "hint": "本班必出 SSR 客卡 · 体力 −8",
           "availability": "legacy",
           "conditions": [],
@@ -2540,15 +2579,32 @@ window.STREET_DATA = {
           "hint": "魅力 ≥ 9：名声 +4；否则 +1",
           "availability": "legacy",
           "conditions": [],
-          "outcome": "legacy",
+          "outcome": "custom",
           "result": {
-            "text": "你拿到了奖状，奖状相框需要自己购买。",
+            "text": "你获得了精神鼓励。",
             "e": {
-              "fame": 4,
+              "fame": 1,
               "energy": -6
             }
           },
-          "branches": [],
+          "branches": [
+            {
+              "conditions": [
+                {
+                  "field": "charm",
+                  "op": "gte",
+                  "value": 9
+                }
+              ],
+              "result": {
+                "text": "你拿到了奖状，奖状相框需要自己购买。",
+                "e": {
+                  "fame": 4,
+                  "energy": -6
+                }
+              }
+            }
+          ],
           "originalRule": "s=>res(s.charm>=9?'你拿到了奖状，奖状相框需要自己购买。':'你获得了精神鼓励。',{fame:s.charm>=9?4:1,energy:-6})",
           "originalAvailability": "()=>true"
         },
@@ -2667,7 +2723,7 @@ window.STREET_DATA = {
     {
       "id": "techface",
       "title": "亲妈不识，人脸识别罢工",
-      "body": "你去取快递，屏幕说「非本人」。你又试了一遍，屏幕说「请勿使用他人照片」。\n店里的医美广告上写着：新的人生，从脸开始。",
+      "body": "你去进不了大门了，屏幕说「未能识别」。\n你意识到你已经不是原先那个自己了。",
       "enabled": true,
       "repeat": false,
       "priority": 74,
@@ -2722,7 +2778,7 @@ window.STREET_DATA = {
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "视频标题《我现在连我自己都高攀不起》。",
+            "text": "视频标题《变美需谨慎：我的医美之路》。",
             "e": {
               "fame": 5,
               "energy": -8
@@ -2743,7 +2799,7 @@ window.STREET_DATA = {
     {
       "id": "ad",
       "title": "医美店缺一个活体广告牌",
-      "body": "老板要拍术前术后对比。你看完排版，发现两张照片的主要区别是右边那个收了钱。",
+      "body": "老板尖叫说「宝宝你在咱们家做的效果真的太好了，简直就是活招牌呀！」她想给你拍一个术前术后对比。",
       "enabled": true,
       "repeat": false,
       "priority": 68,
@@ -2762,7 +2818,7 @@ window.STREET_DATA = {
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "你成了广告代言人。红姐看完海报说：这一看就很贵。",
+            "text": "你成了广告代言人。现在所有人都知道你的脸是医美堆出来的了。",
             "e": {
               "cash": 200,
               "fame": 4
@@ -2770,23 +2826,6 @@ window.STREET_DATA = {
             "flags": [
               "clinic_ad"
             ]
-          },
-          "branches": [],
-          "originalAvailability": "()=>true"
-        },
-        {
-          "legacyIndex": 1,
-          "title": "坚持先看授权条款",
-          "hint": "+¥90 · 名声 +2",
-          "availability": "legacy",
-          "conditions": [],
-          "outcome": "custom",
-          "result": {
-            "text": "老板第一次发现自己的顾客认识合同两个字。",
-            "e": {
-              "cash": 90,
-              "fame": 2
-            }
           },
           "branches": [],
           "originalAvailability": "()=>true"
@@ -2816,7 +2855,7 @@ window.STREET_DATA = {
     {
       "id": "loan",
       "title": "医美销售的灵魂拷问",
-      "body": "老板把镜子递给你：「你舍得给自己的梦想定价吗？」\n你看了一眼价签。梦想今天售价168。",
+      "body": "老板说有免费的检测服务，这一检测不要紧，原来你颧骨外扩，反颌，太阳穴凹陷，鼻基底凹陷，鼻头肥大，嘴凸，双下巴，面部不对称，上睑下垂。\n「我们今天刚好有一项特别适合宝宝的套餐呀，也是很难得刚好请到了大医院的医生来做的，宝宝做完后我们还送你一套护理真的很划算呢」",
       "enabled": true,
       "repeat": false,
       "priority": 0,
@@ -2829,13 +2868,13 @@ window.STREET_DATA = {
       "choices": [
         {
           "legacyIndex": 0,
-          "title": "付全款，买个自信",
+          "title": "该花就得花",
           "hint": "−¥168 · 魅力 +6 · 科技 +2",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "镜子里的你已经快需要一个新的身份证头像。",
+            "text": "医生把削下来的骨头给你看了，你淡淡地想，这就是美丽的代价。",
             "e": {
               "cash": -168,
               "charm": 6,
@@ -2854,26 +2893,10 @@ window.STREET_DATA = {
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "销售说你还不够爱自己。你说你比较爱自己的余额。",
+            "text": "尽管你颧骨外扩，反颌，太阳穴凹陷，鼻基底凹陷，鼻头肥大，嘴凸，双下巴，面部不对称，上睑下垂，你还是相信自己很美。",
             "e": {
-              "fame": 2
-            }
-          },
-          "branches": [],
-          "originalAvailability": "()=>true"
-        },
-        {
-          "legacyIndex": 2,
-          "title": "只和老板拍合照",
-          "hint": "名声 +1 · 魅力 +1",
-          "availability": "legacy",
-          "conditions": [],
-          "outcome": "custom",
-          "result": {
-            "text": "你们的合照看起来像一款脸部滤镜的两个版本。",
-            "e": {
-              "fame": 1,
-              "charm": 1
+              "fame": 0,
+              "mind": 4
             }
           },
           "branches": [],
@@ -2928,25 +2951,6 @@ window.STREET_DATA = {
               "cash": -35,
               "fame": -1
             }
-          },
-          "branches": [],
-          "originalAvailability": "()=>true"
-        },
-        {
-          "legacyIndex": 2,
-          "title": "找姐妹聊聊，还是先付",
-          "hint": "−¥65 · 体力 +12 · 名声 +1",
-          "availability": "legacy",
-          "conditions": [],
-          "outcome": "custom",
-          "result": {
-            "text": "姐妹群里所有人都发表了关于房东的独立见解。",
-            "e": {
-              "cash": -65,
-              "energy": 12,
-              "fame": 1
-            },
-            "hong": 1
           },
           "branches": [],
           "originalAvailability": "()=>true"
@@ -3052,7 +3056,7 @@ window.STREET_DATA = {
           "hint": "过去的态度决定红包",
           "availability": "legacy",
           "conditions": [],
-          "outcome": "legacy",
+          "outcome": "custom",
           "result": {
             "text": "他给你看了一眼余额，然后把手机锁屏。",
             "e": {
@@ -3060,7 +3064,27 @@ window.STREET_DATA = {
               "fame": 1
             }
           },
-          "branches": [],
+          "branches": [
+            {
+              "conditions": [
+                {
+                  "field": "flag:lottery_kind",
+                  "op": "eq",
+                  "value": true
+                }
+              ],
+              "result": {
+                "text": "「当初你是唯一信我的人。」他请全街喝奶茶，并给你一个感谢红包。",
+                "e": {
+                  "cash": 300,
+                  "fame": 3
+                },
+                "flags": [
+                  "lottery_reward"
+                ]
+              }
+            }
+          ],
           "originalRule": "s=>has(s,'lottery_kind')?res('「当初你是唯一信我的人。」他请全街喝奶茶，并给你一个感谢红包。',{cash:300,fame:3},{flags:['lottery_reward']}):res('他给你看了一眼余额，然后把手机锁屏。',{cash:10,fame:1})",
           "originalAvailability": "()=>true"
         },
@@ -3563,7 +3587,7 @@ window.STREET_DATA = {
     {
       "id": "burnout",
       "title": "精神状态：勿扰模式",
-      "body": "你看着工作群的99+消息，突然不想回任何一个。红姐说：「今天人先下班，钱明天再说。」",
+      "body": "望着街上来往的车辆，你忽然很想走进车流，这样明天就不用上班了。\n也许你的精神状态已经到了岌岌可危的地步。",
       "enabled": true,
       "repeat": true,
       "priority": 0,
@@ -3622,8 +3646,8 @@ window.STREET_DATA = {
     {
       "id": "broke",
       "title": "一张欠条的开始",
-      "body": "银行卡终于给你发来了一个不需要猜的数字。\n你问红姐最近是不是也手头紧。她说：「紧。我们又不是同一个账户。」\n你决定先看看今晚的账单。",
-      "enabled": true,
+      "body": "银行卡终于给你发来了一个不需要猜的数字。\n你问红姐最近是不是也手头紧。她说：「大姐，你知道我不借钱的」\n",
+      "enabled": false,
       "repeat": true,
       "priority": 115,
       "chance": 100,
@@ -3673,7 +3697,7 @@ window.STREET_DATA = {
       "id": "bag",
       "title": "假包遇到真包",
       "body": "一位姐姐拿着和你一模一样的名牌包。你花了八十，她花了八万。\n两个人同时开始研究对方的包。",
-      "enabled": true,
+      "enabled": false,
       "repeat": false,
       "priority": 0,
       "chance": 100,
@@ -4075,7 +4099,7 @@ window.STREET_DATA = {
     {
       "id": "soloRich",
       "title": "全村唯一的神秘大哥",
-      "body": "街边停下一辆车，窗户缓缓降下。你以为是来问路的，结果对方掏出一张金灿灿的会员卡。\n红姐在远处露出了看见拆迁公告的表情。",
+      "body": "街边停下一辆车，窗户缓缓降下。你以为是来问路的，结果对方露出一嘴金牙。\n红姐在远处露出了看见拆迁公告的表情。",
       "enabled": true,
       "repeat": false,
       "priority": 0,
@@ -4092,15 +4116,32 @@ window.STREET_DATA = {
           "hint": "本班必出 SR；名声 ≥ 12 时 SSR",
           "availability": "legacy",
           "conditions": [],
-          "outcome": "legacy",
+          "outcome": "custom",
           "result": {
             "text": "对方觉得你说话很实在，夸你有专业素养。",
             "e": {
               "fame": 2
             },
-            "force": "SSR"
+            "force": "SR"
           },
-          "branches": [],
+          "branches": [
+            {
+              "conditions": [
+                {
+                  "field": "fame",
+                  "op": "gte",
+                  "value": 12
+                }
+              ],
+              "result": {
+                "text": "「慕名而来，果然不虚此行。」对方说。\n你没想到你在这一行也是有口碑了。",
+                "e": {
+                  "fame": 2
+                },
+                "force": "SSR"
+              }
+            }
+          ],
           "originalRule": "s=>res('对方觉得你说话很实在，夸你有专业素养。',{fame:2},{force:s.fame>=12?'SSR':'SR'})",
           "originalAvailability": "()=>true"
         },
@@ -4395,7 +4436,7 @@ window.STREET_DATA = {
     },
     {
       "id": "xz_trap",
-      "title": "气质姐的另一面",
+      "title": "小支的另一面",
       "body": "到了地方，你才发现事情不对。小支拿出绳子，企图绑住你。你明白所谓的私活根本不存在。",
       "enabled": true,
       "repeat": false,
@@ -4410,46 +4451,65 @@ window.STREET_DATA = {
         {
           "legacyIndex": 0,
           "title": "反抗，设法脱身",
-          "hint": null,
-          "hintExample": "战力判定：16/16 · 胜负决定命运",
+          "hint": "战力 ≥24：成功脱身；否则进入失踪结局",
+          "hintExample": "战力 ≥24：成功脱身；否则进入失踪结局",
           "availability": "legacy",
           "conditions": [],
-          "outcome": "legacy",
+          "outcome": "custom",
           "result": {
-            "text": "你打倒了小支，逃到安全的地方并报警。直到回家，你才想起她第一次见你时夸过你的衣服。",
+            "text": "你没能逃出去。\n次日，工作群里有人问你是不是辞职了。\n你的头像再也没有亮起来。这条街上失踪的人太多了，你也只是其中一个。",
             "e": {
-              "energy": -35,
-              "mind": -30,
-              "fame": 4
+              "mind": -20
             },
             "skip": true,
-            "skipReason": "离开危险现场，今晚休班。",
-            "flags": [
-              "xz_survived"
-            ]
+            "skipReason": "本班未能结算。",
+            "end": "missing"
           },
-          "branches": [],
+          "branches": [
+            {
+              "conditions": [
+                {
+                  "field": "power",
+                  "op": "gte",
+                  "value": 24
+                }
+              ],
+              "result": {
+                "text": "你惊恐地一把把小支推翻，趁着她还没站起来，你猛地关上门，脱掉高跟鞋没了命地发足狂奔，终于逃出生天。",
+                "e": {
+                  "energy": -35,
+                  "mind": -30,
+                  "fame": 4
+                },
+                "skip": true,
+                "skipReason": "离开危险现场，今晚休班。",
+                "flags": [
+                  "xz_survived"
+                ]
+              }
+            }
+          ],
           "originalRule": "s=>s.power>=16?res('你打倒了小支，逃到安全的地方并报警。直到回家，你才想起她第一次见你时夸过你的衣服。',{energy:-35,mind:-30,fame:4},{skip:true,skipReason:'离开危险现场，今晚休班。',flags:['xz_survived']}):res('你没能逃出去。次日，工作群里有人问你是不是辞职了。你的头像再也没有亮起来。',{mind:-20},{skip:true,skipReason:'本班未能结算。',end:'missing'})",
           "originalAvailability": "()=>true"
         },
         {
           "title": "你找错人了",
-          "hint": "有胜算 · 仍会消耗体力",
+          "hint": "战力 ≥42 · 有胜算 · 仍会消耗体力",
           "availability": "custom",
           "conditions": [
             {
               "field": "power",
-              "op": "gt",
-              "value": 28
+              "op": "gte",
+              "value": 42
             }
           ],
           "outcome": "custom",
           "result": {
-            "text": "你保护住自己，摆脱了小支的控制，及时联系警方。警方到场后接手了现场。\n回去之后，你才发现手一直在抖。",
+            "text": "你使出抢头花时的技术猛击小支，将小支打倒在地。\n这时，房间黑暗深处传来一声男人的吼声，一个黑影蹿了出来。\n你闪身躲过，一脚高跟鞋踹在对方裆部，对方当即捂着裆跪下了。\n「虽然不知道你们打算干嘛，但你们肯定是找错对手了。」\n你用从绳艺中学到的技术，将二人绑了个严严实实。接着用小支的手机拨通了报警电话，将手机丢在他们身边，扬长而去。",
             "e": {
-              "energy": -12,
+              "energy": -20,
               "mind": -8,
-              "fame": 6
+              "fame": 10
             },
             "skip": true,
             "skipReason": "警方处理事件，今晚休班。",
@@ -4593,7 +4653,7 @@ window.STREET_DATA = {
     {
       "id": "gray_proposal",
       "title": "灰灰男：要不要拿个大结果",
-      "body": "灰灰男今天没穿平时的衣服。他说想结束这段不着调的生活，也想和你认真过日子。\n他拿出一枚戒指。\n「今天这个不是正式的，等你跟了我，我们去国外搞一场大的仪式，好吗？」\n姐妹群里，红姐已经打好了八个字：恭喜公主，拿到结果。",
+      "body": "灰灰男今天没穿平时的衣服。他说想结束这段不着调的生活，也想和你认真过日子。\n他拿出一枚戒指。\n「今天这个不是正式的，等你跟了我，我们去国外搞一场大的仪式，好吗？」\n",
       "enabled": true,
       "repeat": false,
       "priority": 130,
@@ -4648,7 +4708,7 @@ window.STREET_DATA = {
         {
           "legacyIndex": 0,
           "title": "答应结婚，结束夜班生涯",
-          "hint": "达成婚姻结局 · 彩礼 ¥8,888",
+          "hint": "达成婚姻结局 · 礼金 ¥8,888",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
@@ -5218,7 +5278,7 @@ window.STREET_DATA = {
     {
       "id": "event_mx7jq49h",
       "title": "遇见小宇",
-      "body": "一位已经成年的研究生叫小宇。他说话很客气，英语也很好。\n他本来想和你聊一聊自己正在看的书。你问他为什么不回学校跟同学聊。\n他想了想，说：「他们都看过了。」",
+      "body": "这个大学生一看就是典型的老学霸，似乎还不太懂怎么和女生打交道。\n他本来想和你聊一聊自己正在看的书。你问他为什么不回学校跟同学聊。\n他说：「他们都不懂。」",
       "enabled": true,
       "repeat": false,
       "priority": 65,
@@ -5235,33 +5295,13 @@ window.STREET_DATA = {
       "system": "normal",
       "choices": [
         {
-          "title": "告诉他你也会一点英语",
+          "title": "简单聊聊",
           "hint": "",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "他想纠正你的发音，结果你指出他把一个人名念错了。他愣了一下，笑得很大声。临走前他问你还记不记得刚才提过的那本书。",
-            "e": {
-              "fame": 2
-            },
-            "relations": {
-              "npc_mx7j3h5s": 2
-            },
-            "flags": [
-              "yu_met"
-            ]
-          },
-          "branches": []
-        },
-        {
-          "title": "表示你对这个不感兴趣",
-          "hint": "",
-          "availability": "custom",
-          "conditions": [],
-          "outcome": "custom",
-          "result": {
-            "text": "你说自己下班以后最不想做的就是英语听力。他终于不再拽英语，问你附近哪里有好吃的。你们反倒聊了起来。",
+            "text": "你说自己没想到毕业了还要听这些学习的事。他似乎很惊讶你读过书。",
             "e": {
               "mind": 2
             },
@@ -5300,7 +5340,7 @@ window.STREET_DATA = {
     {
       "id": "event_mx7kcn3j",
       "title": "小宇的邀请",
-      "body": "小宇又来找你。他说这几天经过那家书店时，总觉得里面会有你。\n「你以前说过，不知道以后想干什么。那我们能不能先去别的地方住一阵子？」\n你想起上次他带你去学校附近吃饭的时候。那一天，你没有在任何人的排班表上。",
+      "body": "小宇又来找你。他说自己总也忘不了你。\n「你以前说过，不知道以后想干什么。那我们能不能先去别的地方住一阵子？」",
       "enabled": true,
       "repeat": false,
       "priority": 90,
@@ -5387,7 +5427,7 @@ window.STREET_DATA = {
     {
       "id": "event_mx7kn3g2",
       "title": "答应了小宇",
-      "body": "你和小宇回去了，在他租来的公寓，你们过起了花天酒地的日子。\n但是小宇似乎仍然不开心，有什么秘密在他心头困扰着他，但是你也没有在意。只要他好好的就好。\n直到今天，你发现他偷偷在你水里下药。",
+      "body": "你和小宇回去了，在他租来的公寓，你们过起了花天酒地的日子。\n但是小宇似乎仍然不开心，有什么秘密在他心头困扰着他，但是你也没有在意。只要他好好的就好。\n一天，他说要庆祝生日，他递给你一杯酒。",
       "enabled": true,
       "repeat": false,
       "priority": 0,
@@ -5398,39 +5438,44 @@ window.STREET_DATA = {
       "system": "normal",
       "choices": [
         {
-          "title": "当场质问他",
+          "title": "发现酒里异常",
           "hint": "考验精神",
+          "availability": "custom",
+          "conditions": [
+            {
+              "field": "mind",
+              "op": "gte",
+              "value": 40
+            }
+          ],
+          "outcome": "custom",
+          "result": {
+            "text": "「酒怎么是这个颜色？」\n你意识到他在酒里加了东西。你当场质问了他。\n在你强大的精神力量面前，他的脆弱无所遁形。这个曾经的高材生哭着向你坦白，原来他犯下了一起谋杀案，现在想要带着你一起自杀，但是听完你的话后，他意识到这么做太自私了。\n你报了警，把他绳之以法。\n但你的心灵也受到了极大的创伤。",
+            "e": {
+              "mind": -20
+            },
+            "skip": true,
+            "job": "solo",
+            "flags": [
+              "yu_survived"
+            ],
+            "skipReason": "离开危险现场，今晚休班。"
+          },
+          "branches": [],
+          "hiddenWhenLocked": true
+        },
+        {
+          "title": "一饮而尽",
+          "hint": "",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "你没能说服他，在争吵中，你意识到，他早就想自杀了，只是他舍不得你，所以想要带你走。他失去理智时力量如此之大，你根本无法招架。\n再也没人听说过你们二人的消息。",
+            "text": "喝下去后不久，你就出现了头晕想呕的症状，小宇低着头看着你，你的眼皮渐渐沉重。\n「我很喜欢你，相信我，我很快就会来找你的。」\n你意识到酒里被加了东西，但是你已经无力反抗。\n你努力睁开眼睛，你看到的最后一幕，是他在房间里踱步，但他始终没有像他说的那样，喝下毒酒随你而来。",
             "e": {},
-            "skip": true,
             "end": "missing"
           },
-          "branches": [
-            {
-              "conditions": [
-                {
-                  "field": "mind",
-                  "op": "gte",
-                  "value": 40
-                }
-              ],
-              "result": {
-                "text": "在你强大的精神力量面前，他的脆弱无所遁形。这个曾经的高材生哭着向你坦白，原来他犯下了一起谋杀案，现在想要带着你一起自杀，但是听完你的话后，他意识到这么做太自私了。\n你报了警，把他绳之以法。但你的心灵也受到了极大的创伤。",
-                "e": {
-                  "mind": -20
-                },
-                "skip": true,
-                "job": "solo",
-                "flags": [
-                  "yu_survived"
-                ]
-              }
-            }
-          ]
+          "branches": []
         }
       ],
       "schedule": "normal",
@@ -5440,7 +5485,7 @@ window.STREET_DATA = {
     {
       "id": "gray_spy_offer",
       "title": "灰灰男：这次不是旅游",
-      "body": "灰灰男把手机扣在桌上，说自己不久就要出国。\n「这次可能不是旅游。那边有一份很特别的工作，挺适合你。愿不愿意一起去？」\n你看了看他的脸。你以前以为他每次接电话都只是装神秘。",
+      "body": "灰灰男把手机扣在桌上，说自己不久就要出国。\n「这次可能不是旅游。那边有一份很特别的工作，挺适合你。愿不愿意一起去？」",
       "enabled": true,
       "repeat": false,
       "priority": 0,
@@ -6955,7 +7000,7 @@ window.STREET_DATA = {
           ],
           "outcome": "custom",
           "result": {
-            "text": "你忽然想起小满那晚的样子。\n香槟塔倒了，玻璃杯碎了一地，所有人都愣住了。小满的手机还在录像。\n主持人握着麦克风，不知道该不该继续。\n「我买的塔，我乐意。」你拉着小满走了。\n第二天，姐妹群里全是你的视频。",
+            "text": "这是你预谋已久的。\n你举起香槟瓶，随后猛地砸向香槟塔。\n香槟塔倒了，玻璃杯碎了一地，满地碎金，所有人都愣住了。小满的手机还在录像。\n主持人握着麦克风，不知道该不该继续。\n「我买的塔，我乐意。」\n临走前，你对小满说：「小满，看到了吗，你消费来的东西就是玩具，要怎么玩应当由你自己决定，别被玩具玩了啊。」",
             "e": {
               "energy": -8,
               "mind": 8,
@@ -7715,7 +7760,7 @@ window.STREET_DATA = {
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "你们没有急着给未来下结论。她说有些事情终于可以和朋友说出来了。",
+            "text": "你们没有急着给未来下结论。她说有些事情终于可以和朋友说出来了。\n你很高兴自己能为米娜做点什么。",
             "e": {
               "mind": 5
             },
@@ -7735,7 +7780,7 @@ window.STREET_DATA = {
     {
       "id": "model_news",
       "title": "米娜的朋友圈",
-      "body": "米娜发来一张新的自拍，说自己已经预约了咨询。她还没决定所有事情，但今天心情很好。\n「下次见面，我们还是先去拍照吧。」\n你看了一会儿照片，给她点了个赞。",
+      "body": "米娜发了一张新的自拍，说自己已经预约了咨询。她还没决定所有事情，但今天心情很好。\n「我希望，你下次见到我时，我已经成为我理想中的自己了。」\n你看了一会儿照片，给她点了个赞。",
       "enabled": true,
       "repeat": false,
       "priority": 86,
@@ -7766,7 +7811,7 @@ window.STREET_DATA = {
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "你回复：「到时候你自己选造型，我负责拍。」",
+            "text": "你回复：「下次再见面，我们一起去拍写真吧！」",
             "e": {
               "mind": 7
             },
@@ -7786,7 +7831,7 @@ window.STREET_DATA = {
     {
       "id": "xz_report_news",
       "title": "姐妹群：淡村战神",
-      "body": "姐妹群里正在转发警方通报。大家讨论的焦点很快从案件变成了你。\n红姐把群昵称改成了「淡村战神唯一指定教练」。\n你告诉她，最重要的是大家以后能平平安安回家。",
+      "body": "姐妹群里正在转发警方通报。大家讨论的焦点很快从案件变成了你。\n你讲述了那惊心动魄的一晚，众人都纷纷惊叹你简直就是战神下凡。",
       "enabled": true,
       "repeat": false,
       "priority": 110,
@@ -7817,7 +7862,7 @@ window.STREET_DATA = {
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "红姐说今天不收费，记得请她吃饭。",
+            "text": "你谦虚地表示：「都是红姐教得好。」\n红姐哈哈大笑：「青出于蓝胜于蓝，以后我就自称是战神师父啦！」",
             "e": {
               "mind": 5,
               "fame": 2
@@ -7992,7 +8037,7 @@ window.STREET_DATA = {
     {
       "id": "xz_private_ok_again",
       "title": "小支：这次也很顺利",
-      "body": "你们第二次合作也顺利结束。临走前，小支问你是不是一直把她想成特别会说话的人。\n「其实我平时话没这么多。」\n你说，你知道。",
+      "body": "你们第二次合作也顺利结束。临走前，小支突然问你是不是一直把她想成特别会说话的人。\n「其实我平时话没这么多，只有对熟悉的人才这样啦！」",
       "enabled": true,
       "repeat": false,
       "priority": 0,
@@ -8009,7 +8054,7 @@ window.STREET_DATA = {
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "她说过几天想请个长假。你以为她又在抱怨工作，没问下去。今晚确实只是一个普通的、赚到了钱的夜晚。",
+            "text": "她说过几天可能会请个长假。你以为她又在抱怨工作，没问下去。",
             "e": {
               "energy": -12,
               "mind": 6
@@ -8033,8 +8078,8 @@ window.STREET_DATA = {
     },
     {
       "id": "yu_book",
-      "title": "小宇：他把书带来了",
-      "body": "他从包里拿出一本二手书。夹在第一页的不是情书，而是一张旧的借阅单。\n「我找了半天才买到。」他说。\n你问他是不是觉得你没读过什么书。他连忙说不是。\n你忍不住笑了。原来这个人也会有说错话的时候。",
+      "title": "小宇：性癖多样性",
+      "body": "这次小宇没有再和你聊书了，而是和你聊起性癖来。\n比起上一次的话题，这次的跨度非常大，你不禁感到奇怪。\n「你有没有什么特殊性癖？」",
       "enabled": true,
       "repeat": false,
       "priority": 141,
@@ -8071,18 +8116,18 @@ window.STREET_DATA = {
       "system": "normal",
       "choices": [
         {
-          "title": "拿回去，有空慢慢看",
+          "title": "没有",
           "hint": "",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "你把书放进自己的包里。他没有问你什么时候能看完，只说看到哪儿都可以来找他。",
+            "text": "这些年的职业生涯早已磨灭了你对这方面的兴趣。\n他不好意思地挠了挠头，说「我还想在你这儿找点共鸣呢」",
             "e": {
               "mind": 4
             },
             "relations": {
-              "npc_mx7j3h5s": 1
+              "npc_mx7j3h5s": 0
             },
             "flags": [
               "yu_book_done"
@@ -8091,18 +8136,18 @@ window.STREET_DATA = {
           "branches": []
         },
         {
-          "title": "坐下来，先让他讲给你听",
+          "title": "有",
           "hint": "",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "你们在书店里站了很久。你第一次发现他讲自己喜欢的事时，并不需要那些流利的英语。",
+            "text": "你让他把耳朵凑过来，说完后，你们两个人都笑了。\n「我懂你。」他乐不可支地说。",
             "e": {
               "mind": 4
             },
             "relations": {
-              "npc_mx7j3h5s": 1
+              "npc_mx7j3h5s": 2
             },
             "flags": [
               "yu_book_done"
@@ -8111,13 +8156,13 @@ window.STREET_DATA = {
           "branches": []
         },
         {
-          "title": "谢谢，但我不想继续私下来往",
+          "title": "我不想聊这个",
           "hint": "",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "他把书收回去，说没关系。你们没有再约。",
+            "text": "他似乎很尴尬。你还没看清他脸上的表情就走了。",
             "e": {
               "mind": 1
             },
@@ -8137,8 +8182,8 @@ window.STREET_DATA = {
     },
     {
       "id": "yu_friends",
-      "title": "小宇：学校附近的一顿饭",
-      "body": "饭吃到一半，两个同学经过，问他怎么也在这里。他很自然地介绍你，说你们之前认识。\n等同学走远，你问他不怕别人问起你的工作吗。\n他说：「他们问他们的。你又没让我撒谎。」\n回去的路上，他忽然承认，其实每次家里问起毕业后的计划，他都想把手机关掉。",
+      "title": "小宇：可以吗",
+      "body": "这次你们来到了一家书店，他和你聊了许久的英语和哲学。你只觉得那都是很久以前的事了。\n就在你以为要结束的时候，他突然握住你的手，「要去酒店吗？」",
       "enabled": true,
       "repeat": false,
       "priority": 142,
@@ -8180,15 +8225,15 @@ window.STREET_DATA = {
       "system": "normal",
       "choices": [
         {
-          "title": "告诉他，你也没想好以后怎么办",
+          "title": "同意",
           "hint": "",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "你们坐在公交站旁边，没讨论什么远大的前程。他说刚才那顿饭挺好，想和你下次再来。",
+            "text": "你觉得他有点着急，但是也没有办法。\n进入房间，你机敏地意识到，这个房间里有摄像头。",
             "e": {
-              "mind": 6
+              "mind": -10
             },
             "relations": {
               "npc_mx7j3h5s": 1
@@ -8200,13 +8245,13 @@ window.STREET_DATA = {
           "branches": []
         },
         {
-          "title": "听他说，暂时不谈将来",
+          "title": "说想再聊聊书",
           "hint": "",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "他点点头。你觉得他终于不再急着证明自己有多聪明了。",
+            "text": "他有点意外，但还是同意了，你们一直待到书店关门。",
             "e": {
               "mind": 3
             },
@@ -8217,7 +8262,7 @@ window.STREET_DATA = {
           "branches": []
         },
         {
-          "title": "我喜欢现在的生活，还是做普通朋友吧",
+          "title": "厌恶地甩开他的手",
           "hint": "",
           "availability": "custom",
           "conditions": [],
@@ -8496,7 +8541,7 @@ window.STREET_DATA = {
     {
       "id": "loan_overdue_notice",
       "title": "你有一条账单消息",
-      "body": "手机弹出还款提醒。你才发现，借来的钱并没有随着那顿晚饭一起消失。\n你把它和工资条放在同一个文件夹。",
+      "body": "手机接连弹出了三条催收消息。\n「亲爱的客户，您的借款已逾期，请珍惜个人信用。」\n你看了一眼余额，珍惜信用也得有本钱。",
       "enabled": true,
       "repeat": false,
       "priority": 82,
@@ -8513,29 +8558,15 @@ window.STREET_DATA = {
       "system": "normal",
       "choices": [
         {
-          "title": "记下来，收工后先还账",
+          "title": "知道了",
           "hint": "",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "你给自己定了一个不需要任何人点赞的目标。",
+            "text": "该还的，还是得还的。",
             "e": {
               "mind": -4
-            }
-          },
-          "branches": []
-        },
-        {
-          "title": "关掉消息，先处理今天的生活",
-          "hint": "",
-          "availability": "custom",
-          "conditions": [],
-          "outcome": "custom",
-          "result": {
-            "text": "消息不在屏幕上了，欠款还在。",
-            "e": {
-              "mind": -8
             }
           },
           "branches": []
@@ -9137,7 +9168,7 @@ window.STREET_DATA = {
     {
       "id": "gray_absence",
       "title": "灰灰男：今天没有回消息",
-      "body": "昨天他还问你下次想吃什么。今天你发的消息却一直没有回音。\n直到深夜，他才发来短短一句：「这两天有事，等我回来再说。」\n你往上翻了翻，发现你们已经聊过这么多不值一提的小事。",
+      "body": "昨天他还问你下次想吃什么。今天你发的消息却一直没有回音。\n直到深夜，他才发来短短一句：「这两天有事，别太想我。」\n你联想到他平常避而不谈的工作，心里不禁有点担心。",
       "enabled": true,
       "repeat": false,
       "priority": 132,
@@ -9202,6 +9233,295 @@ window.STREET_DATA = {
             "flags": [
               "gray_declined"
             ]
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
+      "id": "story_mxd95qah",
+      "title": "直播：未成年退款",
+      "body": "平台发来一条未成年人退款通知。你看了一眼余额，今天的收入又少了一笔！",
+      "enabled": true,
+      "repeat": true,
+      "priority": 20,
+      "chance": 25,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "day",
+          "op": "gte",
+          "value": 1
+        },
+        {
+          "field": "liveAccountActive",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "field": "liveUpdates",
+          "op": "gte",
+          "value": 3
+        }
+      ],
+      "system": "normal",
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4,
+      "randomPool": "action",
+      "afterActions": [
+        "stream",
+        "indie_content"
+      ],
+      "noticeOnly": true,
+      "choices": [
+        {
+          "title": "知道了",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "平台已完成退款，这笔收入被扣回。\n怎么这样啊！",
+            "e": {
+              "cash": -35,
+              "mind": -4
+            }
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
+      "id": "story_mxd9akus",
+      "title": "直播：争议性问题",
+      "body": "在直播时，有条弹幕问了你一个非常有争议性的问题，你的回答是：",
+      "enabled": true,
+      "repeat": false,
+      "priority": 20,
+      "chance": 25,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "liveUpdates",
+          "op": "gte",
+          "value": 2
+        }
+      ],
+      "system": "normal",
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4,
+      "randomPool": "action",
+      "afterActions": [
+        "stream",
+        "indie_content"
+      ],
+      "choices": [
+        {
+          "title": "你自己",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你的高情商回答获得了大家的赞赏，这段日后被制成切片在网路上传播开来，引来不少人气。",
+            "e": {
+              "online": 10
+            }
+          },
+          "branches": []
+        },
+        {
+          "title": "柳敏敏",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你收获了粉丝送来的礼物，也引来了大批粉丝扬言要开盒你——\n不过大家都是开玩笑的啦，哈哈",
+            "e": {
+              "online": 5
+            }
+          },
+          "branches": []
+        },
+        {
+          "title": "张元元",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你收获了粉丝送来的礼物，也引来了大批粉丝扬言要开盒你——\n不过大家都是开玩笑的啦，哈哈",
+            "e": {
+              "online": 5
+            }
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
+      "id": "story_mxda401n",
+      "title": "直播：PK遇到前辈",
+      "body": "直播PK时，遇到了高人气的前辈，眼看就要输了，怎么办？",
+      "enabled": true,
+      "repeat": false,
+      "priority": 20,
+      "chance": 25,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "liveAccountActive",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "field": "liveUpdates",
+          "op": "gte",
+          "value": 5
+        }
+      ],
+      "system": "normal",
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4,
+      "randomPool": "action",
+      "afterActions": [
+        "stream",
+        "indie_content"
+      ],
+      "choices": [
+        {
+          "title": "豪迈型拉票",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "「哥哥们，咱们一起出征，寸草不生！这把PK很重要，咱们一起把血条上一上啊上一上！」\n礼物特效刷满了你的直播间，虽然还是输了，但是你对直播的信心增加了。",
+            "e": {
+              "cash": 20,
+              "mind": -4,
+              "online": 5
+            }
+          },
+          "branches": []
+        },
+        {
+          "title": "卖惨型拉票",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你猝不及防地蹲下，只露出半个身子。\n「哥哥们，现在我也不说什么了，我直接先自罚一个我蹲下吧，我知道真正心软的神看到我现在这个票数也不用我多说什么了，真正的爱是不需要我来求着你给的。」\n礼物特效刷满了你的直播间，但是还是输了，你不禁觉得这波太亏了。",
+            "e": {
+              "cash": 25,
+              "mind": -10,
+              "online": 5
+            }
+          },
+          "branches": []
+        },
+        {
+          "title": "虐粉型拉票",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "「不是就你们这群粉丝直播的时候一点也不给力就是想看我丢脸是吗，看着我被欺负都不管是吧，这点票都不帮我，你们也就是嘴上说说爱我吧，真的看透你们。」\n礼物特效刷满了你的直播间，你赢了，但是你发现你掉了好几个大哥。",
+            "e": {
+              "mind": -4,
+              "online": -5,
+              "cash": 30
+            }
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
+      "id": "story_mxdcv8v5",
+      "title": "匿名账户：追逐热点",
+      "body": "你正刷着信息流，忽然意识到最近大家都在刷一个桃色新闻。\n你打算蹭一蹭这个热点。",
+      "enabled": true,
+      "repeat": false,
+      "priority": 20,
+      "chance": 25,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "anonAccountActive",
+          "op": "eq",
+          "value": 1
+        }
+      ],
+      "system": "normal",
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4,
+      "randomPool": "action",
+      "afterActions": [
+        "anon_open",
+        "anon_update"
+      ],
+      "choices": [
+        {
+          "title": "拍模仿秀",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你的仿拍引来了几个粉丝，但是大部分人还是在你的评论区下面刷「我有原片，私」",
+            "e": {
+              "cash": 30,
+              "mind": -20,
+              "energy": -15,
+              "online": 5
+            }
+          },
+          "branches": [
+            {
+              "conditions": [
+                {
+                  "field": "charm",
+                  "op": "gte",
+                  "value": 30
+                }
+              ],
+              "result": {
+                "text": "你的仿拍大获成功，引来了许多粉丝。甚至有许多机器人开始以你的名字为关键词发送垃圾信息。",
+                "e": {
+                  "cash": 30,
+                  "energy": -20,
+                  "mind": -10,
+                  "online": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "title": "买机器人引流",
+          "hint": "",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你花了一大笔钱，让机器人带着桃色新闻的关键词到各种评论区给你的账户引流，结果反而招致了许多人的反感，甚至变成了一个梗。",
+            "e": {
+              "cash": -20,
+              "online": -5,
+              "mind": -10
+            }
           },
           "branches": []
         }
@@ -13673,7 +13993,7 @@ window.STREET_DATA = {
       "id": "fan_sponsor",
       "name": "榜一大哥 · 主播暂时不播了",
       "desc": "你关掉直播间，结束这段夜班生涯。\n你相信这是一段你值得托付的关系，也相信自己能处理好他的家庭关系。但关掉直播间前，有人留言，自称是上一个被他玩完抛弃的主播。\n现在你只能祈祷自己不会是下一个。",
-      "hint": "持续直播积累网络人气（≥30）；与老观众相处至好感10，至少6次约会，家庭风波后至少再见2次；第22天起才可能收到邀约。",
+      "hint": "直播间遇见爱",
       "enabled": true,
       "trigger": "linked",
       "conditions": [],
@@ -14023,7 +14343,7 @@ window.STREET_DATA = {
       "id": "host_tower_smash_achievement",
       "name": "公主的塔由公主做主",
       "kind": "achievement",
-      "desc": "你花钱买了一座香槟塔，也亲手结束了这场庆祝。小满的视频比店里的宣传片还火。",
+      "desc": "你花钱买了一座香槟塔，也亲手结束了这场庆祝。你决定以后多把钱花在自己身上。",
       "hint": "在自己的香槟仪式上，战力达到32，留意特殊选项。",
       "enabled": true,
       "trigger": "custom",
