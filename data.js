@@ -108,6 +108,181 @@ window.STREET_DATA = {
       "microLimit": 700,
       "microRate": 2,
       "microTerm": 7
+    },
+    "growthTitleTiers": {
+      "charm": [
+        [
+          0,
+          "路人甲",
+          "mirror"
+        ],
+        [
+          8,
+          "小有姿色",
+          "spark"
+        ],
+        [
+          14,
+          "永远十八",
+          "spark"
+        ],
+        [
+          21,
+          "合照C位",
+          "diamond"
+        ],
+        [
+          28,
+          "街区顶美",
+          "diamond"
+        ],
+        [
+          40,
+          "人间绝色",
+          "crown"
+        ],
+        [
+          55,
+          "祸国殃民",
+          "crown"
+        ],
+        [
+          70,
+          "美神降临",
+          "crown"
+        ]
+      ],
+      "power": [
+        [
+          0,
+          "一碰就散",
+          "bandage"
+        ],
+        [
+          6,
+          "能扯两下",
+          "bolt"
+        ],
+        [
+          9,
+          "不好惹",
+          "bolt"
+        ],
+        [
+          12,
+          "头花战神",
+          "shield"
+        ],
+        [
+          18,
+          "街区拳王",
+          "shield"
+        ],
+        [
+          26,
+          "淡村战神",
+          "shield"
+        ],
+        [
+          36,
+          "人形核武器",
+          "shield"
+        ],
+        [
+          50,
+          "一拳超人",
+          "shield"
+        ]
+      ],
+      "fame": [
+        [
+          0,
+          "籍籍无名",
+          "quiet"
+        ],
+        [
+          5,
+          "初出茅庐",
+          "megaphone"
+        ],
+        [
+          12,
+          "街口熟脸",
+          "megaphone"
+        ],
+        [
+          18,
+          "街区红人",
+          "star"
+        ],
+        [
+          26,
+          "小有名气",
+          "star"
+        ],
+        [
+          40,
+          "远近闻名",
+          "starburst"
+        ],
+        [
+          60,
+          "江湖传说",
+          "starburst"
+        ],
+        [
+          80,
+          "全城顶流",
+          "starburst"
+        ],
+        [
+          100,
+          "时代符号",
+          "crown"
+        ],
+        [
+          120,
+          "现象级人物",
+          "crown"
+        ]
+      ],
+      "tech": [
+        [
+          0,
+          "原厂设置",
+          "phone"
+        ],
+        [
+          1,
+          "略施科技",
+          "scan"
+        ],
+        [
+          3,
+          "亲妈不识",
+          "scan"
+        ],
+        [
+          5,
+          "美颜顶号",
+          "chip"
+        ],
+        [
+          7,
+          "赛博飞升",
+          "chip"
+        ],
+        [
+          10,
+          "全身迭代",
+          "chip"
+        ],
+        [
+          13,
+          "硅基生命",
+          "chip"
+        ]
+      ]
     }
   },
   "jobs": [
@@ -1737,14 +1912,14 @@ window.STREET_DATA = {
         {
           "legacyIndex": 2,
           "title": "姐，我要去更大的平台",
-          "hint": "名声 +3",
+          "hint": "名声 +1",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "她沉默了片刻，说「出去见世面也好，别忘了吃饭」。",
             "e": {
-              "fame": 3
+              "fame": 1
             },
             "hong": 1
           },
@@ -1773,14 +1948,14 @@ window.STREET_DATA = {
         {
           "legacyIndex": 0,
           "title": "姐妹互助协会正式成立",
-          "hint": "名声 +4 · 体力 +10",
+          "hint": "名声 +2 · 体力 +10",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "会长、会员、会计全部由红姐兼任。",
             "e": {
-              "fame": 4,
+              "fame": 2,
               "energy": 10
             },
             "flags": [
@@ -2467,14 +2642,14 @@ window.STREET_DATA = {
         {
           "legacyIndex": 1,
           "title": "请同事一块接待",
-          "hint": "本班必出 SR 客卡 · 名声 +5",
+          "hint": "本班必出 SR 客卡 · 名声 +3",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "姐妹们第一次体验到共同富裕的短暂瞬间。",
             "e": {
-              "fame": 5
+              "fame": 3
             },
             "force": "SR",
             "hong": 1,
@@ -2505,14 +2680,14 @@ window.STREET_DATA = {
         {
           "legacyIndex": 0,
           "title": "认真做笔记",
-          "hint": "名声 +3 · 体力 −9",
+          "hint": "名声 +1 · 体力 −9",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "领班说你学习能力很强，并安排你明天写会议纪要。",
             "e": {
-              "fame": 3,
+              "fame": 1,
               "energy": -9
             }
           },
@@ -2576,7 +2751,7 @@ window.STREET_DATA = {
         {
           "legacyIndex": 0,
           "title": "参与评选",
-          "hint": "魅力 ≥ 9：名声 +4；否则 +1",
+          "hint": "魅力 ≥ 9：名声 +3；否则 +1",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
@@ -2599,7 +2774,7 @@ window.STREET_DATA = {
               "result": {
                 "text": "你拿到了奖状，奖状相框需要自己购买。",
                 "e": {
-                  "fame": 4,
+                  "fame": 3,
                   "energy": -6
                 }
               }
@@ -2737,14 +2912,14 @@ window.STREET_DATA = {
         {
           "legacyIndex": 0,
           "title": "给医美老板打电话",
-          "hint": "名声 +3 · 触发后续",
+          "hint": "名声 +1 · 触发后续",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "老板沉默两秒：「这是我们的典型成功案例。」",
             "e": {
-              "fame": 3
+              "fame": 1
             },
             "flags": [
               "face_fail"
@@ -2773,14 +2948,14 @@ window.STREET_DATA = {
         {
           "legacyIndex": 2,
           "title": "发个短视频：科技改变命运",
-          "hint": "名声 +5 · 触发走红线",
+          "hint": "名声 +3 · 触发走红线",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "视频标题《变美需谨慎：我的医美之路》。",
             "e": {
-              "fame": 5,
+              "fame": 3,
               "energy": -8
             },
             "flags": [
@@ -2813,7 +2988,7 @@ window.STREET_DATA = {
         {
           "legacyIndex": 0,
           "title": "签短期广告合同",
-          "hint": "+¥200 · 名声 +4",
+          "hint": "+¥200 · 名声 +3",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
@@ -2821,7 +2996,7 @@ window.STREET_DATA = {
             "text": "你成了广告代言人。现在所有人都知道你的脸是医美堆出来的了。",
             "e": {
               "cash": 200,
-              "fame": 4
+              "fame": 3
             },
             "flags": [
               "clinic_ad"
@@ -2833,14 +3008,14 @@ window.STREET_DATA = {
         {
           "legacyIndex": 2,
           "title": "不当模板，做自己",
-          "hint": "名声 +3 · 体力 +10",
+          "hint": "名声 +1 · 体力 +10",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "老板立刻把「做自己」三个字放到下一版广告上。",
             "e": {
-              "fame": 3,
+              "fame": 1,
               "energy": 10
             }
           },
@@ -3077,7 +3252,7 @@ window.STREET_DATA = {
                 "text": "「当初你是唯一信我的人。」他请全街喝奶茶，并给你一个感谢红包。",
                 "e": {
                   "cash": 300,
-                  "fame": 3
+                  "fame": 2
                 },
                 "flags": [
                   "lottery_reward"
@@ -3091,14 +3266,14 @@ window.STREET_DATA = {
         {
           "legacyIndex": 1,
           "title": "提醒他先存一点钱",
-          "hint": "名声 +3",
+          "hint": "名声 +1",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "他沉思之后把自己的别墅规划缩小成了一套房。",
             "e": {
-              "fame": 3
+              "fame": 1
             }
           },
           "branches": [],
@@ -3226,14 +3401,14 @@ window.STREET_DATA = {
         {
           "legacyIndex": 0,
           "title": "姐没空来",
-          "hint": "名声 +3 · 体力 +5",
+          "hint": "名声 +1 · 体力 +5",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "对方回复：没关系的姐，姐可以先包一套大三元存在我们这里，下次姐有空来喝，我们送馄饨呀。",
             "e": {
-              "fame": 3,
+              "fame": 1,
               "energy": 5
             }
           },
@@ -3312,14 +3487,14 @@ window.STREET_DATA = {
         {
           "legacyIndex": 1,
           "title": "让同事也来认识一下",
-          "hint": "本班 SR · 名声 +5",
+          "hint": "本班 SR · 名声 +3",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "大家一致决定以后再也不根据鞋子的价格判断一个人的钱包。",
             "e": {
-              "fame": 5
+              "fame": 3
             },
             "force": "SR",
             "li": 1
@@ -3384,14 +3559,14 @@ window.STREET_DATA = {
         {
           "legacyIndex": 0,
           "title": "帮忙安抚，安排售后",
-          "hint": "名声 +3 · 体力 −5",
+          "hint": "名声 +2 · 体力 −5",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "你用十分钟让客户和自己新的发际线达成和解。",
             "e": {
-              "fame": 3,
+              "fame": 2,
               "energy": -5
             }
           },
@@ -3437,14 +3612,14 @@ window.STREET_DATA = {
         {
           "legacyIndex": 0,
           "title": "当一天优秀员工",
-          "hint": "名声 +3 · 体力 −10",
+          "hint": "名声 +2 · 体力 −10",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "你拿到了优秀员工贴纸一张，贴纸成本两毛。",
             "e": {
-              "fame": 3,
+              "fame": 2,
               "energy": -10
             }
           },
@@ -3848,14 +4023,14 @@ window.STREET_DATA = {
         {
           "legacyIndex": 1,
           "title": "把PPT发给红姐鉴赏",
-          "hint": "名声 +3 · 红姐关系改善",
+          "hint": "名声 +1 · 红姐关系改善",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "红姐回复：连我卖假睫毛的都没这么敢吹。",
             "e": {
-              "fame": 3
+              "fame": 1
             },
             "hong": 1
           },
@@ -3917,14 +4092,14 @@ window.STREET_DATA = {
         {
           "legacyIndex": 1,
           "title": "把经过写成吐槽",
-          "hint": "名声 +4 · 体力 −5",
+          "hint": "名声 +2 · 体力 −5",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "评论区人人都在分享自己的押金故事。",
             "e": {
-              "fame": 4,
+              "fame": 2,
               "energy": -5
             }
           },
@@ -3969,14 +4144,14 @@ window.STREET_DATA = {
         {
           "legacyIndex": 0,
           "title": "担任调解员",
-          "hint": "名声 +4 · 体力 −8",
+          "hint": "名声 +2 · 体力 −8",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "你用了二十分钟总结问题，红姐用三秒钟总结了你。",
             "e": {
-              "fame": 4,
+              "fame": 2,
               "energy": -8
             },
             "hong": 1,
@@ -4451,7 +4626,7 @@ window.STREET_DATA = {
         {
           "legacyIndex": 0,
           "title": "反抗，设法脱身",
-          "hint": "战力 ≥24：成功脱身；否则进入失踪结局",
+          "hint": "战力 ≥18：成功脱身；否则进入失踪结局",
           "hintExample": "战力 ≥24：成功脱身；否则进入失踪结局",
           "availability": "legacy",
           "conditions": [],
@@ -4471,7 +4646,7 @@ window.STREET_DATA = {
                 {
                   "field": "power",
                   "op": "gte",
-                  "value": 24
+                  "value": 18
                 }
               ],
               "result": {
@@ -4494,13 +4669,13 @@ window.STREET_DATA = {
         },
         {
           "title": "你找错人了",
-          "hint": "战力 ≥42 · 有胜算 · 仍会消耗体力",
+          "hint": "战力 ≥36 · 有胜算 · 仍会消耗体力",
           "availability": "custom",
           "conditions": [
             {
               "field": "power",
               "op": "gte",
-              "value": 42
+              "value": 36
             }
           ],
           "outcome": "custom",
@@ -5609,7 +5784,7 @@ window.STREET_DATA = {
       "choices": [
         {
           "title": "问清楚这段关系到底算什么",
-          "hint": "",
+          "hint": "榜一好感 −2 · 继续关系",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
@@ -5620,13 +5795,16 @@ window.STREET_DATA = {
             },
             "flags": [
               "fan_family_continue"
-            ]
+            ],
+            "relations": {
+              "fan": -2
+            }
           },
           "branches": []
         },
         {
           "title": "结束关系，不再私下见面",
-          "hint": "",
+          "hint": "榜一好感 −2 · 结束关系",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
@@ -5637,7 +5815,10 @@ window.STREET_DATA = {
             },
             "flags": [
               "fan_declined"
-            ]
+            ],
+            "relations": {
+              "fan": -2
+            }
           },
           "branches": []
         }
@@ -5682,7 +5863,7 @@ window.STREET_DATA = {
       "choices": [
         {
           "title": "自己挡开她，叫工作人员过来",
-          "hint": "战力 ≥12 减轻损耗，否则休班、体力 −18",
+          "hint": "战力 ≥12：减轻身心损耗，但榜一好感 −6；否则好感 −4、休班",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
@@ -5696,7 +5877,7 @@ window.STREET_DATA = {
               "fan_family_resolved"
             ],
             "relations": {
-              "fan": -3
+              "fan": -4
             },
             "skip": true,
             "skipReason": "今晚暂停营业。"
@@ -5720,7 +5901,7 @@ window.STREET_DATA = {
                   "fan_family_resolved"
                 ],
                 "relations": {
-                  "fan": -3
+                  "fan": -6
                 }
               }
             }
@@ -5728,7 +5909,7 @@ window.STREET_DATA = {
         },
         {
           "title": "离开现场，从此不再见他",
-          "hint": "",
+          "hint": "榜一好感 −2 · 结束关系",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
@@ -5742,13 +5923,16 @@ window.STREET_DATA = {
               "fan_declined"
             ],
             "skip": true,
-            "skipReason": "先离开现场。"
+            "skipReason": "先离开现场。",
+            "relations": {
+              "fan": -2
+            }
           },
           "branches": []
         },
         {
           "title": "红姐！",
-          "hint": "红姐好感 ≥6 · 姐妹救援",
+          "hint": "红姐好感 ≥6 · 姐妹救援 · 榜一好感 −2",
           "availability": "custom",
           "conditions": [
             {
@@ -5774,7 +5958,7 @@ window.STREET_DATA = {
               "hong_rescue_fan"
             ],
             "relations": {
-              "fan": -3,
+              "fan": -2,
               "hong": 2
             },
             "skip": true,
@@ -7401,7 +7585,7 @@ window.STREET_DATA = {
             "text": "你感到了被冒犯，于是迅速做了一张挂条，其中对方各种过激的幻想言论迅速在网上扩散开来，给你的账号引流不少。",
             "e": {
               "mind": 2,
-              "online": 15
+              "online": 9
             }
           },
           "branches": []
@@ -9329,7 +9513,7 @@ window.STREET_DATA = {
           "result": {
             "text": "你的高情商回答获得了大家的赞赏，这段日后被制成切片在网路上传播开来，引来不少人气。",
             "e": {
-              "online": 10
+              "online": 6
             }
           },
           "branches": []
@@ -9343,7 +9527,7 @@ window.STREET_DATA = {
           "result": {
             "text": "你收获了粉丝送来的礼物，也引来了大批粉丝扬言要开盒你——\n不过大家都是开玩笑的啦，哈哈",
             "e": {
-              "online": 5
+              "online": 3
             }
           },
           "branches": []
@@ -9357,7 +9541,7 @@ window.STREET_DATA = {
           "result": {
             "text": "你收获了粉丝送来的礼物，也引来了大批粉丝扬言要开盒你——\n不过大家都是开玩笑的啦，哈哈",
             "e": {
-              "online": 5
+              "online": 3
             }
           },
           "branches": []
@@ -9407,7 +9591,7 @@ window.STREET_DATA = {
             "e": {
               "cash": 20,
               "mind": -4,
-              "online": 5
+              "online": 4
             }
           },
           "branches": []
@@ -9421,9 +9605,9 @@ window.STREET_DATA = {
           "result": {
             "text": "你猝不及防地蹲下，只露出半个身子。\n「哥哥们，现在我也不说什么了，我直接先自罚一个我蹲下吧，我知道真正心软的神看到我现在这个票数也不用我多说什么了，真正的爱是不需要我来求着你给的。」\n礼物特效刷满了你的直播间，但是还是输了，你不禁觉得这波太亏了。",
             "e": {
-              "cash": 25,
+              "cash": 55,
               "mind": -10,
-              "online": 5
+              "online": 2
             }
           },
           "branches": []
@@ -9439,7 +9623,7 @@ window.STREET_DATA = {
             "e": {
               "mind": -4,
               "online": -5,
-              "cash": 30
+              "cash": 80
             }
           },
           "branches": []
@@ -9485,7 +9669,7 @@ window.STREET_DATA = {
               "cash": 30,
               "mind": -20,
               "energy": -15,
-              "online": 5
+              "online": 3
             }
           },
           "branches": [
@@ -9503,7 +9687,7 @@ window.STREET_DATA = {
                   "cash": 30,
                   "energy": -20,
                   "mind": -10,
-                  "online": 10
+                  "online": 6
                 }
               }
             }
