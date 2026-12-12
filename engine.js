@@ -15,7 +15,7 @@ const liveAccountActive=s=>!has(s,'live_closed')&&(has(s,'stream_started')||s.in
 const anonAccountActive=s=>has(s,'anon_opened')&&!has(s,'anon_closed')?1:0;
 const activeAccounts=s=>liveAccountActive(s)+anonAccountActive(s);
 const grayPending=s=>has(s,'gray_account_request')&&!has(s,'gray_account_agreed');
-const grayAccountReady=s=>((s.actionCounts?.gray_date||0)>=2&&!activeAccounts(s)&&!grayPending(s)&&!has(s,'gray_declined'))?1:0;
+const grayAccountReady=s=>((s.actionCounts?.gray_date||0)>=2&&!activeAccounts(s)&&!has(s,'gray_declined'))?1:0;
 const money=n=>(n<0?'−':'')+'¥'+Math.abs(n).toLocaleString('zh-CN');
 const cut=j=>Math.round(JOBS[j].cut*100)+'%';
 const job=s=>JOBS[s.job]; const solo=s=>s.job==='solo';const closed=s=>(s.closed[s.job]||0)>=s.day;
@@ -70,9 +70,8 @@ const legacyActions=(s)=>{
  const dayPay=[35,55,75][s.district],dayCost=[18,22,26][s.district];add('solo','工作','灵活就业',`+${money(dayPay)} · 体力 −${dayCost}`,'白班日结，不保证夜班有收入。',s.energy>=dayCost,()=>res('白天接了份日结零工。没有工牌，没有年终奖，好在今天的工钱今天到账。',{cash:dayPay,energy:-dayCost,mind:0}));
  }
  if(solo(s)){
- if(s.indie===2)add('indie_wechat','个体成长','加微信（游戏内）','名声 +1 · 体力 −3','备注：互联网认识的人。',energy,()=>res('你们互加了游戏内的虚构好友。对方第一句是早安，第二句是早安（群发）。',{fame:1,energy:-3},{indie:3}));
- if(s.indie===3)add('indie_account','个体成长','开通社交账户','−¥25 · 名声 +2','从个人号变成个人号运营部。',afford(25)&&energy,()=>res('你正式成为本账号的老板、员工、客服和唯一关注者。',{cash:-25,fame:2,energy:-6},{indie:4}));
- if(s.indie>=4){
+ if(s.indie===2||s.indie===3)add('indie_account','个体成长','开通社交账户','−¥25 · 名声 +2','从个人号变成个人号运营部。',afford(25)&&energy,()=>res('你正式成为本账号的老板、员工、客服和唯一关注者。',{cash:-25,fame:2,energy:-6},{indie:4}));
+ if(s.indie===4){
  add('indie_card_a','个体成长','印卡：今日营业，明日另说','−¥40 · 名声 +3','躺平文学版。',afford(40),()=>res('卡片印了五十张。红姐拿了一张贴在冰箱上提醒自己不要加班。',{cash:-40,fame:3},{indie:5,cardStyle:'今日营业，明日另说'}));
  add('indie_card_b','个体成长','印卡：老板就是本人','−¥40 · 魅力 +2 · 名声 +1','独立老板版。',afford(40),()=>res('名片上的职务写着董事长兼财务兼保洁。印刷店老板说你们同行。',{cash:-40,charm:2,fame:1},{indie:5,cardStyle:'老板就是本人'}));
  add('indie_card_c','个体成长','印卡：互联网有记忆，余额没有','−¥40 · 名声 +1','打工文学版。',afford(40),()=>res('新卡片获得了姐妹群一致好评。有人提议把它印在工资条背面。',{cash:-40,fame:1},{indie:5,cardStyle:'互联网有记忆，余额没有'}));}
@@ -409,7 +408,8 @@ const canUseMain=s=>dayStage(s)!=='done'&&!usedMajor(s);
 function readyDayMessages(s){return events.filter(e=>e.dayMessage&&e.enabled!==false&&e.when(s)&&e.choices.some(c=>c.ok(s))&&!s.seen.includes(e.id)).sort((a,b)=>b.priority-a.priority);}
 function finishDay(s){
  // Final invitations are guaranteed daytime messages, not night-pool competitors.
- if(!s.dayLinkedEvent){const message=readyDayMessages(s)[0];if(message){s.event=message.id;s.phase='dayextra';s.dayMessage=true;s.dayExtraResume='night';s.dayExtraSlot=s.dayActions?.at(-1)?.slot||'main';s.awaitDayExtra=true;delete s.awaitNight;return true;}}
+ // Cap to one dayMessage per day so late-game milestones do not chain back-to-back.
+ if(!s.dayLinkedEvent&&s.dayMessageDay!==s.day){const message=readyDayMessages(s)[0];if(message){s.dayMessageDay=s.day;s.event=message.id;s.phase='dayextra';s.dayMessage=true;s.dayExtraResume='night';s.dayExtraSlot=s.dayActions?.at(-1)?.slot||'main';s.awaitDayExtra=true;delete s.awaitNight;return true;}}
  delete s.dayMessage;let e=s.dayLinkedEvent&&EV[s.dayLinkedEvent]?EV[s.dayLinkedEvent]:pickEvent(s);delete s.dayLinkedEvent;s.event=e.id;s.phase=e.id==='indie_gift'?'dayextra':'night';if(s.phase==='night')s.awaitNight=true;else delete s.awaitNight;return true;}
 function skipFree(s){if(dayStage(s)!=='free')return false;delete s.dayExtraReceipt;s.freeSkipped=true;return finishDay(s);}
 function maybeDayGift(s,id,stage){

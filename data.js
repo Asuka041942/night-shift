@@ -2702,14 +2702,14 @@ window.STREET_DATA = {
         {
           "legacyIndex": 0,
           "title": "认真做笔记",
-          "hint": "名声 +1 · 体力 −9",
+          "hint": "名声 +2 · 体力 −9",
           "availability": "legacy",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "领班说你学习能力很强，并安排你明天写会议纪要。",
             "e": {
-              "fame": 1,
+              "fame": 2,
               "energy": -9
             }
           },
@@ -4072,7 +4072,8 @@ window.STREET_DATA = {
           "result": {
             "text": "某总说自己以前也是从基层做起来的。你问具体做过什么，他看了看表。",
             "e": {
-              "fame": 1
+              "fame": 1,
+              "mind": 6
             }
           },
           "branches": [],
@@ -4880,7 +4881,7 @@ window.STREET_DATA = {
         {
           "field": "daysSince:gray_meet",
           "op": "gte",
-          "value": 6
+          "value": 5
         },
         {
           "field": "grayAccountReady",
@@ -4900,7 +4901,7 @@ window.STREET_DATA = {
         {
           "field": "daysSince:gray_absence",
           "op": "gte",
-          "value": 2
+          "value": 1
         }
       ],
       "system": "special",
@@ -5200,12 +5201,12 @@ window.STREET_DATA = {
         {
           "field": "day",
           "op": "gte",
-          "value": 22
+          "value": 20
         },
         {
           "field": "daysSince:fan_meet",
           "op": "gte",
-          "value": 8
+          "value": 6
         },
         {
           "field": "flag:fan_family_resolved",
@@ -5215,7 +5216,7 @@ window.STREET_DATA = {
         {
           "field": "daysSince:fan_daughter",
           "op": "gte",
-          "value": 3
+          "value": 2
         },
         {
           "field": "flag:live_closed",
@@ -5225,15 +5226,10 @@ window.STREET_DATA = {
         {
           "field": "actionCount:fan_date",
           "op": "gte",
-          "value": 6
+          "value": 5
         },
         {
           "field": "flag:fan_reconnect_first",
-          "op": "eq",
-          "value": true
-        },
-        {
-          "field": "flag:fan_reconnect_second",
           "op": "eq",
           "value": true
         },
@@ -5788,12 +5784,12 @@ window.STREET_DATA = {
         {
           "field": "relation:fan",
           "op": "gte",
-          "value": 6
+          "value": 5
         },
         {
           "field": "daysSince:fan_meet",
           "op": "gte",
-          "value": 3
+          "value": 2
         },
         {
           "field": "flag:live_closed",
@@ -5803,7 +5799,7 @@ window.STREET_DATA = {
         {
           "field": "actionCount:fan_date",
           "op": "gte",
-          "value": 3
+          "value": 2
         }
       ],
       "system": "normal",
@@ -5850,7 +5846,7 @@ window.STREET_DATA = {
         }
       ],
       "schedule": "story",
-      "maxWait": 2,
+      "maxWait": 1,
       "cooldown": 4
     },
     {
@@ -5994,7 +5990,7 @@ window.STREET_DATA = {
         }
       ],
       "schedule": "story",
-      "maxWait": 2,
+      "maxWait": 1,
       "cooldown": 4
     },
     {
@@ -7075,7 +7071,7 @@ window.STREET_DATA = {
         {
           "field": "day",
           "op": "gte",
-          "value": 24
+          "value": 23
         },
         {
           "field": "district",
@@ -7328,7 +7324,7 @@ window.STREET_DATA = {
         },
         {
           "title": "给自己点个不感兴趣",
-          "hint": "暂不立人设，稍后再选",
+          "hint": "",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
@@ -7339,15 +7335,70 @@ window.STREET_DATA = {
             }
           },
           "branches": []
+        }
+      ],
+      "presentation": "comedy",
+      "afterActions": [
+        "stream",
+        "indie_content"
+      ]
+    },
+    {
+      "id": "live_route_fork",
+      "title": "账号改版 · 下一阶段选哪条赛道？",
+      "body": "鬼畜切片带了一波新流量进来，可杂粉多、留存低，后台也弹出了「垂直人设扶持」提示。\n看着这几天完全分成三派的私信和弹幕，你想把号往哪边带？",
+      "enabled": true,
+      "repeat": false,
+      "priority": 76,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "dayMessage": true,
+      "conditions": [
+        {
+          "field": "liveAccountActive",
+          "op": "eq",
+          "value": 1
         },
         {
-          "title": "开个情感算账连麦",
-          "hint": "开启情感博主路线（算账拿结果）",
+          "field": "flag:stream_started",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "seen:live_milestone15",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:mentor_open",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "flag:fem_open",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "flag:sub_open",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "system": "normal",
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4,
+      "choices": [
+        {
+          "title": "做情感算账博主（大女主止损）",
+          "hint": "开启情感博主路线 · 算账拿结果 · 陪跑变现",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "「别哭了姐妹，先把他半年给你转过多少钱报个总数。」话一出口，直播间人数直接往上窜了一截，弹幕齐刷「姐，太醒脑了」。",
+            "text": "你把简介改成「专治恋爱脑，不谈虚情只算账」。开播试麦第一句就是：「别哭了姐妹，先把他半年给你转过多少钱报个总数。」弹幕齐刷「姐，太醒脑了」。",
             "e": {
               "online": 3,
               "fame": 2,
@@ -7360,13 +7411,13 @@ window.STREET_DATA = {
           "branches": []
         },
         {
-          "title": "卸掉美颜，直接开麦骂恶心男人",
-          "hint": "开启女权博主路线（自然女 · 战力）",
+          "title": "做自然女战力主播（纯素颜吐槽）",
+          "hint": "开启女权博主路线 · 拒容貌焦虑 · 战力防身",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "你顺手把美颜参数全拉到零：「今天不唠虚的，专门讲讲夜班遇见的那些奇葩男。」公屏先安静了两秒，随后女粉的点赞瞬间刷屏。",
+            "text": "你顺手把美颜参数全拉到零，简介换成「拒绝服美役，只聊夜班遇见的恶心男」。公屏静了两秒，紧接着女粉的点赞瞬间刷屏。",
             "e": {
               "online": 3,
               "fame": 2,
@@ -7380,8 +7431,8 @@ window.STREET_DATA = {
           "branches": []
         },
         {
-          "title": "顺着鬼畜切片，把抽象整活进行到底",
-          "hint": "开启亚文化博主路线（抽象 · 飞升）",
+          "title": "做城中村抽象主播（整活飞升）",
+          "hint": "开启亚文化博主路线 · 塑料凳美学 · 飞升成圣",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
@@ -7397,13 +7448,23 @@ window.STREET_DATA = {
             ]
           },
           "branches": []
+        },
+        {
+          "title": "先不定型，继续日常播着看看",
+          "hint": "之后可在白天「个体成长」里自选路线",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你划掉了后台的赛道弹窗。流量这东西先顺其自然，真想立人设了，再去白天安排试播也不迟。",
+            "e": {
+              "mind": 4
+            }
+          },
+          "branches": []
         }
       ],
-      "presentation": "comedy",
-      "afterActions": [
-        "stream",
-        "indie_content"
-      ]
+      "presentation": "emotion"
     },
     {
       "id": "live_milestone26",
@@ -8782,27 +8843,29 @@ window.STREET_DATA = {
       "choices": [
         {
           "title": "再坐一会儿",
-          "hint": "",
+          "hint": "体力 −4",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "车停在路边，他下车买了两瓶水。手机难得没响，他拧开瓶盖递给你，挠了挠头，居然一时不知道说什么了。",
             "e": {
-              "mind": 6
+              "energy": -4,
+              "mind": 10
             }
           },
           "branches": []
         },
         {
           "title": "到这里就好，我明天还要上班",
-          "hint": "",
+          "hint": "体力 +8",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "他说好，送你到楼下。你在电梯里收到一条猫咪视频，比他平时发的消息长得多。",
             "e": {
+              "energy": 8,
               "mind": 3
             }
           },
@@ -8886,28 +8949,31 @@ window.STREET_DATA = {
       "choices": [
         {
           "title": "明天再战，睡觉！",
-          "hint": "",
+          "hint": "体力 +15",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "你把手环往抽屉里一扔：「行，今儿算我自费给老板走秀了！」倒头就睡。",
             "e": {
-              "mind": 5
+              "energy": 15,
+              "mind": 4
             }
           },
           "branches": []
         },
         {
           "title": "拉着同白板的姐妹吃夜宵",
-          "hint": "",
+          "hint": "−¥25 · 体力 +8",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "同屋两个姐妹也白了板。三人围着烧烤摊一碰杯：「干了！合着咱仨今晚花钱来吹空调的！」",
             "e": {
-              "mind": 8
+              "cash": -25,
+              "energy": 8,
+              "mind": 10
             }
           },
           "branches": []
@@ -9022,29 +9088,31 @@ window.STREET_DATA = {
       "choices": [
         {
           "title": "凑过去聊两句",
-          "hint": "",
+          "hint": "魅力 +1 · 名声 +1",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "你顺手递了张吸油纸，聊了两句居然挺投缘，临进房前还互换了口红色号。",
             "e": {
-              "mind": 6,
-              "fame": 1
+              "charm": 1,
+              "fame": 1,
+              "mind": 5
             }
           },
           "branches": []
         },
         {
           "title": "懒得凑热闹，补我的妆",
-          "hint": "",
+          "hint": "体力 +6",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "你对着镜子继续描眼线——小婷仙子早就说过了：「花无百日红，仙与鸡不同。」",
             "e": {
-              "mind": 3
+              "energy": 6,
+              "mind": 4
             }
           },
           "branches": []
@@ -9245,28 +9313,30 @@ window.STREET_DATA = {
       "choices": [
         {
           "title": "「就喝白水，随便聊聊」",
-          "hint": "",
+          "hint": "名声 +1",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "「姐，今晚不开酒啊？」听说你只喝水，这位help的笑立马淡了一半，没坐五分钟就借口去洗手间溜了。",
             "e": {
-              "mind": 5
+              "fame": 1,
+              "mind": 6
             }
           },
           "branches": []
         },
         {
           "title": "阿哲不在，那我先回了",
-          "hint": "",
+          "hint": "体力 +10",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
           "result": {
             "text": "「不用麻烦了，阿哲不在我先回去了。」你拎包起身，那位help客套送了两步，转身就去招呼开酒的那桌了。",
             "e": {
-              "mind": 3
+              "energy": 10,
+              "mind": 4
             }
           },
           "branches": []
@@ -10237,7 +10307,7 @@ window.STREET_DATA = {
       "body": "有个百万粉情感 MCN 找上门，想签你做专场直播，主题拟好了：《三句话让男人为你买单》。\n商务在微信里特意叮嘱：「老师，咱说话越狠越有转化率，最好多出点『别共情低能量男』的金句，方便切片投流。」",
       "enabled": true,
       "repeat": false,
-      "priority": 92,
+      "priority": 79,
       "chance": 100,
       "weight": 1,
       "trigger": "custom",
@@ -10253,14 +10323,19 @@ window.STREET_DATA = {
           "value": true
         },
         {
-          "field": "actionCount:mentor_consult",
-          "op": "gte",
-          "value": 2
+          "field": "flag:mentor_step3",
+          "op": "eq",
+          "value": true
         },
         {
           "field": "fame",
           "op": "gte",
-          "value": 26
+          "value": 32
+        },
+        {
+          "field": "online",
+          "op": "gte",
+          "value": 28
         }
       ],
       "system": "normal",
@@ -10268,7 +10343,8 @@ window.STREET_DATA = {
       "maxWait": 3,
       "cooldown": 4,
       "afterActions": [
-        "mentor_consult"
+        "stream",
+        "indie_content"
       ],
       "choices": [
         {
@@ -10313,6 +10389,94 @@ window.STREET_DATA = {
       ]
     },
     {
+      "id": "mentor_crisis",
+      "title": "连麦翻车：前任本尊空降弹幕区",
+      "body": "你正帮一个姐妹拆解聊天记录，弹幕突然刷出一串实名认证的小号：「我是他前男友，她自己也借了我两万没还。」公屏瞬间炸锅，有人开始倒戈骂你挑拨离间，连榜一大哥的微信也弹了过来。",
+      "enabled": true,
+      "repeat": false,
+      "priority": 78,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "liveAccountActive",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "field": "flag:mentor_open",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:mentor_show_done",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:mentor_prog2",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "daysSince:mentor_show",
+          "op": "gte",
+          "value": 1
+        }
+      ],
+      "system": "normal",
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4,
+      "afterActions": [
+        "stream",
+        "indie_content"
+      ],
+      "presentation": "twist",
+      "choices": [
+        {
+          "title": "当场调出双方转账记录：真金白银面前少装无辜",
+          "hint": "名声 +2 · 网络人气 +4",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你让姐妹把借条和三年转账总额全念了一遍——男方借过两万，却让女方倒贴了五万多房租。弹幕一秒反转：「算账还得看姐，嘴硬男人全现形。」",
+            "e": {
+              "fame": 2,
+              "online": 4,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_crisis_done"
+            ]
+          },
+          "branches": []
+        },
+        {
+          "title": "先断麦留证据，转头在粉丝群发复盘长文",
+          "hint": "−¥30 · 名声 +1 · 网络人气 +2",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你没在公屏上跟疯狗对咬，截完图直接下麦，连夜发了篇「如何识别反咬一口的软饭男」。老粉反而觉得你稳得住。",
+            "e": {
+              "cash": -30,
+              "fame": 1,
+              "online": 2,
+              "mind": 4
+            },
+            "flags": [
+              "mentor_crisis_done"
+            ]
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
       "id": "mentor_final",
       "title": "私信爆了：挽回前任陪跑课开班",
       "body": "你的直播切片已经传遍各大情感群。后台每天几百条私信问「怎么挽回前任」「怎么拿捏冷暴力男」「姐，能不能一对一陪跑」。\n助理把课表排到了下个月，报价单分成三档：「七天止损速成班」「三十天挽回前任实战陪跑」「高阶大女主私人订制」。她问你今晚还用不用去街上。",
@@ -10339,19 +10503,34 @@ window.STREET_DATA = {
           "value": true
         },
         {
-          "field": "actionCount:mentor_program",
+          "field": "flag:mentor_crisis_done",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:mentor_prog4",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "day",
           "op": "gte",
-          "value": 2
+          "value": 20
+        },
+        {
+          "field": "daysSince:mentor_show",
+          "op": "gte",
+          "value": 3
         },
         {
           "field": "fame",
           "op": "gte",
-          "value": 40
+          "value": 55
         },
         {
           "field": "online",
           "op": "gte",
-          "value": 30
+          "value": 55
         }
       ],
       "system": "normal",
@@ -10403,7 +10582,7 @@ window.STREET_DATA = {
       "body": "你的直播切片被搬到男频论坛挂了一整晚。后台私信塞满了匿名男网友的谩骂，什么「恨嫁」「戾气重」「长这样谁看得上」全刷了出来。\n红姐看了一眼你的手机屏幕，问：「要不要先避避风头，关几天评论？」",
       "enabled": true,
       "repeat": false,
-      "priority": 92,
+      "priority": 79,
       "chance": 100,
       "weight": 1,
       "trigger": "custom",
@@ -10419,14 +10598,19 @@ window.STREET_DATA = {
           "value": true
         },
         {
-          "field": "actionCount:fem_consult",
-          "op": "gte",
-          "value": 2
+          "field": "flag:fem_step3",
+          "op": "eq",
+          "value": true
         },
         {
           "field": "fame",
           "op": "gte",
-          "value": 26
+          "value": 32
+        },
+        {
+          "field": "online",
+          "op": "gte",
+          "value": 28
         }
       ],
       "system": "normal",
@@ -10434,7 +10618,8 @@ window.STREET_DATA = {
       "maxWait": 3,
       "cooldown": 4,
       "afterActions": [
-        "fem_consult"
+        "stream",
+        "indie_content"
       ],
       "choices": [
         {
@@ -10483,6 +10668,301 @@ window.STREET_DATA = {
       ]
     },
     {
+      "id": "fem_crisis",
+      "title": "品牌撤单：他们说你「太挑事，不够柔和」",
+      "body": "原本谈好的一单日用品推广临时放了鸽子，甲方在微信里客气地劝你：「能不能把『恶心男』改成『部分低素质人士』？粉丝爱看，可金主怕被冲啊。」当晚你的直播间推流也跟着掉了一截。",
+      "enabled": true,
+      "repeat": false,
+      "priority": 78,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "liveAccountActive",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "field": "flag:fem_open",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:fem_show_done",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:fem_prog2",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "daysSince:fem_show",
+          "op": "gte",
+          "value": 1
+        }
+      ],
+      "system": "normal",
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4,
+      "afterActions": [
+        "stream",
+        "indie_content"
+      ],
+      "presentation": "danger",
+      "choices": [
+        {
+          "title": "宁可不接，直接把甲方劝退话术念出来",
+          "hint": "名声 +3 · 网络人气 +4 · 战力 +1",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你连产品都没拆，对着镜头把甲方的消息一字不漏念了一遍：「想赚女人的钱又嫌女人嘴硬，天底下哪有这么便宜的事。」评论区女粉直接把别的链接刷空了。",
+            "e": {
+              "fame": 3,
+              "online": 4,
+              "power": 1,
+              "mind": -2
+            },
+            "flags": [
+              "fem_crisis_done"
+            ]
+          },
+          "branches": []
+        },
+        {
+          "title": "先把单退了，找红姐线下吃顿铁锅炖",
+          "hint": "−¥45 · 红姐好感 +1",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你把手机扣在桌上，跟红姐和小丽在夜宵摊碰了杯啤酒。「网上那群金主爹别伺候了，」红姐夹了块排骨放你碗里，「真有姐妹找你学防身，一样能养活自己。」",
+            "e": {
+              "cash": -45,
+              "mind": 10
+            },
+            "relations": {
+              "hong": 1
+            },
+            "flags": [
+              "fem_crisis_done"
+            ]
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
+      "id": "fem_tech_expose",
+      "title": "热帖扒皮：「自然女主播的鼻子是原装的吗？」",
+      "body": "有人翻出你早年没做过项目时的旧照，和昨晚直播切片拼在一起挂上了同城热帖。\n评论区瞬间两极反转：「嘴上叫姐妹退医美卡，自己偷偷做全套？」「到底哪个才是真的你？」\n后台私信还在不停闪，等你的只有一句话。",
+      "enabled": true,
+      "repeat": false,
+      "priority": 81,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "liveAccountActive",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "field": "flag:fem_open",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "tech",
+          "op": "gte",
+          "value": 3
+        }
+      ],
+      "system": "normal",
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4,
+      "afterActions": [
+        "stream",
+        "indie_content"
+      ],
+      "presentation": "twist",
+      "choices": [
+        {
+          "title": "硬掰到底：「花自己的钱折腾自己的脸，轮得到谁教？」",
+          "hint": "名声 +2 · 网络人气 +3",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你直接把帖子投上公屏，冷笑了一声：「以前被审美绑架花了冤枉钱怎么了？老娘整没整关男人屁事，花自己钱悦己碍着谁了。」弹幕先愣了两秒，紧接着黑红热度一块往上窜。",
+            "e": {
+              "fame": 2,
+              "online": 3,
+              "mind": -4
+            },
+            "flags": [
+              "fem_tech_spun"
+            ]
+          },
+          "branches": []
+        },
+        {
+          "title": "花钱公关删帖，顺便让医美院撤掉旧宣传照",
+          "hint": "−¥120 · 名声 +1",
+          "availability": "custom",
+          "conditions": [
+            {
+              "field": "cash",
+              "op": "gte",
+              "value": 120
+            }
+          ],
+          "outcome": "custom",
+          "result": {
+            "text": "你连夜找中间人砸钱把那几张旧海报和对比帖压了下来。手机总算清静了，就是看着扣款短信心里咯噔了一下。",
+            "e": {
+              "cash": -120,
+              "fame": 1,
+              "mind": 3
+            },
+            "flags": [
+              "fem_tech_hushed"
+            ]
+          },
+          "branches": []
+        },
+        {
+          "title": "当场卸妆认账：以前焦虑过，以后真封针",
+          "hint": "战力 +1 · 魅力 −2",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你拿卸妆湿巾把妆抹掉，指了指鼻梁：「行，以前确实打过几针。当年傻，天天想着怎么更好看才好卖钱，现在清醒了——以后不折腾这张脸了。」真粉反而被这句实话留住了。",
+            "e": {
+              "charm": -2,
+              "power": 1,
+              "mind": 8
+            },
+            "flags": [
+              "fem_tech_confessed"
+            ]
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
+      "id": "fem_night_clash",
+      "title": "夜班遇熟脸：他刚刚在刷你的直播切片",
+      "body": "今晚遇见的男客刚坐定没几分钟，低头刷起短视频。手机公放里突然响起你再熟悉不过的声音——正是昨晚直播间里你骂「妈宝男、团购男听着都耗氧」那段高赞切片。\n他抬起头盯着你的脸愣了三秒，咧嘴笑了：\n「哟，这不是网上骂男人最狠那位女主播吗？怎么，网上骂完，晚上还得下来赚我们钱啊？」",
+      "enabled": true,
+      "repeat": false,
+      "priority": 82,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "flag:fem_open",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "seen:fem_show",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "energy",
+          "op": "gte",
+          "value": 15
+        },
+        {
+          "field": "mind",
+          "op": "gte",
+          "value": 16
+        }
+      ],
+      "system": "normal",
+      "schedule": "story",
+      "maxWait": 2,
+      "cooldown": 4,
+      "presentation": "danger",
+      "choices": [
+        {
+          "title": "直接掀桌走人：老娘不赚这口受气钱",
+          "hint": "需战力 ≥ 14 · 战力 +2 · 名声 +2 · 今晚休班",
+          "availability": "custom",
+          "conditions": [
+            {
+              "field": "power",
+              "op": "gte",
+              "value": 14
+            }
+          ],
+          "outcome": "custom",
+          "result": {
+            "text": "你一把按住他的手机屏幕，顺手抄起桌上的矿泉水瓶：「滚。网上骂你是免费做慈善，线下老娘不伺候。」男的被你那股劲吓住，灰溜溜拎包先撤。你今晚没挣到一分钱，气却是顺透了。",
+            "e": {
+              "power": 2,
+              "fame": 2,
+              "mind": 10
+            },
+            "skip": true,
+            "skipReason": "当场掀桌拒接，今晚休班。",
+            "flags": [
+              "fem_night_walkout"
+            ]
+          },
+          "branches": []
+        },
+        {
+          "title": "面不改色反讽：「骂归骂，该收你钱一分不少」",
+          "hint": "网络人气 +2 · 今晚收益提高",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "「怎么，听两句真话就破防了？」你靠在椅背上点起烟，「网上是免费科普，线下是一口价服务——加钱就接着聊，不加就换下一位。」他脸色青一阵白一阵，反而憋着一口气甩了高价单。",
+            "e": {
+              "online": 2,
+              "mind": -6
+            },
+            "mult": 1.3,
+            "flags": [
+              "fem_night_cynical"
+            ]
+          },
+          "branches": []
+        },
+        {
+          "title": "低头装没听见，默默把这班撑完",
+          "hint": "正常结算夜班",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你扯了扯嘴角没接话，低头伸手替他倒酒。他得意地晃着手机又把你那段切片循环了一遍。下班走回出租屋时，你把手机里没来得及关的美颜相机卸载了。",
+            "e": {
+              "mind": -10
+            },
+            "flags": [
+              "fem_night_endured"
+            ]
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
       "id": "fem_final",
       "title": "平台约谈：请适当软化女性向言论",
       "body": "运营给你发来长长一段整改通知，说接到大量男性用户投诉你「言辞过激、制造对立、不尊重观众审美」，要求你下周起重新开启美颜滤镜，并多播点温和互动。\n与此同时，一群常看你直播的自然女粉丝凑了一笔场地定金，在市区租下了一间带沙袋的独立小拳馆和录音室，问你愿不愿意转战线下带她们练。",
@@ -10509,19 +10989,34 @@ window.STREET_DATA = {
           "value": true
         },
         {
-          "field": "actionCount:fem_program",
+          "field": "flag:fem_crisis_done",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:fem_prog4",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "day",
           "op": "gte",
-          "value": 2
+          "value": 20
+        },
+        {
+          "field": "daysSince:fem_show",
+          "op": "gte",
+          "value": 3
         },
         {
           "field": "fame",
           "op": "gte",
-          "value": 40
+          "value": 55
         },
         {
           "field": "online",
           "op": "gte",
-          "value": 30
+          "value": 55
         },
         {
           "field": "power",
@@ -10550,7 +11045,44 @@ window.STREET_DATA = {
             "skip": true,
             "skipReason": "创办女子防身馆与播客，结束本轮人生。"
           },
-          "branches": []
+          "branches": [
+            {
+              "conditions": [
+                {
+                  "field": "tech",
+                  "op": "lte",
+                  "value": 1
+                }
+              ],
+              "result": {
+                "text": "粉丝代表盯着你素净的脸笑了一声：「姐，我们最服的就是你连玻尿酸都没凑过热闹，全靠自己一拳一脚熬到今天。」\n你给运营回了一句「美颜你自己留着用吧」，随后注销了直播后台。三天后，女子防身拳馆的铁门拉开，沙袋旁架着两支收音麦：「第一节课先学怎么一脚踢碎下三路。」",
+                "e": {
+                  "mind": 15
+                },
+                "end": "fem",
+                "skip": true,
+                "skipReason": "以纯天然战力创办女子防身馆与播客，结束本轮人生。"
+              }
+            },
+            {
+              "conditions": [
+                {
+                  "field": "tech",
+                  "op": "gte",
+                  "value": 3
+                }
+              ],
+              "result": {
+                "text": "运营在整改通知最后加了句阴阳怪气的话：「你顶着这张做过医美的脸去开『自然女拳馆』，不怕学员线下穿帮？」\n「老娘当年吃夜班饭花在自己脸上的钱，碍着你哪根骨头了？」你反手把后台注销。三天后拳馆铁门拉开，你套上运动背心站在沙袋前——人设真假随别人嚼，这一拳实打实能打断肋骨。",
+                "e": {
+                  "mind": 12
+                },
+                "end": "fem",
+                "skip": true,
+                "skipReason": "撕掉双标标签转战线下拳馆，结束本轮人生。"
+              }
+            }
+          ]
         },
         {
           "title": "先敷衍着平台，白天照常自己过",
@@ -10579,7 +11111,7 @@ window.STREET_DATA = {
       "body": "一个独立艺术空间和某暗黑潮牌联名发来邀约，说你在塑料凳和坏路灯底下的抽象直播被海内外青年当成了「当代后现代行为艺术经典」，想请那只塑料凳去展厅C位出展。",
       "enabled": true,
       "repeat": false,
-      "priority": 92,
+      "priority": 79,
       "chance": 100,
       "weight": 1,
       "trigger": "custom",
@@ -10595,14 +11127,19 @@ window.STREET_DATA = {
           "value": true
         },
         {
-          "field": "actionCount:sub_consult",
-          "op": "gte",
-          "value": 2
+          "field": "flag:sub_step3",
+          "op": "eq",
+          "value": true
         },
         {
           "field": "fame",
           "op": "gte",
-          "value": 26
+          "value": 32
+        },
+        {
+          "field": "online",
+          "op": "gte",
+          "value": 28
         }
       ],
       "system": "normal",
@@ -10610,7 +11147,8 @@ window.STREET_DATA = {
       "maxWait": 3,
       "cooldown": 4,
       "afterActions": [
-        "sub_consult"
+        "stream",
+        "indie_content"
       ],
       "choices": [
         {
@@ -10656,6 +11194,94 @@ window.STREET_DATA = {
       ]
     },
     {
+      "id": "sub_crisis",
+      "title": "全网打假：城中村生活被质疑摆拍",
+      "body": "一条十万赞的吐槽视频说你「住城中村破出租屋全是MCN搭的影棚」，评论区甚至按塑料凳型号给你「扒假」，连房东大爷都拿着手机上来敲门问：「靓女，他们说我这栋楼是摄影基地，是不是要加场租啊？」",
+      "enabled": true,
+      "repeat": false,
+      "priority": 78,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "liveAccountActive",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "field": "flag:sub_open",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:sub_show_done",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:sub_prog2",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "daysSince:sub_show",
+          "op": "gte",
+          "value": 1
+        }
+      ],
+      "system": "normal",
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4,
+      "afterActions": [
+        "stream",
+        "indie_content"
+      ],
+      "presentation": "comedy",
+      "choices": [
+        {
+          "title": "拉着房东一起入镜：现场展示漏水天花板",
+          "hint": "−¥20 · 名声 +2 · 网络人气 +4",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你把房东大爷请进镜头，顺手拍了墙角起皮的墙纸和电瓶车充电插排：「真要租影棚谁请得起这位收租公。」弹幕笑疯，顺便给大爷也截出一套表情包。",
+            "e": {
+              "cash": -20,
+              "fame": 2,
+              "online": 4,
+              "mind": 4
+            },
+            "flags": [
+              "sub_crisis_done"
+            ]
+          },
+          "branches": []
+        },
+        {
+          "title": "不解释真假，把质疑弹幕印成塑料凳贴纸",
+          "hint": "名声 +2 · 网络人气 +3",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你在直播间一句没辩，把「剧本」「摆拍」截下来打印贴在红塑料凳上，开播默不作声敲了二十分钟电子木鱼。黑粉骂累了，反倒转粉留了下来。",
+            "e": {
+              "fame": 2,
+              "online": 3,
+              "mind": 6
+            },
+            "flags": [
+              "sub_crisis_done"
+            ]
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
       "id": "sub_final",
       "title": "异象突现：淡村路尾二代目显灵",
       "body": "你的抽象直播已经彻底出圈，每天夜里有一群年轻人专程来淡村路尾那盏坏路灯下打卡许愿，连同行的塑料凳都供成了打卡圣地。\n今晚开播前，路灯突然「滋啦」一声闪成紫粉色的霓虹光。小婷不知什么时候站在街角，朝你微微点了点头：「修炼得不错，差不多可以一起飞升了，靴靴。」",
@@ -10682,19 +11308,34 @@ window.STREET_DATA = {
           "value": true
         },
         {
-          "field": "actionCount:sub_program",
+          "field": "flag:sub_crisis_done",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:sub_prog4",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "day",
           "op": "gte",
-          "value": 2
+          "value": 20
+        },
+        {
+          "field": "daysSince:sub_show",
+          "op": "gte",
+          "value": 3
         },
         {
           "field": "fame",
           "op": "gte",
-          "value": 40
+          "value": 55
         },
         {
           "field": "online",
           "op": "gte",
-          "value": 30
+          "value": 55
         }
       ],
       "system": "normal",
@@ -11255,6 +11896,21 @@ window.STREET_DATA = {
       "slot": "main",
       "textPool": [
         {
+          "label": "女权人设下偷偷医美",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你戴着鸭舌帽和黑口罩从医美店后门溜进去。前台小姑娘凑过来压低声音：「姐，我天天看你直播骂人劝姐妹别容貌焦虑呢，今天还是老项目？」你含糊哼了一声，签了匿名隐私协议。",
+            "麻药敷在脸上的时候，手机还在后台震个不停——全是粉丝私信问你「自然女到底怎么养出这么紧致的下颌线」。你闭着眼在心里默念：闭嘴，交钱。",
+            "医生拿着针剂笑着夸你：「好多小女生拿着你直播截图来照着填呢。」你盯着天花板没接话，等会儿回去还得接着开麦劝退医美。"
+          ]
+        },
+        {
           "label": "终极返厂",
           "conditions": [
             {
@@ -11322,9 +11978,897 @@ window.STREET_DATA = {
         ],
         "indie": 1
       },
-      "branches": [],
+      "branches": [
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_prog3",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog4",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_prog2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_prog1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_step2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 30,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": -1
+            },
+            "flags": [
+              "mentor_step3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_step1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 30,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": -1
+            },
+            "flags": [
+              "mentor_step2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 30,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": -1
+            },
+            "flags": [
+              "mentor_step1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_prog3",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog4",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_prog2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_prog1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_step2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 20,
+              "power": 1,
+              "fame": 1,
+              "online": 2,
+              "energy": -9,
+              "mind": 2
+            },
+            "flags": [
+              "fem_step3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_step1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 20,
+              "power": 1,
+              "fame": 1,
+              "online": 2,
+              "energy": -9,
+              "mind": 2
+            },
+            "flags": [
+              "fem_step2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 20,
+              "power": 1,
+              "fame": 1,
+              "online": 2,
+              "energy": -9,
+              "mind": 2
+            },
+            "flags": [
+              "fem_step1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_prog3",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog4",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_prog2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_prog1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_step2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 25,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": 3
+            },
+            "flags": [
+              "sub_step3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_step1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 25,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": 3
+            },
+            "flags": [
+              "sub_step2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 25,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": 3
+            },
+            "flags": [
+              "sub_step1",
+              "stream_started"
+            ]
+          }
+        }
+      ],
       "slot": "main",
       "textPool": [
+        {
+          "label": "mentor_program:日常",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "刚给一个姐妹改完分手后挽回前任的试探话术，手机就收到她发来的喜报和续费转账。你把截图打码，顺手发进了今晚的直播预告里。",
+            "剪辑师问这一期的标题怎么起比较抓人。你说：「就叫『别跟前任讲道理，直接让他花钱买教训』。」"
+          ]
+        },
+        {
+          "label": "mentor_consult:账号冲突后的经验",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:gray_blocked",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "连麦观众问：「男朋友让我把社交号全注销了，我是不是该听他的？」你喝了口水：「姐妹，退路和底牌全交出去的那一刻，你在他那儿就已经不值钱了。」"
+          ]
+        },
+        {
+          "label": "mentor_consult:经历过牛郎店",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "hostSpent",
+              "op": "gte",
+              "value": 500
+            }
+          ],
+          "texts": [
+            "观众问：「为什么花钱的是我，怕失去的还是我？」你刚在手机上划掉牛郎店的排班群，淡淡回了句：「因为你把消费当成了投资，而人家把你当成季度指标。」"
+          ]
+        },
+        {
+          "label": "mentor_consult:日常",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "「他每次惹我生气都只会说多喝热水，但我又舍不得分。」你敲了敲桌子：「舍不得是因为沉没成本高，不是因为他值钱。及时止损，下一位。」",
+            "「姐，他朋友圈从来不发我，是不是性格内向？」你直接笑了：「他对你内向，对刷抖音可一点不内向。少给他找补，先把房租和存款攥自己手里。」",
+            "「他说等明年升职就跟我结婚。」你扫了眼时间：「画饼这种低成本运营话术你也信？听见这种话直接回一句：行，先转两千定金看看诚意。」"
+          ]
+        },
+        {
+          "label": "fem_program:战神或逃脱经历",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:xz_survived",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你顺嘴讲了那晚一脚踹翻歹徒的事。「平时总有人劝女生柔弱一点讨人喜欢。要我真柔弱了，现在连骨灰盒都找不着。」公屏瞬间被礼物刷屏。"
+          ]
+        },
+        {
+          "label": "fem_conflict:高医美弹幕反讽",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "tech",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "chance": 45,
+          "maxUses": 2,
+          "key": "fem_tech_irony",
+          "texts": [
+            "你刚对着镜头说完「花钱买罪受的玻尿酸趁早退卡」，弹幕里忽然飘过一条：「姐，你山根在环形灯下怎么透着一道粉光？」你不动声色把补光灯往后挪了两寸。",
+            "后台突然弹出一条医美机构回访短信：「亲，恢复期记得忌口，下月复诊送小气泡。」你盯着屏幕停了两秒，面不改色地切回直播间继续批斗容貌焦虑。"
+          ]
+        },
+        {
+          "label": "fem_conflict:白昼夜班撕裂",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "day",
+              "op": "gte",
+              "value": 8
+            }
+          ],
+          "chance": 40,
+          "maxUses": 2,
+          "key": "fem_night_irony",
+          "texts": [
+            "刚在直播间喊完「姐妹们少给男人提供情绪价值，不沾男不伺候人」，微信紧接着就弹出一句昨晚男客发来的「妹子今晚几点上班」。你反手把手机扣在桌上，继续练下一组深蹲。",
+            "下播关掉环形灯的那一秒，房间突然安静下来。桌上左半边放着刚录完播客的哑铃和护腕，右半边还摊着今晚夜班要用的小包和高跟鞋。"
+          ]
+        },
+        {
+          "label": "fem_program:日常",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "「有个男的来私信问我『脾气这么差将来怎么嫁人』。我回了他四个字：关我屁事。不沾男不伺候人，每天睡醒自己数钱不香吗。」",
+            "镜头里的你穿着运动背心，肩膀线条利落干脆。评论区全在刷「姐教教斜方肌怎么练」「今天也退掉了一个想PUA我的男的」。"
+          ]
+        },
+        {
+          "label": "fem_consult:自然女无科技加成",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "tech",
+              "op": "lte",
+              "value": 1
+            }
+          ],
+          "texts": [
+            "你对着镜头扯了扯原生短发：「有些男的嘴上喊着要找纯天然，结果连我熬夜黑眼圈都嫌弃。别惯着，花钱买罪受的医美项目趁早退卡，把钱省下来买哑铃和蛋白粉。」弹幕刷满「自然女爽死了」。",
+            "有人在公屏问怎么变美才招人喜欢。「美你个头，」你举起水桶做了十个弯举，「练出一拳能把醉汉打趴的胳膊，比什么玻尿酸都管用。」"
+          ]
+        },
+        {
+          "label": "fem_consult:日常吐槽恶心男客",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "「有个男的给那么点钱，坐下先问我为什么不从良，跟我讲了二十分钟稳定压倒一切。」你翻了个白眼，「他那张嘴要是有他头发丝一半少，这世界都清净了。」",
+            "「最绝的是四个男的一起进门搞团购。我当时就想，这四个人凑一块儿能凑出半个正常人脑子吗？以后遇到这种直接踹出去，少废话。」",
+            "「还有那种三十好几的妈宝男、开口就是世上没有好女人的离异男。说真的，听他们张嘴呼吸我都觉得耗氧，每天多练两组深蹲纯粹是为了心情舒畅。」",
+            "你找红姐借了双护腕套上，在镜头前演示怎么一脚踹倒借酒撒泼的男人。「姐妹们记好，能动手绝不跟他讲道理，跑不过再喊姐妹一起上。」"
+          ]
+        },
+        {
+          "label": "sub_program:日常",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "粉丝现在已经不叫你主播了，一进门全在刷「拜见二代目仙子」。你把电子木鱼搬上桌，敲一下收一句「天啦噜」。",
+            "品牌方寄来一堆奇形怪状的未来风墨镜让你带货。你反手把墨镜戴在红姐的电瓶车后视镜上，链接三秒卖空。"
+          ]
+        },
+        {
+          "label": "sub_consult:小婷仙子联动",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:ting_revealed",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你借来小婷那只传说中的塑料凳摆在镜头正中央，开播第一句先双手合十：「欢迎各位粉丝进入修行现场，今天不努力的难逃一吸惹。」公屏瞬间全是「吸吸仙气」「天啦噜」。",
+            "有人在弹幕问主播怎么永远这么人淡如菊。你面无表情地吸溜完最后一口炒粉，用气声说了句：「只是天生就是高级脸，靴靴。」打赏特效当场卡死手机。"
+          ]
+        },
+        {
+          "label": "sub_consult:科技翻车联动",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "tech",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "texts": [
+            "你故意对着手机开十层反向美颜滤镜，人脸识别当场把你识别成了一盏LED灯。弹幕狂欢：「主播已经不是碳基生物了」「建议直接申报非遗」。",
+            "你把去医院修图、办快递刷脸失败的截图做成PPT放出来做「赛博人类学讲座」，底下居然真有几个潮牌买手跑来私信问联名。"
+          ]
+        },
+        {
+          "label": "sub_consult:日常抽象",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你把昨晚遇到的「永动机民间科学家」和「问自己红头发像不像韩信」的客人语录编成赛博念经音频循环播放，在线人数稳稳停在四位数。",
+            "今天你什么整活都没干，就拿手机架着拍淡村路尾那盏一闪一闪的坏路灯，配字「赛博悟道中」。两万人跟着静静盯了半小时。"
+          ]
+        },
         {
           "label": "阿杰 · 直播连线PK",
           "conditions": [
@@ -11549,31 +13093,6 @@ window.STREET_DATA = {
       "slot": "main"
     },
     {
-      "id": "indie_wechat",
-      "district": 0,
-      "enabled": true,
-      "title": null,
-      "hint": null,
-      "flavor": null,
-      "exampleTitle": "加微信（游戏内）",
-      "exampleHint": "名声 +1 · 体力 −3",
-      "exampleFlavor": "备注：互联网认识的人。",
-      "group": "个体成长",
-      "conditions": [],
-      "availability": "legacy",
-      "outcome": "legacy",
-      "result": {
-        "text": "你们互加了游戏内的虚构好友。对方第一句是早安，第二句是早安（群发）。",
-        "e": {
-          "fame": 1,
-          "energy": -3
-        },
-        "indie": 3
-      },
-      "branches": [],
-      "slot": "main"
-    },
-    {
       "id": "indie_account",
       "district": 0,
       "enabled": true,
@@ -11727,9 +13246,897 @@ window.STREET_DATA = {
           "stream_started"
         ]
       },
-      "branches": [],
+      "branches": [
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_prog3",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog4",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_prog2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_prog1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_step2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 30,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": -1
+            },
+            "flags": [
+              "mentor_step3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_step1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 30,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": -1
+            },
+            "flags": [
+              "mentor_step2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 30,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": -1
+            },
+            "flags": [
+              "mentor_step1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_prog3",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog4",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_prog2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_prog1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_step2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 20,
+              "power": 1,
+              "fame": 1,
+              "online": 2,
+              "energy": -9,
+              "mind": 2
+            },
+            "flags": [
+              "fem_step3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_step1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 20,
+              "power": 1,
+              "fame": 1,
+              "online": 2,
+              "energy": -9,
+              "mind": 2
+            },
+            "flags": [
+              "fem_step2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 20,
+              "power": 1,
+              "fame": 1,
+              "online": 2,
+              "energy": -9,
+              "mind": 2
+            },
+            "flags": [
+              "fem_step1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_prog3",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog4",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_prog2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_prog1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_step2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 25,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": 3
+            },
+            "flags": [
+              "sub_step3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_step1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 25,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": 3
+            },
+            "flags": [
+              "sub_step2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 25,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": 3
+            },
+            "flags": [
+              "sub_step1",
+              "stream_started"
+            ]
+          }
+        }
+      ],
       "slot": "main",
       "textPool": [
+        {
+          "label": "mentor_program:日常",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "刚给一个姐妹改完分手后挽回前任的试探话术，手机就收到她发来的喜报和续费转账。你把截图打码，顺手发进了今晚的直播预告里。",
+            "剪辑师问这一期的标题怎么起比较抓人。你说：「就叫『别跟前任讲道理，直接让他花钱买教训』。」"
+          ]
+        },
+        {
+          "label": "mentor_consult:账号冲突后的经验",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:gray_blocked",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "连麦观众问：「男朋友让我把社交号全注销了，我是不是该听他的？」你喝了口水：「姐妹，退路和底牌全交出去的那一刻，你在他那儿就已经不值钱了。」"
+          ]
+        },
+        {
+          "label": "mentor_consult:经历过牛郎店",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "hostSpent",
+              "op": "gte",
+              "value": 500
+            }
+          ],
+          "texts": [
+            "观众问：「为什么花钱的是我，怕失去的还是我？」你刚在手机上划掉牛郎店的排班群，淡淡回了句：「因为你把消费当成了投资，而人家把你当成季度指标。」"
+          ]
+        },
+        {
+          "label": "mentor_consult:日常",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "「他每次惹我生气都只会说多喝热水，但我又舍不得分。」你敲了敲桌子：「舍不得是因为沉没成本高，不是因为他值钱。及时止损，下一位。」",
+            "「姐，他朋友圈从来不发我，是不是性格内向？」你直接笑了：「他对你内向，对刷抖音可一点不内向。少给他找补，先把房租和存款攥自己手里。」",
+            "「他说等明年升职就跟我结婚。」你扫了眼时间：「画饼这种低成本运营话术你也信？听见这种话直接回一句：行，先转两千定金看看诚意。」"
+          ]
+        },
+        {
+          "label": "fem_program:战神或逃脱经历",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:xz_survived",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你顺嘴讲了那晚一脚踹翻歹徒的事。「平时总有人劝女生柔弱一点讨人喜欢。要我真柔弱了，现在连骨灰盒都找不着。」公屏瞬间被礼物刷屏。"
+          ]
+        },
+        {
+          "label": "fem_conflict:高医美弹幕反讽",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "tech",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "chance": 45,
+          "maxUses": 2,
+          "key": "fem_tech_irony",
+          "texts": [
+            "你刚对着镜头说完「花钱买罪受的玻尿酸趁早退卡」，弹幕里忽然飘过一条：「姐，你山根在环形灯下怎么透着一道粉光？」你不动声色把补光灯往后挪了两寸。",
+            "后台突然弹出一条医美机构回访短信：「亲，恢复期记得忌口，下月复诊送小气泡。」你盯着屏幕停了两秒，面不改色地切回直播间继续批斗容貌焦虑。"
+          ]
+        },
+        {
+          "label": "fem_conflict:白昼夜班撕裂",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "day",
+              "op": "gte",
+              "value": 8
+            }
+          ],
+          "chance": 40,
+          "maxUses": 2,
+          "key": "fem_night_irony",
+          "texts": [
+            "刚在直播间喊完「姐妹们少给男人提供情绪价值，不沾男不伺候人」，微信紧接着就弹出一句昨晚男客发来的「妹子今晚几点上班」。你反手把手机扣在桌上，继续练下一组深蹲。",
+            "下播关掉环形灯的那一秒，房间突然安静下来。桌上左半边放着刚录完播客的哑铃和护腕，右半边还摊着今晚夜班要用的小包和高跟鞋。"
+          ]
+        },
+        {
+          "label": "fem_program:日常",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "「有个男的来私信问我『脾气这么差将来怎么嫁人』。我回了他四个字：关我屁事。不沾男不伺候人，每天睡醒自己数钱不香吗。」",
+            "镜头里的你穿着运动背心，肩膀线条利落干脆。评论区全在刷「姐教教斜方肌怎么练」「今天也退掉了一个想PUA我的男的」。"
+          ]
+        },
+        {
+          "label": "fem_consult:自然女无科技加成",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "tech",
+              "op": "lte",
+              "value": 1
+            }
+          ],
+          "texts": [
+            "你对着镜头扯了扯原生短发：「有些男的嘴上喊着要找纯天然，结果连我熬夜黑眼圈都嫌弃。别惯着，花钱买罪受的医美项目趁早退卡，把钱省下来买哑铃和蛋白粉。」弹幕刷满「自然女爽死了」。",
+            "有人在公屏问怎么变美才招人喜欢。「美你个头，」你举起水桶做了十个弯举，「练出一拳能把醉汉打趴的胳膊，比什么玻尿酸都管用。」"
+          ]
+        },
+        {
+          "label": "fem_consult:日常吐槽恶心男客",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "「有个男的给那么点钱，坐下先问我为什么不从良，跟我讲了二十分钟稳定压倒一切。」你翻了个白眼，「他那张嘴要是有他头发丝一半少，这世界都清净了。」",
+            "「最绝的是四个男的一起进门搞团购。我当时就想，这四个人凑一块儿能凑出半个正常人脑子吗？以后遇到这种直接踹出去，少废话。」",
+            "「还有那种三十好几的妈宝男、开口就是世上没有好女人的离异男。说真的，听他们张嘴呼吸我都觉得耗氧，每天多练两组深蹲纯粹是为了心情舒畅。」",
+            "你找红姐借了双护腕套上，在镜头前演示怎么一脚踹倒借酒撒泼的男人。「姐妹们记好，能动手绝不跟他讲道理，跑不过再喊姐妹一起上。」"
+          ]
+        },
+        {
+          "label": "sub_program:日常",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "粉丝现在已经不叫你主播了，一进门全在刷「拜见二代目仙子」。你把电子木鱼搬上桌，敲一下收一句「天啦噜」。",
+            "品牌方寄来一堆奇形怪状的未来风墨镜让你带货。你反手把墨镜戴在红姐的电瓶车后视镜上，链接三秒卖空。"
+          ]
+        },
+        {
+          "label": "sub_consult:小婷仙子联动",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:ting_revealed",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你借来小婷那只传说中的塑料凳摆在镜头正中央，开播第一句先双手合十：「欢迎各位粉丝进入修行现场，今天不努力的难逃一吸惹。」公屏瞬间全是「吸吸仙气」「天啦噜」。",
+            "有人在弹幕问主播怎么永远这么人淡如菊。你面无表情地吸溜完最后一口炒粉，用气声说了句：「只是天生就是高级脸，靴靴。」打赏特效当场卡死手机。"
+          ]
+        },
+        {
+          "label": "sub_consult:科技翻车联动",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "tech",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "texts": [
+            "你故意对着手机开十层反向美颜滤镜，人脸识别当场把你识别成了一盏LED灯。弹幕狂欢：「主播已经不是碳基生物了」「建议直接申报非遗」。",
+            "你把去医院修图、办快递刷脸失败的截图做成PPT放出来做「赛博人类学讲座」，底下居然真有几个潮牌买手跑来私信问联名。"
+          ]
+        },
+        {
+          "label": "sub_consult:日常抽象",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你把昨晚遇到的「永动机民间科学家」和「问自己红头发像不像韩信」的客人语录编成赛博念经音频循环播放，在线人数稳稳停在四位数。",
+            "今天你什么整活都没干，就拿手机架着拍淡村路尾那盏一闪一闪的坏路灯，配字「赛博悟道中」。两万人跟着静静盯了半小时。"
+          ]
+        },
         {
           "label": "阿杰 · 直播连线PK",
           "conditions": [
@@ -12075,6 +14482,21 @@ window.STREET_DATA = {
       "slot": "main",
       "textPool": [
         {
+          "label": "女权人设下偷偷医美",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你戴着鸭舌帽和黑口罩从医美店后门溜进去。前台小姑娘凑过来压低声音：「姐，我天天看你直播骂人劝姐妹别容貌焦虑呢，今天还是老项目？」你含糊哼了一声，签了匿名隐私协议。",
+            "麻药敷在脸上的时候，手机还在后台震个不停——全是粉丝私信问你「自然女到底怎么养出这么紧致的下颌线」。你闭着眼在心里默念：闭嘴，交钱。",
+            "医生拿着针剂笑着夸你：「好多小女生拿着你直播截图来照着填呢。」你盯着天花板没接话，等会儿回去还得接着开麦劝退医美。"
+          ]
+        },
+        {
           "label": "终极返厂",
           "conditions": [
             {
@@ -12142,9 +14564,897 @@ window.STREET_DATA = {
         ],
         "indie": 1
       },
-      "branches": [],
+      "branches": [
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_prog3",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog4",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_prog2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_prog1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_step2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 30,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": -1
+            },
+            "flags": [
+              "mentor_step3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_step1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 30,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": -1
+            },
+            "flags": [
+              "mentor_step2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 30,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": -1
+            },
+            "flags": [
+              "mentor_step1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_prog3",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog4",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_prog2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_prog1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_step2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 20,
+              "power": 1,
+              "fame": 1,
+              "online": 2,
+              "energy": -9,
+              "mind": 2
+            },
+            "flags": [
+              "fem_step3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_step1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 20,
+              "power": 1,
+              "fame": 1,
+              "online": 2,
+              "energy": -9,
+              "mind": 2
+            },
+            "flags": [
+              "fem_step2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 20,
+              "power": 1,
+              "fame": 1,
+              "online": 2,
+              "energy": -9,
+              "mind": 2
+            },
+            "flags": [
+              "fem_step1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_prog3",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog4",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_prog2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_prog1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_step2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 25,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": 3
+            },
+            "flags": [
+              "sub_step3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_step1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 25,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": 3
+            },
+            "flags": [
+              "sub_step2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 25,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": 3
+            },
+            "flags": [
+              "sub_step1",
+              "stream_started"
+            ]
+          }
+        }
+      ],
       "slot": "main",
       "textPool": [
+        {
+          "label": "mentor_program:日常",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "刚给一个姐妹改完分手后挽回前任的试探话术，手机就收到她发来的喜报和续费转账。你把截图打码，顺手发进了今晚的直播预告里。",
+            "剪辑师问这一期的标题怎么起比较抓人。你说：「就叫『别跟前任讲道理，直接让他花钱买教训』。」"
+          ]
+        },
+        {
+          "label": "mentor_consult:账号冲突后的经验",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:gray_blocked",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "连麦观众问：「男朋友让我把社交号全注销了，我是不是该听他的？」你喝了口水：「姐妹，退路和底牌全交出去的那一刻，你在他那儿就已经不值钱了。」"
+          ]
+        },
+        {
+          "label": "mentor_consult:经历过牛郎店",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "hostSpent",
+              "op": "gte",
+              "value": 500
+            }
+          ],
+          "texts": [
+            "观众问：「为什么花钱的是我，怕失去的还是我？」你刚在手机上划掉牛郎店的排班群，淡淡回了句：「因为你把消费当成了投资，而人家把你当成季度指标。」"
+          ]
+        },
+        {
+          "label": "mentor_consult:日常",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "「他每次惹我生气都只会说多喝热水，但我又舍不得分。」你敲了敲桌子：「舍不得是因为沉没成本高，不是因为他值钱。及时止损，下一位。」",
+            "「姐，他朋友圈从来不发我，是不是性格内向？」你直接笑了：「他对你内向，对刷抖音可一点不内向。少给他找补，先把房租和存款攥自己手里。」",
+            "「他说等明年升职就跟我结婚。」你扫了眼时间：「画饼这种低成本运营话术你也信？听见这种话直接回一句：行，先转两千定金看看诚意。」"
+          ]
+        },
+        {
+          "label": "fem_program:战神或逃脱经历",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:xz_survived",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你顺嘴讲了那晚一脚踹翻歹徒的事。「平时总有人劝女生柔弱一点讨人喜欢。要我真柔弱了，现在连骨灰盒都找不着。」公屏瞬间被礼物刷屏。"
+          ]
+        },
+        {
+          "label": "fem_conflict:高医美弹幕反讽",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "tech",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "chance": 45,
+          "maxUses": 2,
+          "key": "fem_tech_irony",
+          "texts": [
+            "你刚对着镜头说完「花钱买罪受的玻尿酸趁早退卡」，弹幕里忽然飘过一条：「姐，你山根在环形灯下怎么透着一道粉光？」你不动声色把补光灯往后挪了两寸。",
+            "后台突然弹出一条医美机构回访短信：「亲，恢复期记得忌口，下月复诊送小气泡。」你盯着屏幕停了两秒，面不改色地切回直播间继续批斗容貌焦虑。"
+          ]
+        },
+        {
+          "label": "fem_conflict:白昼夜班撕裂",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "day",
+              "op": "gte",
+              "value": 8
+            }
+          ],
+          "chance": 40,
+          "maxUses": 2,
+          "key": "fem_night_irony",
+          "texts": [
+            "刚在直播间喊完「姐妹们少给男人提供情绪价值，不沾男不伺候人」，微信紧接着就弹出一句昨晚男客发来的「妹子今晚几点上班」。你反手把手机扣在桌上，继续练下一组深蹲。",
+            "下播关掉环形灯的那一秒，房间突然安静下来。桌上左半边放着刚录完播客的哑铃和护腕，右半边还摊着今晚夜班要用的小包和高跟鞋。"
+          ]
+        },
+        {
+          "label": "fem_program:日常",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "「有个男的来私信问我『脾气这么差将来怎么嫁人』。我回了他四个字：关我屁事。不沾男不伺候人，每天睡醒自己数钱不香吗。」",
+            "镜头里的你穿着运动背心，肩膀线条利落干脆。评论区全在刷「姐教教斜方肌怎么练」「今天也退掉了一个想PUA我的男的」。"
+          ]
+        },
+        {
+          "label": "fem_consult:自然女无科技加成",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "tech",
+              "op": "lte",
+              "value": 1
+            }
+          ],
+          "texts": [
+            "你对着镜头扯了扯原生短发：「有些男的嘴上喊着要找纯天然，结果连我熬夜黑眼圈都嫌弃。别惯着，花钱买罪受的医美项目趁早退卡，把钱省下来买哑铃和蛋白粉。」弹幕刷满「自然女爽死了」。",
+            "有人在公屏问怎么变美才招人喜欢。「美你个头，」你举起水桶做了十个弯举，「练出一拳能把醉汉打趴的胳膊，比什么玻尿酸都管用。」"
+          ]
+        },
+        {
+          "label": "fem_consult:日常吐槽恶心男客",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "「有个男的给那么点钱，坐下先问我为什么不从良，跟我讲了二十分钟稳定压倒一切。」你翻了个白眼，「他那张嘴要是有他头发丝一半少，这世界都清净了。」",
+            "「最绝的是四个男的一起进门搞团购。我当时就想，这四个人凑一块儿能凑出半个正常人脑子吗？以后遇到这种直接踹出去，少废话。」",
+            "「还有那种三十好几的妈宝男、开口就是世上没有好女人的离异男。说真的，听他们张嘴呼吸我都觉得耗氧，每天多练两组深蹲纯粹是为了心情舒畅。」",
+            "你找红姐借了双护腕套上，在镜头前演示怎么一脚踹倒借酒撒泼的男人。「姐妹们记好，能动手绝不跟他讲道理，跑不过再喊姐妹一起上。」"
+          ]
+        },
+        {
+          "label": "sub_program:日常",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "粉丝现在已经不叫你主播了，一进门全在刷「拜见二代目仙子」。你把电子木鱼搬上桌，敲一下收一句「天啦噜」。",
+            "品牌方寄来一堆奇形怪状的未来风墨镜让你带货。你反手把墨镜戴在红姐的电瓶车后视镜上，链接三秒卖空。"
+          ]
+        },
+        {
+          "label": "sub_consult:小婷仙子联动",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:ting_revealed",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你借来小婷那只传说中的塑料凳摆在镜头正中央，开播第一句先双手合十：「欢迎各位粉丝进入修行现场，今天不努力的难逃一吸惹。」公屏瞬间全是「吸吸仙气」「天啦噜」。",
+            "有人在弹幕问主播怎么永远这么人淡如菊。你面无表情地吸溜完最后一口炒粉，用气声说了句：「只是天生就是高级脸，靴靴。」打赏特效当场卡死手机。"
+          ]
+        },
+        {
+          "label": "sub_consult:科技翻车联动",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "tech",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "texts": [
+            "你故意对着手机开十层反向美颜滤镜，人脸识别当场把你识别成了一盏LED灯。弹幕狂欢：「主播已经不是碳基生物了」「建议直接申报非遗」。",
+            "你把去医院修图、办快递刷脸失败的截图做成PPT放出来做「赛博人类学讲座」，底下居然真有几个潮牌买手跑来私信问联名。"
+          ]
+        },
+        {
+          "label": "sub_consult:日常抽象",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你把昨晚遇到的「永动机民间科学家」和「问自己红头发像不像韩信」的客人语录编成赛博念经音频循环播放，在线人数稳稳停在四位数。",
+            "今天你什么整活都没干，就拿手机架着拍淡村路尾那盏一闪一闪的坏路灯，配字「赛博悟道中」。两万人跟着静静盯了半小时。"
+          ]
+        },
         {
           "label": "阿杰 · 直播连线PK",
           "conditions": [
@@ -12322,31 +15632,6 @@ window.STREET_DATA = {
       "slot": "main"
     },
     {
-      "id": "indie_wechat",
-      "district": 1,
-      "enabled": true,
-      "title": null,
-      "hint": null,
-      "flavor": null,
-      "exampleTitle": "加微信（游戏内）",
-      "exampleHint": "名声 +1 · 体力 −3",
-      "exampleFlavor": "备注：互联网认识的人。",
-      "group": "个体成长",
-      "conditions": [],
-      "availability": "legacy",
-      "outcome": "legacy",
-      "result": {
-        "text": "你们互加了游戏内的虚构好友。对方第一句是早安，第二句是早安（群发）。",
-        "e": {
-          "fame": 1,
-          "energy": -3
-        },
-        "indie": 3
-      },
-      "branches": [],
-      "slot": "main"
-    },
-    {
       "id": "indie_account",
       "district": 1,
       "enabled": true,
@@ -12500,9 +15785,897 @@ window.STREET_DATA = {
           "stream_started"
         ]
       },
-      "branches": [],
+      "branches": [
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_prog3",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog4",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_prog2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_prog1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_step2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 30,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": -1
+            },
+            "flags": [
+              "mentor_step3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_step1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 30,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": -1
+            },
+            "flags": [
+              "mentor_step2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 30,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": -1
+            },
+            "flags": [
+              "mentor_step1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_prog3",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog4",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_prog2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_prog1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_step2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 20,
+              "power": 1,
+              "fame": 1,
+              "online": 2,
+              "energy": -9,
+              "mind": 2
+            },
+            "flags": [
+              "fem_step3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_step1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 20,
+              "power": 1,
+              "fame": 1,
+              "online": 2,
+              "energy": -9,
+              "mind": 2
+            },
+            "flags": [
+              "fem_step2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 20,
+              "power": 1,
+              "fame": 1,
+              "online": 2,
+              "energy": -9,
+              "mind": 2
+            },
+            "flags": [
+              "fem_step1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_prog3",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog4",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_prog2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_prog1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_step2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 25,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": 3
+            },
+            "flags": [
+              "sub_step3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_step1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 25,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": 3
+            },
+            "flags": [
+              "sub_step2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 25,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": 3
+            },
+            "flags": [
+              "sub_step1",
+              "stream_started"
+            ]
+          }
+        }
+      ],
       "slot": "main",
       "textPool": [
+        {
+          "label": "mentor_program:日常",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "刚给一个姐妹改完分手后挽回前任的试探话术，手机就收到她发来的喜报和续费转账。你把截图打码，顺手发进了今晚的直播预告里。",
+            "剪辑师问这一期的标题怎么起比较抓人。你说：「就叫『别跟前任讲道理，直接让他花钱买教训』。」"
+          ]
+        },
+        {
+          "label": "mentor_consult:账号冲突后的经验",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:gray_blocked",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "连麦观众问：「男朋友让我把社交号全注销了，我是不是该听他的？」你喝了口水：「姐妹，退路和底牌全交出去的那一刻，你在他那儿就已经不值钱了。」"
+          ]
+        },
+        {
+          "label": "mentor_consult:经历过牛郎店",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "hostSpent",
+              "op": "gte",
+              "value": 500
+            }
+          ],
+          "texts": [
+            "观众问：「为什么花钱的是我，怕失去的还是我？」你刚在手机上划掉牛郎店的排班群，淡淡回了句：「因为你把消费当成了投资，而人家把你当成季度指标。」"
+          ]
+        },
+        {
+          "label": "mentor_consult:日常",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "「他每次惹我生气都只会说多喝热水，但我又舍不得分。」你敲了敲桌子：「舍不得是因为沉没成本高，不是因为他值钱。及时止损，下一位。」",
+            "「姐，他朋友圈从来不发我，是不是性格内向？」你直接笑了：「他对你内向，对刷抖音可一点不内向。少给他找补，先把房租和存款攥自己手里。」",
+            "「他说等明年升职就跟我结婚。」你扫了眼时间：「画饼这种低成本运营话术你也信？听见这种话直接回一句：行，先转两千定金看看诚意。」"
+          ]
+        },
+        {
+          "label": "fem_program:战神或逃脱经历",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:xz_survived",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你顺嘴讲了那晚一脚踹翻歹徒的事。「平时总有人劝女生柔弱一点讨人喜欢。要我真柔弱了，现在连骨灰盒都找不着。」公屏瞬间被礼物刷屏。"
+          ]
+        },
+        {
+          "label": "fem_conflict:高医美弹幕反讽",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "tech",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "chance": 45,
+          "maxUses": 2,
+          "key": "fem_tech_irony",
+          "texts": [
+            "你刚对着镜头说完「花钱买罪受的玻尿酸趁早退卡」，弹幕里忽然飘过一条：「姐，你山根在环形灯下怎么透着一道粉光？」你不动声色把补光灯往后挪了两寸。",
+            "后台突然弹出一条医美机构回访短信：「亲，恢复期记得忌口，下月复诊送小气泡。」你盯着屏幕停了两秒，面不改色地切回直播间继续批斗容貌焦虑。"
+          ]
+        },
+        {
+          "label": "fem_conflict:白昼夜班撕裂",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "day",
+              "op": "gte",
+              "value": 8
+            }
+          ],
+          "chance": 40,
+          "maxUses": 2,
+          "key": "fem_night_irony",
+          "texts": [
+            "刚在直播间喊完「姐妹们少给男人提供情绪价值，不沾男不伺候人」，微信紧接着就弹出一句昨晚男客发来的「妹子今晚几点上班」。你反手把手机扣在桌上，继续练下一组深蹲。",
+            "下播关掉环形灯的那一秒，房间突然安静下来。桌上左半边放着刚录完播客的哑铃和护腕，右半边还摊着今晚夜班要用的小包和高跟鞋。"
+          ]
+        },
+        {
+          "label": "fem_program:日常",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "「有个男的来私信问我『脾气这么差将来怎么嫁人』。我回了他四个字：关我屁事。不沾男不伺候人，每天睡醒自己数钱不香吗。」",
+            "镜头里的你穿着运动背心，肩膀线条利落干脆。评论区全在刷「姐教教斜方肌怎么练」「今天也退掉了一个想PUA我的男的」。"
+          ]
+        },
+        {
+          "label": "fem_consult:自然女无科技加成",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "tech",
+              "op": "lte",
+              "value": 1
+            }
+          ],
+          "texts": [
+            "你对着镜头扯了扯原生短发：「有些男的嘴上喊着要找纯天然，结果连我熬夜黑眼圈都嫌弃。别惯着，花钱买罪受的医美项目趁早退卡，把钱省下来买哑铃和蛋白粉。」弹幕刷满「自然女爽死了」。",
+            "有人在公屏问怎么变美才招人喜欢。「美你个头，」你举起水桶做了十个弯举，「练出一拳能把醉汉打趴的胳膊，比什么玻尿酸都管用。」"
+          ]
+        },
+        {
+          "label": "fem_consult:日常吐槽恶心男客",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "「有个男的给那么点钱，坐下先问我为什么不从良，跟我讲了二十分钟稳定压倒一切。」你翻了个白眼，「他那张嘴要是有他头发丝一半少，这世界都清净了。」",
+            "「最绝的是四个男的一起进门搞团购。我当时就想，这四个人凑一块儿能凑出半个正常人脑子吗？以后遇到这种直接踹出去，少废话。」",
+            "「还有那种三十好几的妈宝男、开口就是世上没有好女人的离异男。说真的，听他们张嘴呼吸我都觉得耗氧，每天多练两组深蹲纯粹是为了心情舒畅。」",
+            "你找红姐借了双护腕套上，在镜头前演示怎么一脚踹倒借酒撒泼的男人。「姐妹们记好，能动手绝不跟他讲道理，跑不过再喊姐妹一起上。」"
+          ]
+        },
+        {
+          "label": "sub_program:日常",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "粉丝现在已经不叫你主播了，一进门全在刷「拜见二代目仙子」。你把电子木鱼搬上桌，敲一下收一句「天啦噜」。",
+            "品牌方寄来一堆奇形怪状的未来风墨镜让你带货。你反手把墨镜戴在红姐的电瓶车后视镜上，链接三秒卖空。"
+          ]
+        },
+        {
+          "label": "sub_consult:小婷仙子联动",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:ting_revealed",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你借来小婷那只传说中的塑料凳摆在镜头正中央，开播第一句先双手合十：「欢迎各位粉丝进入修行现场，今天不努力的难逃一吸惹。」公屏瞬间全是「吸吸仙气」「天啦噜」。",
+            "有人在弹幕问主播怎么永远这么人淡如菊。你面无表情地吸溜完最后一口炒粉，用气声说了句：「只是天生就是高级脸，靴靴。」打赏特效当场卡死手机。"
+          ]
+        },
+        {
+          "label": "sub_consult:科技翻车联动",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "tech",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "texts": [
+            "你故意对着手机开十层反向美颜滤镜，人脸识别当场把你识别成了一盏LED灯。弹幕狂欢：「主播已经不是碳基生物了」「建议直接申报非遗」。",
+            "你把去医院修图、办快递刷脸失败的截图做成PPT放出来做「赛博人类学讲座」，底下居然真有几个潮牌买手跑来私信问联名。"
+          ]
+        },
+        {
+          "label": "sub_consult:日常抽象",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你把昨晚遇到的「永动机民间科学家」和「问自己红头发像不像韩信」的客人语录编成赛博念经音频循环播放，在线人数稳稳停在四位数。",
+            "今天你什么整活都没干，就拿手机架着拍淡村路尾那盏一闪一闪的坏路灯，配字「赛博悟道中」。两万人跟着静静盯了半小时。"
+          ]
+        },
         {
           "label": "阿杰 · 直播连线PK",
           "conditions": [
@@ -12876,6 +17049,21 @@ window.STREET_DATA = {
       "slot": "main",
       "textPool": [
         {
+          "label": "女权人设下偷偷医美",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你戴着鸭舌帽和黑口罩从医美店后门溜进去。前台小姑娘凑过来压低声音：「姐，我天天看你直播骂人劝姐妹别容貌焦虑呢，今天还是老项目？」你含糊哼了一声，签了匿名隐私协议。",
+            "麻药敷在脸上的时候，手机还在后台震个不停——全是粉丝私信问你「自然女到底怎么养出这么紧致的下颌线」。你闭着眼在心里默念：闭嘴，交钱。",
+            "医生拿着针剂笑着夸你：「好多小女生拿着你直播截图来照着填呢。」你盯着天花板没接话，等会儿回去还得接着开麦劝退医美。"
+          ]
+        },
+        {
           "label": "终极返厂",
           "conditions": [
             {
@@ -12943,9 +17131,897 @@ window.STREET_DATA = {
         ],
         "indie": 1
       },
-      "branches": [],
+      "branches": [
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_prog3",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog4",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_prog2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_prog1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_step2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 30,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": -1
+            },
+            "flags": [
+              "mentor_step3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_step1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 30,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": -1
+            },
+            "flags": [
+              "mentor_step2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 30,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": -1
+            },
+            "flags": [
+              "mentor_step1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_prog3",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog4",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_prog2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_prog1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_step2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 20,
+              "power": 1,
+              "fame": 1,
+              "online": 2,
+              "energy": -9,
+              "mind": 2
+            },
+            "flags": [
+              "fem_step3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_step1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 20,
+              "power": 1,
+              "fame": 1,
+              "online": 2,
+              "energy": -9,
+              "mind": 2
+            },
+            "flags": [
+              "fem_step2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 20,
+              "power": 1,
+              "fame": 1,
+              "online": 2,
+              "energy": -9,
+              "mind": 2
+            },
+            "flags": [
+              "fem_step1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_prog3",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog4",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_prog2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_prog1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_step2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 25,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": 3
+            },
+            "flags": [
+              "sub_step3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_step1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 25,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": 3
+            },
+            "flags": [
+              "sub_step2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 25,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": 3
+            },
+            "flags": [
+              "sub_step1",
+              "stream_started"
+            ]
+          }
+        }
+      ],
       "slot": "main",
       "textPool": [
+        {
+          "label": "mentor_program:日常",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "刚给一个姐妹改完分手后挽回前任的试探话术，手机就收到她发来的喜报和续费转账。你把截图打码，顺手发进了今晚的直播预告里。",
+            "剪辑师问这一期的标题怎么起比较抓人。你说：「就叫『别跟前任讲道理，直接让他花钱买教训』。」"
+          ]
+        },
+        {
+          "label": "mentor_consult:账号冲突后的经验",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:gray_blocked",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "连麦观众问：「男朋友让我把社交号全注销了，我是不是该听他的？」你喝了口水：「姐妹，退路和底牌全交出去的那一刻，你在他那儿就已经不值钱了。」"
+          ]
+        },
+        {
+          "label": "mentor_consult:经历过牛郎店",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "hostSpent",
+              "op": "gte",
+              "value": 500
+            }
+          ],
+          "texts": [
+            "观众问：「为什么花钱的是我，怕失去的还是我？」你刚在手机上划掉牛郎店的排班群，淡淡回了句：「因为你把消费当成了投资，而人家把你当成季度指标。」"
+          ]
+        },
+        {
+          "label": "mentor_consult:日常",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "「他每次惹我生气都只会说多喝热水，但我又舍不得分。」你敲了敲桌子：「舍不得是因为沉没成本高，不是因为他值钱。及时止损，下一位。」",
+            "「姐，他朋友圈从来不发我，是不是性格内向？」你直接笑了：「他对你内向，对刷抖音可一点不内向。少给他找补，先把房租和存款攥自己手里。」",
+            "「他说等明年升职就跟我结婚。」你扫了眼时间：「画饼这种低成本运营话术你也信？听见这种话直接回一句：行，先转两千定金看看诚意。」"
+          ]
+        },
+        {
+          "label": "fem_program:战神或逃脱经历",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:xz_survived",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你顺嘴讲了那晚一脚踹翻歹徒的事。「平时总有人劝女生柔弱一点讨人喜欢。要我真柔弱了，现在连骨灰盒都找不着。」公屏瞬间被礼物刷屏。"
+          ]
+        },
+        {
+          "label": "fem_conflict:高医美弹幕反讽",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "tech",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "chance": 45,
+          "maxUses": 2,
+          "key": "fem_tech_irony",
+          "texts": [
+            "你刚对着镜头说完「花钱买罪受的玻尿酸趁早退卡」，弹幕里忽然飘过一条：「姐，你山根在环形灯下怎么透着一道粉光？」你不动声色把补光灯往后挪了两寸。",
+            "后台突然弹出一条医美机构回访短信：「亲，恢复期记得忌口，下月复诊送小气泡。」你盯着屏幕停了两秒，面不改色地切回直播间继续批斗容貌焦虑。"
+          ]
+        },
+        {
+          "label": "fem_conflict:白昼夜班撕裂",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "day",
+              "op": "gte",
+              "value": 8
+            }
+          ],
+          "chance": 40,
+          "maxUses": 2,
+          "key": "fem_night_irony",
+          "texts": [
+            "刚在直播间喊完「姐妹们少给男人提供情绪价值，不沾男不伺候人」，微信紧接着就弹出一句昨晚男客发来的「妹子今晚几点上班」。你反手把手机扣在桌上，继续练下一组深蹲。",
+            "下播关掉环形灯的那一秒，房间突然安静下来。桌上左半边放着刚录完播客的哑铃和护腕，右半边还摊着今晚夜班要用的小包和高跟鞋。"
+          ]
+        },
+        {
+          "label": "fem_program:日常",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "「有个男的来私信问我『脾气这么差将来怎么嫁人』。我回了他四个字：关我屁事。不沾男不伺候人，每天睡醒自己数钱不香吗。」",
+            "镜头里的你穿着运动背心，肩膀线条利落干脆。评论区全在刷「姐教教斜方肌怎么练」「今天也退掉了一个想PUA我的男的」。"
+          ]
+        },
+        {
+          "label": "fem_consult:自然女无科技加成",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "tech",
+              "op": "lte",
+              "value": 1
+            }
+          ],
+          "texts": [
+            "你对着镜头扯了扯原生短发：「有些男的嘴上喊着要找纯天然，结果连我熬夜黑眼圈都嫌弃。别惯着，花钱买罪受的医美项目趁早退卡，把钱省下来买哑铃和蛋白粉。」弹幕刷满「自然女爽死了」。",
+            "有人在公屏问怎么变美才招人喜欢。「美你个头，」你举起水桶做了十个弯举，「练出一拳能把醉汉打趴的胳膊，比什么玻尿酸都管用。」"
+          ]
+        },
+        {
+          "label": "fem_consult:日常吐槽恶心男客",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "「有个男的给那么点钱，坐下先问我为什么不从良，跟我讲了二十分钟稳定压倒一切。」你翻了个白眼，「他那张嘴要是有他头发丝一半少，这世界都清净了。」",
+            "「最绝的是四个男的一起进门搞团购。我当时就想，这四个人凑一块儿能凑出半个正常人脑子吗？以后遇到这种直接踹出去，少废话。」",
+            "「还有那种三十好几的妈宝男、开口就是世上没有好女人的离异男。说真的，听他们张嘴呼吸我都觉得耗氧，每天多练两组深蹲纯粹是为了心情舒畅。」",
+            "你找红姐借了双护腕套上，在镜头前演示怎么一脚踹倒借酒撒泼的男人。「姐妹们记好，能动手绝不跟他讲道理，跑不过再喊姐妹一起上。」"
+          ]
+        },
+        {
+          "label": "sub_program:日常",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "粉丝现在已经不叫你主播了，一进门全在刷「拜见二代目仙子」。你把电子木鱼搬上桌，敲一下收一句「天啦噜」。",
+            "品牌方寄来一堆奇形怪状的未来风墨镜让你带货。你反手把墨镜戴在红姐的电瓶车后视镜上，链接三秒卖空。"
+          ]
+        },
+        {
+          "label": "sub_consult:小婷仙子联动",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:ting_revealed",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你借来小婷那只传说中的塑料凳摆在镜头正中央，开播第一句先双手合十：「欢迎各位粉丝进入修行现场，今天不努力的难逃一吸惹。」公屏瞬间全是「吸吸仙气」「天啦噜」。",
+            "有人在弹幕问主播怎么永远这么人淡如菊。你面无表情地吸溜完最后一口炒粉，用气声说了句：「只是天生就是高级脸，靴靴。」打赏特效当场卡死手机。"
+          ]
+        },
+        {
+          "label": "sub_consult:科技翻车联动",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "tech",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "texts": [
+            "你故意对着手机开十层反向美颜滤镜，人脸识别当场把你识别成了一盏LED灯。弹幕狂欢：「主播已经不是碳基生物了」「建议直接申报非遗」。",
+            "你把去医院修图、办快递刷脸失败的截图做成PPT放出来做「赛博人类学讲座」，底下居然真有几个潮牌买手跑来私信问联名。"
+          ]
+        },
+        {
+          "label": "sub_consult:日常抽象",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你把昨晚遇到的「永动机民间科学家」和「问自己红头发像不像韩信」的客人语录编成赛博念经音频循环播放，在线人数稳稳停在四位数。",
+            "今天你什么整活都没干，就拿手机架着拍淡村路尾那盏一闪一闪的坏路灯，配字「赛博悟道中」。两万人跟着静静盯了半小时。"
+          ]
+        },
         {
           "label": "阿杰 · 直播连线PK",
           "conditions": [
@@ -13121,31 +18197,6 @@ window.STREET_DATA = {
       "slot": "main"
     },
     {
-      "id": "indie_wechat",
-      "district": 2,
-      "enabled": true,
-      "title": null,
-      "hint": null,
-      "flavor": null,
-      "exampleTitle": "加微信（游戏内）",
-      "exampleHint": "名声 +1 · 体力 −3",
-      "exampleFlavor": "备注：互联网认识的人。",
-      "group": "个体成长",
-      "conditions": [],
-      "availability": "legacy",
-      "outcome": "legacy",
-      "result": {
-        "text": "你们互加了游戏内的虚构好友。对方第一句是早安，第二句是早安（群发）。",
-        "e": {
-          "fame": 1,
-          "energy": -3
-        },
-        "indie": 3
-      },
-      "branches": [],
-      "slot": "main"
-    },
-    {
       "id": "indie_account",
       "district": 2,
       "enabled": true,
@@ -13299,9 +18350,897 @@ window.STREET_DATA = {
           "stream_started"
         ]
       },
-      "branches": [],
+      "branches": [
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_prog3",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog4",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_prog2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_prog1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": -2
+            },
+            "flags": [
+              "mentor_prog1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_step2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 30,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": -1
+            },
+            "flags": [
+              "mentor_step3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_step1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 30,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": -1
+            },
+            "flags": [
+              "mentor_step2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 30,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": -1
+            },
+            "flags": [
+              "mentor_step1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_prog3",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog4",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_prog2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_prog1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 45,
+              "power": 2,
+              "fame": 2,
+              "online": 3,
+              "energy": -10,
+              "mind": 2
+            },
+            "flags": [
+              "fem_prog1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_step2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 20,
+              "power": 1,
+              "fame": 1,
+              "online": 2,
+              "energy": -9,
+              "mind": 2
+            },
+            "flags": [
+              "fem_step3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_step1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 20,
+              "power": 1,
+              "fame": 1,
+              "online": 2,
+              "energy": -9,
+              "mind": 2
+            },
+            "flags": [
+              "fem_step2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 20,
+              "power": 1,
+              "fame": 1,
+              "online": 2,
+              "energy": -9,
+              "mind": 2
+            },
+            "flags": [
+              "fem_step1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_prog3",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog4",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_prog2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_prog1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 55,
+              "fame": 2,
+              "online": 3,
+              "energy": -9,
+              "mind": 3
+            },
+            "flags": [
+              "sub_prog1",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_step2",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 25,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": 3
+            },
+            "flags": [
+              "sub_step3",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_step1",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 25,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": 3
+            },
+            "flags": [
+              "sub_step2",
+              "stream_started"
+            ]
+          }
+        },
+        {
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "result": {
+            "text": "",
+            "e": {
+              "cash": 25,
+              "fame": 1,
+              "online": 2,
+              "energy": -8,
+              "mind": 3
+            },
+            "flags": [
+              "sub_step1",
+              "stream_started"
+            ]
+          }
+        }
+      ],
       "slot": "main",
       "textPool": [
+        {
+          "label": "mentor_program:日常",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:mentor_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "刚给一个姐妹改完分手后挽回前任的试探话术，手机就收到她发来的喜报和续费转账。你把截图打码，顺手发进了今晚的直播预告里。",
+            "剪辑师问这一期的标题怎么起比较抓人。你说：「就叫『别跟前任讲道理，直接让他花钱买教训』。」"
+          ]
+        },
+        {
+          "label": "mentor_consult:账号冲突后的经验",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:gray_blocked",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "连麦观众问：「男朋友让我把社交号全注销了，我是不是该听他的？」你喝了口水：「姐妹，退路和底牌全交出去的那一刻，你在他那儿就已经不值钱了。」"
+          ]
+        },
+        {
+          "label": "mentor_consult:经历过牛郎店",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "hostSpent",
+              "op": "gte",
+              "value": 500
+            }
+          ],
+          "texts": [
+            "观众问：「为什么花钱的是我，怕失去的还是我？」你刚在手机上划掉牛郎店的排班群，淡淡回了句：「因为你把消费当成了投资，而人家把你当成季度指标。」"
+          ]
+        },
+        {
+          "label": "mentor_consult:日常",
+          "conditions": [
+            {
+              "field": "flag:mentor_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "「他每次惹我生气都只会说多喝热水，但我又舍不得分。」你敲了敲桌子：「舍不得是因为沉没成本高，不是因为他值钱。及时止损，下一位。」",
+            "「姐，他朋友圈从来不发我，是不是性格内向？」你直接笑了：「他对你内向，对刷抖音可一点不内向。少给他找补，先把房租和存款攥自己手里。」",
+            "「他说等明年升职就跟我结婚。」你扫了眼时间：「画饼这种低成本运营话术你也信？听见这种话直接回一句：行，先转两千定金看看诚意。」"
+          ]
+        },
+        {
+          "label": "fem_program:战神或逃脱经历",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:xz_survived",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你顺嘴讲了那晚一脚踹翻歹徒的事。「平时总有人劝女生柔弱一点讨人喜欢。要我真柔弱了，现在连骨灰盒都找不着。」公屏瞬间被礼物刷屏。"
+          ]
+        },
+        {
+          "label": "fem_conflict:高医美弹幕反讽",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "tech",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "chance": 45,
+          "maxUses": 2,
+          "key": "fem_tech_irony",
+          "texts": [
+            "你刚对着镜头说完「花钱买罪受的玻尿酸趁早退卡」，弹幕里忽然飘过一条：「姐，你山根在环形灯下怎么透着一道粉光？」你不动声色把补光灯往后挪了两寸。",
+            "后台突然弹出一条医美机构回访短信：「亲，恢复期记得忌口，下月复诊送小气泡。」你盯着屏幕停了两秒，面不改色地切回直播间继续批斗容貌焦虑。"
+          ]
+        },
+        {
+          "label": "fem_conflict:白昼夜班撕裂",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "day",
+              "op": "gte",
+              "value": 8
+            }
+          ],
+          "chance": 40,
+          "maxUses": 2,
+          "key": "fem_night_irony",
+          "texts": [
+            "刚在直播间喊完「姐妹们少给男人提供情绪价值，不沾男不伺候人」，微信紧接着就弹出一句昨晚男客发来的「妹子今晚几点上班」。你反手把手机扣在桌上，继续练下一组深蹲。",
+            "下播关掉环形灯的那一秒，房间突然安静下来。桌上左半边放着刚录完播客的哑铃和护腕，右半边还摊着今晚夜班要用的小包和高跟鞋。"
+          ]
+        },
+        {
+          "label": "fem_program:日常",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:fem_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "「有个男的来私信问我『脾气这么差将来怎么嫁人』。我回了他四个字：关我屁事。不沾男不伺候人，每天睡醒自己数钱不香吗。」",
+            "镜头里的你穿着运动背心，肩膀线条利落干脆。评论区全在刷「姐教教斜方肌怎么练」「今天也退掉了一个想PUA我的男的」。"
+          ]
+        },
+        {
+          "label": "fem_consult:自然女无科技加成",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "tech",
+              "op": "lte",
+              "value": 1
+            }
+          ],
+          "texts": [
+            "你对着镜头扯了扯原生短发：「有些男的嘴上喊着要找纯天然，结果连我熬夜黑眼圈都嫌弃。别惯着，花钱买罪受的医美项目趁早退卡，把钱省下来买哑铃和蛋白粉。」弹幕刷满「自然女爽死了」。",
+            "有人在公屏问怎么变美才招人喜欢。「美你个头，」你举起水桶做了十个弯举，「练出一拳能把醉汉打趴的胳膊，比什么玻尿酸都管用。」"
+          ]
+        },
+        {
+          "label": "fem_consult:日常吐槽恶心男客",
+          "conditions": [
+            {
+              "field": "flag:fem_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "「有个男的给那么点钱，坐下先问我为什么不从良，跟我讲了二十分钟稳定压倒一切。」你翻了个白眼，「他那张嘴要是有他头发丝一半少，这世界都清净了。」",
+            "「最绝的是四个男的一起进门搞团购。我当时就想，这四个人凑一块儿能凑出半个正常人脑子吗？以后遇到这种直接踹出去，少废话。」",
+            "「还有那种三十好几的妈宝男、开口就是世上没有好女人的离异男。说真的，听他们张嘴呼吸我都觉得耗氧，每天多练两组深蹲纯粹是为了心情舒畅。」",
+            "你找红姐借了双护腕套上，在镜头前演示怎么一脚踹倒借酒撒泼的男人。「姐妹们记好，能动手绝不跟他讲道理，跑不过再喊姐妹一起上。」"
+          ]
+        },
+        {
+          "label": "sub_program:日常",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:sub_show_done",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "粉丝现在已经不叫你主播了，一进门全在刷「拜见二代目仙子」。你把电子木鱼搬上桌，敲一下收一句「天啦噜」。",
+            "品牌方寄来一堆奇形怪状的未来风墨镜让你带货。你反手把墨镜戴在红姐的电瓶车后视镜上，链接三秒卖空。"
+          ]
+        },
+        {
+          "label": "sub_consult:小婷仙子联动",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "flag:ting_revealed",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你借来小婷那只传说中的塑料凳摆在镜头正中央，开播第一句先双手合十：「欢迎各位粉丝进入修行现场，今天不努力的难逃一吸惹。」公屏瞬间全是「吸吸仙气」「天啦噜」。",
+            "有人在弹幕问主播怎么永远这么人淡如菊。你面无表情地吸溜完最后一口炒粉，用气声说了句：「只是天生就是高级脸，靴靴。」打赏特效当场卡死手机。"
+          ]
+        },
+        {
+          "label": "sub_consult:科技翻车联动",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "field": "tech",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "texts": [
+            "你故意对着手机开十层反向美颜滤镜，人脸识别当场把你识别成了一盏LED灯。弹幕狂欢：「主播已经不是碳基生物了」「建议直接申报非遗」。",
+            "你把去医院修图、办快递刷脸失败的截图做成PPT放出来做「赛博人类学讲座」，底下居然真有几个潮牌买手跑来私信问联名。"
+          ]
+        },
+        {
+          "label": "sub_consult:日常抽象",
+          "conditions": [
+            {
+              "field": "flag:sub_open",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你把昨晚遇到的「永动机民间科学家」和「问自己红头发像不像韩信」的客人语录编成赛博念经音频循环播放，在线人数稳稳停在四位数。",
+            "今天你什么整活都没干，就拿手机架着拍淡村路尾那盏一闪一闪的坏路灯，配字「赛博悟道中」。两万人跟着静静盯了半小时。"
+          ]
+        },
         {
           "label": "阿杰 · 直播连线PK",
           "conditions": [
@@ -15167,7 +21106,7 @@ window.STREET_DATA = {
           "value": 1
         },
         {
-          "field": "seen:live_milestone15",
+          "field": "seen:live_route_fork",
           "op": "eq",
           "value": true
         },
@@ -15221,140 +21160,6 @@ window.STREET_DATA = {
       "branches": []
     },
     {
-      "id": "mentor_consult",
-      "title": "开播连麦：算清沉没成本",
-      "hint": "+¥65 · 名声 +2 · 网络人气 +2 · 体力 −8",
-      "flavor": "不讲空话，专治各种恋爱上头。",
-      "group": "个体成长",
-      "slot": "main",
-      "enabled": true,
-      "showConditions": [
-        {
-          "field": "liveAccountActive",
-          "op": "eq",
-          "value": 1
-        },
-        {
-          "field": "flag:mentor_open",
-          "op": "eq",
-          "value": true
-        }
-      ],
-      "conditions": [
-        {
-          "field": "energy",
-          "op": "gte",
-          "value": 8
-        }
-      ],
-      "availability": "custom",
-      "outcome": "custom",
-      "result": {
-        "text": "「他每次惹我生气都只会说多喝热水，但我又舍不得分。」你敲了敲桌子：「舍不得是因为沉没成本高，不是因为他值钱。及时止损，下一位。」",
-        "e": {
-          "cash": 65,
-          "fame": 2,
-          "online": 2,
-          "energy": -8,
-          "mind": -2
-        }
-      },
-      "branches": [],
-      "textPool": [
-        {
-          "label": "账号冲突后的经验",
-          "conditions": [
-            {
-              "field": "flag:gray_blocked",
-              "op": "eq",
-              "value": true
-            }
-          ],
-          "texts": [
-            "连麦观众问：「男朋友让我把社交号全注销了，我是不是该听他的？」你喝了口水：「姐妹，退路和底牌全交出去的那一刻，你在他那儿就已经不值钱了。」"
-          ]
-        },
-        {
-          "label": "经历过牛郎店",
-          "conditions": [
-            {
-              "field": "hostSpent",
-              "op": "gte",
-              "value": 500
-            }
-          ],
-          "texts": [
-            "观众问：「为什么花钱的是我，怕失去的还是我？」你刚在手机上划掉牛郎店的排班群，淡淡回了句：「因为你把消费当成了投资，而人家把你当成季度指标。」"
-          ]
-        },
-        {
-          "label": "日常",
-          "conditions": [],
-          "texts": [
-            "「他每次惹我生气都只会说多喝热水，但我又舍不得分。」你敲了敲桌子：「舍不得是因为沉没成本高，不是因为他值钱。及时止损，下一位。」",
-            "「姐，他朋友圈从来不发我，是不是性格内向？」你直接笑了：「他对你内向，对刷抖音可一点不内向。少给他找补，先把房租和存款攥自己手里。」",
-            "「他说等明年升职就跟我结婚。」你扫了眼时间：「画饼这种低成本运营话术你也信？听见这种话直接回一句：行，先转两千定金看看诚意。」"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "mentor_program",
-      "title": "带情感陪跑实战营",
-      "hint": "+¥100 · 名声 +3 · 网络人气 +3 · 体力 −10",
-      "flavor": "一对一指导聊天截图，按天收费。",
-      "group": "个体成长",
-      "slot": "main",
-      "enabled": true,
-      "showConditions": [
-        {
-          "field": "liveAccountActive",
-          "op": "eq",
-          "value": 1
-        },
-        {
-          "field": "flag:mentor_open",
-          "op": "eq",
-          "value": true
-        },
-        {
-          "field": "flag:mentor_show_done",
-          "op": "eq",
-          "value": true
-        }
-      ],
-      "conditions": [
-        {
-          "field": "energy",
-          "op": "gte",
-          "value": 10
-        }
-      ],
-      "availability": "custom",
-      "outcome": "custom",
-      "result": {
-        "text": "学员把前任的冷暴力截图发到群里。你圈出其中两句：「别回他小作文，晾他三天，按我发的话术直接要补偿。」群里瞬间刷了一排「收到，师父」。",
-        "e": {
-          "cash": 100,
-          "fame": 3,
-          "online": 3,
-          "energy": -10,
-          "mind": -3
-        }
-      },
-      "branches": [],
-      "textPool": [
-        {
-          "label": "日常",
-          "conditions": [],
-          "texts": [
-            "刚给一个姐妹改完分手后挽回前任的试探话术，手机就收到她发来的喜报和续费转账。你把截图打码，顺手发进了今晚的直播预告里。",
-            "剪辑师问这一期的标题怎么起比较抓人。你说：「就叫『别跟前任讲道理，直接让他花钱买教训』。」"
-          ]
-        }
-      ]
-    },
-    {
       "id": "fem_start",
       "title": "试播纯素颜吐槽局",
       "hint": "战力 +1 · 名声 +1 · 网络人气 +2 · 体力 −5",
@@ -15369,7 +21174,7 @@ window.STREET_DATA = {
           "value": 1
         },
         {
-          "field": "seen:live_milestone15",
+          "field": "seen:live_route_fork",
           "op": "eq",
           "value": true
         },
@@ -15424,144 +21229,6 @@ window.STREET_DATA = {
       "branches": []
     },
     {
-      "id": "fem_consult",
-      "title": "开播吐槽：防身与避雷男客",
-      "hint": "+¥45 · 战力 +2 · 名声 +2 · 网络人气 +2 · 体力 −9",
-      "flavor": "顺便带自然女姐妹练练上肢力量。",
-      "group": "个体成长",
-      "slot": "main",
-      "enabled": true,
-      "showConditions": [
-        {
-          "field": "liveAccountActive",
-          "op": "eq",
-          "value": 1
-        },
-        {
-          "field": "flag:fem_open",
-          "op": "eq",
-          "value": true
-        }
-      ],
-      "conditions": [
-        {
-          "field": "energy",
-          "op": "gte",
-          "value": 9
-        }
-      ],
-      "availability": "custom",
-      "outcome": "custom",
-      "result": {
-        "text": "「有个男的给那么点钱，坐下先问我为什么不从良，跟我讲了二十分钟稳定压倒一切。」你翻了个白眼，「他那张嘴要是有他头发丝一半少，这世界都清净了。」",
-        "e": {
-          "cash": 45,
-          "power": 2,
-          "fame": 2,
-          "online": 2,
-          "energy": -9,
-          "mind": 3
-        }
-      },
-      "branches": [],
-      "textPool": [
-        {
-          "label": "自然女无科技加成",
-          "conditions": [
-            {
-              "field": "tech",
-              "op": "lte",
-              "value": 1
-            }
-          ],
-          "texts": [
-            "你对着镜头扯了扯原生短发：「有些男的嘴上喊着要找纯天然，结果连我熬夜黑眼圈都嫌弃。别惯着，花钱买罪受的医美项目趁早退卡，把钱省下来买哑铃和蛋白粉。」弹幕刷满「自然女爽死了」。",
-            "有人在公屏问怎么变美才招人喜欢。「美你个头，」你举起水桶做了十个弯举，「练出一拳能把醉汉打趴的胳膊，比什么玻尿酸都管用。」"
-          ]
-        },
-        {
-          "label": "日常吐槽恶心男客",
-          "conditions": [],
-          "texts": [
-            "「有个男的给那么点钱，坐下先问我为什么不从良，跟我讲了二十分钟稳定压倒一切。」你翻了个白眼，「他那张嘴要是有他头发丝一半少，这世界都清净了。」",
-            "「最绝的是四个男的一起进门搞团购。我当时就想，这四个人凑一块儿能凑出半个正常人脑子吗？以后遇到这种直接踹出去，少废话。」",
-            "「还有那种三十好几的妈宝男、开口就是世上没有好女人的离异男。说真的，听他们张嘴呼吸我都觉得耗氧，每天多练两组深蹲纯粹是为了心情舒畅。」",
-            "你找红姐借了双护腕套上，在镜头前演示怎么一脚踹倒借酒撒泼的男人。「姐妹们记好，能动手绝不跟他讲道理，跑不过再喊姐妹一起上。」"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "fem_program",
-      "title": "自然女防身吐槽专场",
-      "hint": "+¥75 · 战力 +2 · 名声 +3 · 网络人气 +3 · 体力 −10",
-      "flavor": "不迎合审美，不留口德，练到就是赚到。",
-      "group": "个体成长",
-      "slot": "main",
-      "enabled": true,
-      "showConditions": [
-        {
-          "field": "liveAccountActive",
-          "op": "eq",
-          "value": 1
-        },
-        {
-          "field": "flag:fem_open",
-          "op": "eq",
-          "value": true
-        },
-        {
-          "field": "flag:fem_show_done",
-          "op": "eq",
-          "value": true
-        }
-      ],
-      "conditions": [
-        {
-          "field": "energy",
-          "op": "gte",
-          "value": 10
-        }
-      ],
-      "availability": "custom",
-      "outcome": "custom",
-      "result": {
-        "text": "「有个男的来私信问我『脾气这么差将来怎么嫁人』。我回了他四个字：关我屁事。不沾男不伺候人，每天睡醒自己数钱不香吗。」",
-        "e": {
-          "cash": 75,
-          "power": 2,
-          "fame": 3,
-          "online": 3,
-          "energy": -10,
-          "mind": 3
-        }
-      },
-      "branches": [],
-      "textPool": [
-        {
-          "label": "战神或逃脱经历",
-          "conditions": [
-            {
-              "field": "flag:xz_survived",
-              "op": "eq",
-              "value": true
-            }
-          ],
-          "texts": [
-            "你顺嘴讲了那晚一脚踹翻歹徒的事。「平时总有人劝女生柔弱一点讨人喜欢。要我真柔弱了，现在连骨灰盒都找不着。」公屏瞬间被礼物刷屏。"
-          ]
-        },
-        {
-          "label": "日常",
-          "conditions": [],
-          "texts": [
-            "「有个男的来私信问我『脾气这么差将来怎么嫁人』。我回了他四个字：关我屁事。不沾男不伺候人，每天睡醒自己数钱不香吗。」",
-            "镜头里的你穿着运动背心，肩膀线条利落干脆。评论区全在刷「姐教教斜方肌怎么练」「今天也退掉了一个想PUA我的男的」。"
-          ]
-        }
-      ]
-    },
-    {
       "id": "sub_start",
       "title": "试播城中村抽象整活",
       "hint": "名声 +1 · 网络人气 +2 · 体力 −5",
@@ -15576,7 +21243,7 @@ window.STREET_DATA = {
           "value": 1
         },
         {
-          "field": "seen:live_milestone15",
+          "field": "seen:live_route_fork",
           "op": "eq",
           "value": true
         },
@@ -15628,141 +21295,6 @@ window.STREET_DATA = {
         ]
       },
       "branches": []
-    },
-    {
-      "id": "sub_consult",
-      "title": "做一期抽象赛博整活",
-      "hint": "+¥55 · 名声 +2 · 网络人气 +3 · 体力 −8",
-      "flavor": "滤镜套娃、淋语二创、塑料凳装置艺术。",
-      "group": "个体成长",
-      "slot": "main",
-      "enabled": true,
-      "showConditions": [
-        {
-          "field": "liveAccountActive",
-          "op": "eq",
-          "value": 1
-        },
-        {
-          "field": "flag:sub_open",
-          "op": "eq",
-          "value": true
-        }
-      ],
-      "conditions": [
-        {
-          "field": "energy",
-          "op": "gte",
-          "value": 8
-        }
-      ],
-      "availability": "custom",
-      "outcome": "custom",
-      "result": {
-        "text": "今天你什么整活都没干，就拿手机架着拍淡村路尾那盏一闪一闪的坏路灯，配字「赛博悟道中」。两万人跟着静静盯了半小时。",
-        "e": {
-          "cash": 55,
-          "fame": 2,
-          "online": 3,
-          "energy": -8,
-          "mind": 3
-        }
-      },
-      "branches": [],
-      "textPool": [
-        {
-          "label": "小婷仙子联动",
-          "conditions": [
-            {
-              "field": "flag:ting_revealed",
-              "op": "eq",
-              "value": true
-            }
-          ],
-          "texts": [
-            "你借来小婷那只传说中的塑料凳摆在镜头正中央，开播第一句先双手合十：「欢迎各位粉丝进入修行现场，今天不努力的难逃一吸惹。」公屏瞬间全是「吸吸仙气」「天啦噜」。",
-            "有人在弹幕问主播怎么永远这么人淡如菊。你面无表情地吸溜完最后一口炒粉，用气声说了句：「只是天生就是高级脸，靴靴。」打赏特效当场卡死手机。"
-          ]
-        },
-        {
-          "label": "科技翻车联动",
-          "conditions": [
-            {
-              "field": "tech",
-              "op": "gte",
-              "value": 3
-            }
-          ],
-          "texts": [
-            "你故意对着手机开十层反向美颜滤镜，人脸识别当场把你识别成了一盏LED灯。弹幕狂欢：「主播已经不是碳基生物了」「建议直接申报非遗」。",
-            "你把去医院修图、办快递刷脸失败的截图做成PPT放出来做「赛博人类学讲座」，底下居然真有几个潮牌买手跑来私信问联名。"
-          ]
-        },
-        {
-          "label": "日常抽象",
-          "conditions": [],
-          "texts": [
-            "你把昨晚遇到的「永动机民间科学家」和「问自己红头发像不像韩信」的客人语录编成赛博念经音频循环播放，在线人数稳稳停在四位数。",
-            "今天你什么整活都没干，就拿手机架着拍淡村路尾那盏一闪一闪的坏路灯，配字「赛博悟道中」。两万人跟着静静盯了半小时。"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "sub_program",
-      "title": "开坛布道：赛博仙学直播",
-      "hint": "+¥85 · 名声 +3 · 网络人气 +4 · 体力 −9",
-      "flavor": "万物皆可抽象，坐稳塑料凳就能起飞。",
-      "group": "个体成长",
-      "slot": "main",
-      "enabled": true,
-      "showConditions": [
-        {
-          "field": "liveAccountActive",
-          "op": "eq",
-          "value": 1
-        },
-        {
-          "field": "flag:sub_open",
-          "op": "eq",
-          "value": true
-        },
-        {
-          "field": "flag:sub_show_done",
-          "op": "eq",
-          "value": true
-        }
-      ],
-      "conditions": [
-        {
-          "field": "energy",
-          "op": "gte",
-          "value": 9
-        }
-      ],
-      "availability": "custom",
-      "outcome": "custom",
-      "result": {
-        "text": "粉丝现在已经不叫你主播了，一进门全在刷「拜见二代目仙子」。你把电子木鱼搬上桌，敲一下收一句「天啦噜」。",
-        "e": {
-          "cash": 85,
-          "fame": 3,
-          "online": 4,
-          "energy": -9,
-          "mind": 4
-        }
-      },
-      "branches": [],
-      "textPool": [
-        {
-          "label": "日常",
-          "conditions": [],
-          "texts": [
-            "粉丝现在已经不叫你主播了，一进门全在刷「拜见二代目仙子」。你把电子木鱼搬上桌，敲一下收一句「天啦噜」。",
-            "品牌方寄来一堆奇形怪状的未来风墨镜让你带货。你反手把墨镜戴在红姐的电瓶车后视镜上，链接三秒卖空。"
-          ]
-        }
-      ]
     }
   ],
   "npcs": [
@@ -15982,7 +21514,7 @@ window.STREET_DATA = {
       "id": "fan_sponsor",
       "name": "榜一大哥 · 主播暂时不播了",
       "desc": "你关掉直播间，结束了这段夜班生涯。\n你相信他这次是认真的，也相信自己能摆平他家那摊事。只是关播前，后台冒出一条留言，对方自称是上一个被他玩完抛弃的主播。\n现在你只能祈祷自己不会是下一个。",
-      "hint": "直播间遇见爱",
+      "hint": "直播间遇见榜一大哥后保持联系，解决家庭售后风波并再次约会确认心意（第20天起、好感10、网络人气≥30）。",
       "enabled": true,
       "trigger": "linked",
       "conditions": [],
@@ -16120,7 +21652,7 @@ window.STREET_DATA = {
       "enabled": true,
       "trigger": "linked",
       "conditions": [],
-      "hint": "第24天起，在万o广场累计牛郎店消费满1000元，完成小满的香槟塔剧情至少2天后，存款≥888；自费开塔并庆祝。",
+      "hint": "第23天起，在万o广场累计牛郎店消费满1000元，完成小满的香槟塔剧情至少2天后，存款≥888；自费开塔并庆祝。",
       "kind": "ending",
       "rarity": "R"
     },
@@ -16332,7 +21864,7 @@ window.STREET_DATA = {
       "id": "mentor",
       "name": "大女主商学院",
       "desc": "你的「挽回前任付费陪跑营」一期接一期地开，微信置顶里全是来学怎么向上社交、怎么向男人拿结果的学员。\n偶尔还有当年的老客人刷到你的直播间，在弹幕里发一句「好久不见」，你眼皮都没抬，顺手踢出直播间：「别影响我讲大女主心态。」",
-      "hint": "普通直播转向情感算账连麦，积累学员与网络人气，开班变现。",
+      "hint": "从普通直播转向情感算账连麦，完成专场与中盘风波（第20天起），名声≥55、网络人气≥55，开班变现。",
       "enabled": true,
       "trigger": "linked",
       "conditions": [],
@@ -16375,7 +21907,7 @@ window.STREET_DATA = {
       "id": "fem",
       "name": "不讨喜的大女人",
       "desc": "你彻底戒掉了男凝镜头和虚假微笑。白天的女子防身馆里回响着沙袋撞击声和女生的笑骂声，晚上的独立播客专门用来把烂男人挂上耻辱柱。\n偶尔有人在街上认出你，说你本人看起来不好惹极了。你点点头：「那就对了。」",
-      "hint": "普通直播转向纯素颜防身吐槽路线，保持高战力与网络人气。",
+      "hint": "从普通直播转向自然女防身吐槽路线，扛过品牌撤单风波（第20天起），战力≥20、名声≥55、网络人气≥55。",
       "enabled": true,
       "trigger": "linked",
       "conditions": [],
@@ -16386,12 +21918,43 @@ window.STREET_DATA = {
       "id": "sub",
       "name": "飞升成圣",
       "desc": "从那晚之后，淡村路尾的路灯彻底成了赛博朝圣地。有人说看见你和小婷一前一后踩着塑料凳飞过了立交桥，只留下一句随风飘散的「不努力难逃一吸惹」。\n后来全网流传起一条新玄学：夜班前拜一拜你的鬼畜切片，今晚客卡保底出 SR。",
-      "hint": "普通直播转向城中村抽象整活路线，与小婷一同修炼飞升。",
+      "hint": "从普通直播转向城中村抽象整活，完成地下策展与打假风波（第20天起），名声≥55、网络人气≥55，飞升成圣。",
       "enabled": true,
       "trigger": "linked",
       "conditions": [],
       "kind": "ending",
       "rarity": "SR"
+    },
+    {
+      "id": "fem_natural_hero",
+      "name": "原厂战神",
+      "desc": "从始至终没动过深度医美，全靠练战力和毒舌脱口秀硬刚完女权博主主线。镜子里每一寸肌肉都是自己练出来的。",
+      "enabled": true,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "flag:fem_open",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "seen:fem_final",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "tech",
+          "op": "lte",
+          "value": 1
+        },
+        {
+          "field": "power",
+          "op": "gte",
+          "value": 20
+        }
+      ],
+      "hint": "开启女权博主路线并走到终局约谈，全程保持科技值 ≤ 1 且战力 ≥ 20。",
+      "kind": "achievement"
     }
   ],
   "ambient": [

@@ -134,14 +134,14 @@
     const tower=`<svg class="ns-champ-tower" viewBox="0 0 240 182" aria-hidden="true">${cups.join('')}</svg>`;
     const confetti=smash?'':`<div class="ns-champ-confetti" aria-hidden="true">${Array.from({length:22},(_,i)=>{const angle=i*Math.PI*2/22,dist=110+i%5*25;return `<i style="--cx:${Math.round(Math.cos(angle)*dist)}px;--cy:${Math.round(Math.sin(angle)*dist+46)}px;--cr:${i*77}deg"></i>`}).join('')}</div>`;
     const heading=smash?'公主今天不营业':'CHAMPAGNE!';
-    return milestoneStage(smash?'smash':'champagne',smash?'香槟仪式中断':'香槟 Call',`${confetti}<div class="ns-ms-kicker">NIGHT SHIFT / CHAMPAGNE NIGHT</div>${tower}<div class="ns-champ-count">${smash?'咔——！':'3 · 2 · 1'}</div><div class="ns-champ-call">${heading}</div><div class="ns-champ-copy">${smash?'我的塔，我做主。':'今夜，你是全场的公主。'}</div>`,smash?1750:2600,smash?'#efb4d5':'#ffdc92');
+    return milestoneStage(smash?'smash':'champagne',smash?'香槟仪式中断':'香槟 Call',`${confetti}<div class="ns-ms-kicker">NIGHT SHIFT / CHAMPAGNE NIGHT</div>${tower}<div class="ns-champ-count">${smash?'咔——！':'3 · 2 · 1'}</div><div class="ns-champ-call">${heading}</div><div class="ns-champ-copy">${smash?'我的塔，我做主。':'今夜，你是全场的公主。'}</div>`,smash?1750:2600,smash?'#e8629c':'#f5c451');
   }
   function promotionReveal(tier,from){
     debug.promotions++;
     const jobs=Object.values(JOBS).filter(j=>j.tier===tier).map(j=>j.name);
     const route=DIST.map((d,i)=>`<div class="${i===tier?'now':i<tier?'done':'locked'}"><i></i><b>${esc(d)}</b></div>`).join('');
     const skyline=`<svg class="ns-ms-skyline" viewBox="0 0 360 104" aria-hidden="true"><path d="M0 98V69h21V45h18v18h14V33h22v36h22V18h29v24h18V9h21v13h20V0h25v31h19v15h18V22h29v34h21V39h18v25h21v34Z" fill="currentColor" opacity=".16"/><path d="M0 100h360M0 98V80h26V52h19v27h16V66h24V32h30v36h26V46h22V16h26v29h16V31h35v38h20V52h27v21h27V91h46" fill="none" stroke="currentColor" stroke-width="1.3"/><g stroke="currentColor" stroke-width="2" opacity=".48"><path d="M94 42v3m9-3v3m-9 7v3m9-3v3m67-29v5m10-5v5m-10 9v5m10-5v5m45-3v5m10-5v5m-10 8v5m10-5v5m39-3v4m10-4v4"/></g></svg>`;
-    return milestoneStage('promotion','晋升成功：'+DIST[tier],`${skyline}<div class="ns-ms-kicker">NIGHT SHIFT / DISTRICT ${String(tier+1).padStart(2,'0')}</div><div class="ns-ms-pill">${badge('queen')} 晋升成功</div><div class="ns-ms-heading">${esc(DIST[tier])}</div><div class="ns-ms-sub">新地盘已解锁</div><div class="ns-ms-route" style="--old-progress:${Math.max(0,from)*50}%;--new-progress:${tier*50}%"><div class="ns-ms-track"><i></i></div>${route}</div><div class="ns-ms-unlocks"><span>新场所 · 新人物 · 新剧情</span><small>${esc(tier===1?'上午 / 下午行动解锁':jobs.length?'新门店邀约待解锁':'全新街区，今晚开始')}</small></div>`,2050,tier===2?'#f2c980':'#d6a6ff');
+    return milestoneStage('promotion','晋升成功：'+DIST[tier],`${skyline}<div class="ns-ms-kicker">NIGHT SHIFT / DISTRICT ${String(tier+1).padStart(2,'0')}</div><div class="ns-ms-pill">${badge('queen')} 晋升成功</div><div class="ns-ms-heading">${esc(DIST[tier])}</div><div class="ns-ms-sub">新地盘已解锁</div><div class="ns-ms-route" style="--old-progress:${Math.max(0,from)*50}%;--new-progress:${tier*50}%"><div class="ns-ms-track"><i></i></div>${route}</div><div class="ns-ms-unlocks"><span>新场所 · 新人物 · 新剧情</span><small>${esc(tier===1?'上午 / 下午行动解锁':jobs.length?'新门店邀约待解锁':'全新街区，今晚开始')}</small></div>`,2050,tier===2?'#8c7aff':'#d95cff');
   }
   const quietEndings=new Set(['missing','insolvent','burnout','debt']);
   function endingReveal(e,day,amount){
@@ -151,13 +151,13 @@
     const lead=secret?'机密档案 / 身份揭晓':quiet?'这一段夜班人生结束了':'人生结局已达成';
     const duration=secret||tier==='SSR'&&!quiet?2550:quiet?1900:tier==='SR'?2200:1750;
     const stamp=secret?'<div class="ns-ms-stamp">IDENTITY<br>REVEALED</div>':'';
-    milestoneStage(mode,'人生结局：'+e.name,`<div class="ns-ms-kicker">NIGHT SHIFT / DAY ${String(day).padStart(2,'0')}</div>${secret?'<div class="ns-ms-dossier"><span>FILE NO. J</span><span>CONFIDENTIAL</span><i></i></div>':''}<div class="ns-ms-sub">${lead}</div><div class="ns-ms-tier">${esc(tier)}</div><div class="ns-ms-heading ns-ms-ending-name">${esc(e.name)}</div>${stamp}<div class="ns-ms-final"><span>最终存款</span><b>${esc(money(amount))}</b></div>`,duration,quiet?'#b9aab9':secret?'#b2e0c9':endingRarityColors[tier]);
+    milestoneStage(mode,'人生结局：'+e.name,`<div class="ns-ms-kicker">NIGHT SHIFT / DAY ${String(day).padStart(2,'0')}</div>${secret?'<div class="ns-ms-dossier"><span>FILE NO. J</span><span>CONFIDENTIAL</span><i></i></div>':''}<div class="ns-ms-sub">${lead}</div><div class="ns-ms-tier">${esc(tier)}</div><div class="ns-ms-heading ns-ms-ending-name">${esc(e.name)}</div>${stamp}<div class="ns-ms-final"><span>最终存款</span><b>${esc(money(amount))}</b></div>`,duration,quiet?'#e0526c':secret?'#4ade9e':endingRarityColors[tier]);
     return quiet?'endingQuiet':secret||tier==='SSR'?'endingSecret':tier==='SR'?'endingRare':'ending';
   }
   function payMotion(root,amount,record){
     if(!root)return;const val=$('.ns-pay-amount',root);number(val,0,amount,signedMoney,record?690:480);
     if(reduced())return;appear(root,220);
-    if(amount>0){anim(val,[{transform:'scale(.92)',opacity:.5},{transform:'scale(1.075)',opacity:1,offset:.65},{transform:'scale(1)',opacity:1}],record?780:540);const strip=$('.ns-pay-stamp',root);anim(strip,[{opacity:0,transform:'scale(1.3) rotate(-9deg)'},{opacity:1,transform:'scale(1) rotate(-4deg)'}],260,400);if(record){debug.payRecords++;anim(root,[{boxShadow:'0 0 0 0 #ffd68d00'},{boxShadow:'0 0 22px 2px #ffd68d55',offset:.35},{boxShadow:'0 0 0 0 #ffd68d00'}],850,100);}}
+    if(amount>0){anim(val,[{transform:'scale(.92)',opacity:.5},{transform:'scale(1.075)',opacity:1,offset:.65},{transform:'scale(1)',opacity:1}],record?780:540);const strip=$('.ns-pay-stamp',root);anim(strip,[{opacity:0,transform:'scale(1.3) rotate(-9deg)'},{opacity:1,transform:'scale(1) rotate(-4deg)'}],260,400);if(record){debug.payRecords++;anim(root,[{boxShadow:'0 0 0 0 #f5c45100'},{boxShadow:'0 0 18px 2px #f5c45155',offset:.35},{boxShadow:'0 0 0 0 #f5c45100'}],850,100);}}
   }
   function view(){
     if(!state)return 'home';
@@ -167,7 +167,7 @@
   }
   function snap(){
     const s=state,v=view();if(!s)return {v,root:app.firstElementChild,dialog:modal.firstElementChild};
-    return {v,root:app.firstElementChild,dialog:modal.firstElementChild,day:s.day,phase:s.phase,event:s.event,district:s.district,cash:s.cash,energy:s.energy,mind:s.mind,online:s.online,crisis:s.energy<20||s.mind<30||s.cash<0,card:s.pending?.income?.card||s.result?.income?.card,ending:s.ending,achievements:[...(s.achievements||[])],archiveAchievements:achievementArchive(),titles:Object.fromEntries(['charm','power','fame','tech'].map(k=>[k,growthState(s,k).index])),actionCount:s.dayActions?.length||0,lastAction:s.dayActions?.at(-1)?.id,seen:s.seen?.length||0};
+    return {v,root:app.firstElementChild,dialog:modal.firstElementChild,day:s.day,phase:s.phase,event:s.event,district:s.district,cash:s.cash,energy:s.energy,mind:s.mind,online:s.online,crisis:s.energy<20||s.mind<30||s.cash<0,card:s.pending?.income?.card||s.result?.income?.card,ending:s.ending,achievements:[...(s.achievements||[])],archiveAchievements:achievementArchive(),titles:Object.fromEntries(['charm','power','fame','tech'].map(k=>[k,growthState(s,k).index])),statVals:Object.fromEntries(['charm','power','fame','tech'].map(k=>[k,Number(s[k])||0])),statPcts:Object.fromEntries(['charm','power','fame','tech'].map(k=>{const t=growthState(s,k),v=Number(s[k])||0;return [k,t.next?Math.max(0,Math.min(100,Math.round((v-t.current[0])/Math.max(1,t.next[0]-t.current[0])*100))):100];})),actionCount:s.dayActions?.length||0,lastAction:s.dayActions?.at(-1)?.id,seen:s.seen?.length||0};
   }
   // Authors may override the visual tone of an event; the setting never affects engine results.
   const dangerEvents=new Set(['street_bag','street_harass','hairpull','xz_trap','event_mx7kn3g2','fan_daughter','anon_leak','anon_stalker','burnout','broke','raid','scan','live_face_crash']);
@@ -224,6 +224,12 @@
       if(before[k]===after[k])return;
       const el=$$('.vital',app)[i];if(el){number($('.vitalhead b',el),before[k],after[k],String,250);let fill=$('.meter > i',el);if(after[k]>0&&before[k]>=0)anim(fill,[{transform:`scaleX(${before[k]/after[k]})`},{transform:'scaleX(1)'}],260);}
       const val=$$('.shift-vitals > div b',app)[i+1];number(val,before[k],after[k],String,250);
+    });
+    ['charm','power','fame','tech'].forEach(k=>{
+      if(!before.statVals||!after.statVals||before.statVals[k]===after.statVals[k])return;
+      const bar=$(`.growth-status[data-stat="${k}"] .growth-bar > i`,app);
+      const bp=before.statPcts?.[k]||0, ap=after.statPcts?.[k]||0;
+      if(bar&&ap>0){const ratio=after.titles?.[k]>before.titles?.[k]?0.08:Math.max(0.05,Math.min(1.6,bp/ap));anim(bar,[{transform:`scaleX(${ratio})`,opacity:.65},{transform:'scaleX(1)',opacity:1}],320);}
     });
   }
   function settingsHTML(){return `<section class="ns-av-settings"><div class="ns-setting-row"><div><b>游戏音效</b><small>仅短促提示音，无背景音乐</small></div><button class="ns-toggle" data-act="av-sound" role="switch" aria-checked="${prefs.sound}">${prefs.sound?'开启':'关闭'}</button></div><div class="ns-setting-row"><div><b>动效演出</b><small>全屏揭晓、晋升及结局可跳过，关闭后即时显示</small></div><button class="ns-toggle" data-act="av-motion" role="switch" aria-checked="${prefs.motion}">${prefs.motion?'开启':'关闭'}</button></div><label class="ns-volume">音量 <input aria-label="游戏音量" type="range" min="0" max="100" value="${Math.round(prefs.volume*100)}" data-av-volume><span>${Math.round(prefs.volume*100)}%</span></label><button class="secondary ns-demo-btn" data-act="av-demo">演出与音效试播 ›</button></section>`;}
