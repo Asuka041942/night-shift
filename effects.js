@@ -109,7 +109,7 @@
     toast.innerHTML=sorted.slice(0,4).map(x=>`<div class="ns-feedback-row${x.first?' ns-award-row':''}"><span class="ns-feedback-symbol${x.id?' ns-medal':''}">${x.id?badge(x.id):(x.icon||'✦')}</span><div><small>${esc(x.label)}</small><strong>${esc(x.title)}</strong>${x.first?'<em>已收录至成就图鉴</em>':''}</div></div>`).join('')+(sorted.length>4?`<small class="ns-more-awards">另有 ${sorted.length-4} 项更新，详见图鉴或状态</small>`:'');
     document.body.appendChild(toast);
     if(!reduced()&&first){anim(toast,[{opacity:0,transform:'translateY(-25px) scale(.88)'},{opacity:1,transform:'translateY(2px) scale(1.035)',offset:.58},{opacity:1,transform:'translateY(0) scale(1)'}],480);$$('.ns-medal',toast).forEach((el,i)=>anim(el,[{opacity:0,transform:'rotate(-28deg) scale(.45)'},{opacity:1,transform:'rotate(6deg) scale(1.12)',offset:.65},{opacity:1,transform:'rotate(0) scale(1)'}],520,i*70));}
-    else appear(toast,240);
+    else if(!reduced())anim(toast,[{opacity:0,transform:'translateY(-14px)'},{opacity:1,transform:'translateY(0)'}],240);
     toastTimer=setTimeout(()=>{toast?.remove();toast=null},first?3200:2100);
   }
   // One full-screen stage at a time; no state changes. Reuse the skip/focus lifecycle.
