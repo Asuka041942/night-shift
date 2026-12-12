@@ -7313,7 +7313,7 @@ window.STREET_DATA = {
       "choices": [
         {
           "title": "转发并认领原版",
-          "hint": "",
+          "hint": "网络人气 +3 · 名声 +1",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
@@ -7328,7 +7328,7 @@ window.STREET_DATA = {
         },
         {
           "title": "给自己点个不感兴趣",
-          "hint": "",
+          "hint": "暂不立人设，稍后再选",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
@@ -7341,13 +7341,13 @@ window.STREET_DATA = {
           "branches": []
         },
         {
-          "title": "开个情感连麦栏目",
-          "hint": "开启情感导师路线",
+          "title": "开个情感算账连麦",
+          "hint": "开启情感博主路线（算账拿结果）",
           "availability": "custom",
           "conditions": [],
           "outcome": "custom",
           "result": {
-            "text": "「我可不是什么心理医生，就瞎唠点见闻啊！」弹幕根本不听，齐刷刷刷起一排「老师好！」。",
+            "text": "「别哭了姐妹，先把他半年给你转过多少钱报个总数。」话一出口，直播间人数直接往上窜了一截，弹幕齐刷「姐，太醒脑了」。",
             "e": {
               "online": 3,
               "fame": 2,
@@ -7355,6 +7355,45 @@ window.STREET_DATA = {
             },
             "flags": [
               "mentor_open"
+            ]
+          },
+          "branches": []
+        },
+        {
+          "title": "卸掉美颜，直接开麦骂恶心男人",
+          "hint": "开启女权博主路线（自然女 · 战力）",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你顺手把美颜参数全拉到零：「今天不唠虚的，专门讲讲夜班遇见的那些奇葩男。」公屏先安静了两秒，随后女粉的点赞瞬间刷屏。",
+            "e": {
+              "online": 3,
+              "fame": 2,
+              "power": 1,
+              "mind": 4
+            },
+            "flags": [
+              "fem_open"
+            ]
+          },
+          "branches": []
+        },
+        {
+          "title": "顺着鬼畜切片，把抽象整活进行到底",
+          "hint": "开启亚文化博主路线（抽象 · 飞升）",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你连夜把直播间标题改成「淡村路尾当代艺术驻留地」，背景音循环放着电瓶车报警声。评论区清一色刷起「这姐精神状态领先我十年」。",
+            "e": {
+              "online": 3,
+              "fame": 2,
+              "mind": 5
+            },
+            "flags": [
+              "sub_open"
             ]
           },
           "branches": []
@@ -9176,170 +9215,6 @@ window.STREET_DATA = {
       "dayMessage": true
     },
     {
-      "id": "mentor_show",
-      "title": "人间清醒，特邀嘉宾",
-      "body": "一个网络节目邀你当嘉宾，标题都替你起好了：《醒醒吧，恋爱脑》。\n编导在微信里嘱咐：「老师，咱最好给句简单解气的金句！」\n你回了一句：「可人过日子哪有那么简单啊？」",
-      "enabled": true,
-      "repeat": false,
-      "priority": 92,
-      "chance": 100,
-      "weight": 1,
-      "trigger": "custom",
-      "conditions": [
-        {
-          "field": "liveAccountActive",
-          "op": "eq",
-          "value": 1
-        },
-        {
-          "field": "flag:mentor_open",
-          "op": "eq",
-          "value": true
-        },
-        {
-          "field": "actionCount:mentor_consult",
-          "op": "gte",
-          "value": 2
-        },
-        {
-          "field": "fame",
-          "op": "gte",
-          "value": 26
-        }
-      ],
-      "system": "normal",
-      "choices": [
-        {
-          "title": "去，但我按自己的话说",
-          "hint": "",
-          "availability": "custom",
-          "conditions": [],
-          "outcome": "custom",
-          "result": {
-            "text": "录完你以为全得被剪掉，结果正片居然留了大半！评论区有人留言：「终于听见一句人话了！」",
-            "e": {
-              "cash": 120,
-              "online": 4,
-              "fame": 3,
-              "mind": 4
-            },
-            "flags": [
-              "mentor_show_done"
-            ]
-          },
-          "branches": []
-        },
-        {
-          "title": "推了，这标题看着就来气",
-          "hint": "",
-          "availability": "custom",
-          "conditions": [],
-          "outcome": "custom",
-          "result": {
-            "text": "你直接推了通告。晚上开播顺嘴提了一句：「让我骂别人恋爱脑？谁还没犯过傻啊！」弹幕刷了一屏「姐太真实了」。",
-            "e": {
-              "online": 2,
-              "mind": 6
-            },
-            "flags": [
-              "mentor_show_done"
-            ]
-          },
-          "branches": []
-        }
-      ],
-      "schedule": "story",
-      "maxWait": 3,
-      "cooldown": 4,
-      "afterActions": [
-        "mentor_consult"
-      ]
-    },
-    {
-      "id": "mentor_final",
-      "title": "老师，你的人生有答案吗？",
-      "body": "你的连麦火了，平台找来签长期情感栏目，名字就叫《人间清醒》。\n开录前，编导随口问：「老师，你自己平时也是按这些道理过日子的吗？」\n你笑了一声，没接茬。",
-      "enabled": true,
-      "repeat": false,
-      "priority": 97,
-      "chance": 100,
-      "weight": 1,
-      "trigger": "custom",
-      "conditions": [
-        {
-          "field": "liveAccountActive",
-          "op": "eq",
-          "value": 1
-        },
-        {
-          "field": "flag:mentor_open",
-          "op": "eq",
-          "value": true
-        },
-        {
-          "field": "flag:mentor_show_done",
-          "op": "eq",
-          "value": true
-        },
-        {
-          "field": "actionCount:mentor_program",
-          "op": "gte",
-          "value": 2
-        },
-        {
-          "field": "fame",
-          "op": "gte",
-          "value": 40
-        },
-        {
-          "field": "online",
-          "op": "gte",
-          "value": 30
-        }
-      ],
-      "system": "normal",
-      "choices": [
-        {
-          "title": "接下节目，开始新的工作",
-          "hint": "",
-          "availability": "custom",
-          "conditions": [],
-          "outcome": "custom",
-          "result": {
-            "text": "助理敲门催场：「老师，今天主题是『怎么彻底放下一个人』，准备开录了！」\n「等一下，」你头也没抬，「等我回完这条消息。」",
-            "e": {
-              "mind": 10
-            },
-            "end": "mentor",
-            "skip": true,
-            "skipReason": "选择结束本轮人生。"
-          },
-          "branches": []
-        },
-        {
-          "title": "算了，我自己都没活明白呢",
-          "hint": "",
-          "availability": "custom",
-          "conditions": [],
-          "outcome": "custom",
-          "result": {
-            "text": "你把合同推了回去：「这活儿我接不了，我自己还一团浆糊呢。」转身出了录音棚。",
-            "e": {
-              "mind": 8
-            },
-            "flags": [
-              "mentor_final_declined"
-            ]
-          },
-          "branches": []
-        }
-      ],
-      "schedule": "story",
-      "maxWait": 3,
-      "cooldown": 4,
-      "dayMessage": true
-    },
-    {
       "id": "host_help",
       "title": "担当今天不在",
       "body": "阿哲发消息说今天休假，店里换了位help来顶班。他往沙发一靠，随口问：「姐，平时喝点什么？」",
@@ -10351,6 +10226,859 @@ window.STREET_DATA = {
               "director_cannes_ach"
             ],
             "end": "director_cannes_ach"
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
+      "id": "mentor_show",
+      "title": "榜一连麦：姐，这波怎么拿结果？",
+      "body": "有个百万粉情感 MCN 找上门，想签你做专场直播，主题拟好了：《三句话让男人为你买单》。\n商务在微信里特意叮嘱：「老师，咱说话越狠越有转化率，最好多出点『别共情低能量男』的金句，方便切片投流。」",
+      "enabled": true,
+      "repeat": false,
+      "priority": 92,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "liveAccountActive",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "field": "flag:mentor_open",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "actionCount:mentor_consult",
+          "op": "gte",
+          "value": 2
+        },
+        {
+          "field": "fame",
+          "op": "gte",
+          "value": 26
+        }
+      ],
+      "system": "normal",
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4,
+      "afterActions": [
+        "mentor_consult"
+      ],
+      "choices": [
+        {
+          "title": "接下专场，按我的节奏狠狠切片",
+          "hint": "+¥120 · 网络人气 +4 · 名声 +3",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你在镜头前从「怎么要补偿」讲到「怎么筛掉抠门男」，金句频出。当晚切片播放破十万，后台私信里全是来问一对一付费连麦怎么排队的。",
+            "e": {
+              "cash": 120,
+              "online": 4,
+              "fame": 3,
+              "mind": 4
+            },
+            "flags": [
+              "mentor_show_done"
+            ]
+          },
+          "branches": []
+        },
+        {
+          "title": "不签 MCN，自己开粉丝付费群",
+          "hint": "+¥80 · 网络人气 +2",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你回了句「中间商抽成太狠，我自己干」，转头在直播间挂了个粉丝群二维码，一晚上光门槛费就进账几十块。",
+            "e": {
+              "cash": 80,
+              "online": 2,
+              "mind": 6
+            },
+            "flags": [
+              "mentor_show_done"
+            ]
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
+      "id": "mentor_final",
+      "title": "私信爆了：挽回前任陪跑课开班",
+      "body": "你的直播切片已经传遍各大情感群。后台每天几百条私信问「怎么挽回前任」「怎么拿捏冷暴力男」「姐，能不能一对一陪跑」。\n助理把课表排到了下个月，报价单分成三档：「七天止损速成班」「三十天挽回前任实战陪跑」「高阶大女主私人订制」。她问你今晚还用不用去街上。",
+      "enabled": true,
+      "repeat": false,
+      "priority": 97,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "liveAccountActive",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "field": "flag:mentor_open",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:mentor_show_done",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "actionCount:mentor_program",
+          "op": "gte",
+          "value": 2
+        },
+        {
+          "field": "fame",
+          "op": "gte",
+          "value": 40
+        },
+        {
+          "field": "online",
+          "op": "gte",
+          "value": 30
+        }
+      ],
+      "system": "normal",
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4,
+      "dayMessage": true,
+      "choices": [
+        {
+          "title": "签下大单，正式开班变现",
+          "hint": "结束本局 · 达成 SR 结局",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你把原本跑夜班的工牌扔进抽屉，换上西装坐到环形补光灯前。「欢迎来到第一期挽回前任陪跑营，」你对着摄像头笑了一下，「先记住第一条：眼泪换不来结果，学会算账才能。」",
+            "e": {
+              "mind": 10
+            },
+            "end": "mentor",
+            "skip": true,
+            "skipReason": "开班变现，结束本轮人生。"
+          },
+          "branches": []
+        },
+        {
+          "title": "只接零散咨询，不搞重资产陪跑",
+          "hint": "+¥150 · 继续本局",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你划掉了那几张动辄上万的课程报价单：「陪跑太耗精力了，有这工夫我还不如按点播完下班。」关掉电脑，今晚照常出门吹风。",
+            "e": {
+              "cash": 150,
+              "mind": 8
+            },
+            "flags": [
+              "mentor_final_declined"
+            ]
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
+      "id": "fem_show",
+      "title": "热搜词条：这女主播也太冲了",
+      "body": "你的直播切片被搬到男频论坛挂了一整晚。后台私信塞满了匿名男网友的谩骂，什么「恨嫁」「戾气重」「长这样谁看得上」全刷了出来。\n红姐看了一眼你的手机屏幕，问：「要不要先避避风头，关几天评论？」",
+      "enabled": true,
+      "repeat": false,
+      "priority": 92,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "liveAccountActive",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "field": "flag:fem_open",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "actionCount:fem_consult",
+          "op": "gte",
+          "value": 2
+        },
+        {
+          "field": "fame",
+          "op": "gte",
+          "value": 26
+        }
+      ],
+      "system": "normal",
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4,
+      "afterActions": [
+        "fem_consult"
+      ],
+      "choices": [
+        {
+          "title": "把私信挂公屏，顺手展示战力",
+          "hint": "+¥75 · 战力 +3 · 名声 +4 · 网络人气 +4",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你把最恶心的几条私信全截了图置顶，开播时单手拎起一桶矿泉水：「嘴这么硬，有本事线下别捂着裆跑。」那天直播间挤满了女粉，打赏直接盖过了黑评。",
+            "e": {
+              "cash": 75,
+              "power": 3,
+              "fame": 4,
+              "online": 4,
+              "mind": 4
+            },
+            "flags": [
+              "fem_show_done"
+            ]
+          },
+          "branches": []
+        },
+        {
+          "title": "拉黑一群人，去线下跟红姐加练",
+          "hint": "+¥40 · 战力 +4 · 红姐好感 +2",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "「跟那群下水道耗什么神。」你一键开启全员拉黑，出门陪红姐练了一下午腿法。当晚播起防身术，在线人数反而创新高。",
+            "e": {
+              "cash": 40,
+              "power": 4,
+              "mind": 6
+            },
+            "relations": {
+              "hong": 2
+            },
+            "flags": [
+              "fem_show_done"
+            ]
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
+      "id": "fem_final",
+      "title": "平台约谈：请适当软化女性向言论",
+      "body": "运营给你发来长长一段整改通知，说接到大量男性用户投诉你「言辞过激、制造对立、不尊重观众审美」，要求你下周起重新开启美颜滤镜，并多播点温和互动。\n与此同时，一群常看你直播的自然女粉丝凑了一笔场地定金，在市区租下了一间带沙袋的独立小拳馆和录音室，问你愿不愿意转战线下带她们练。",
+      "enabled": true,
+      "repeat": false,
+      "priority": 97,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "liveAccountActive",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "field": "flag:fem_open",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:fem_show_done",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "actionCount:fem_program",
+          "op": "gte",
+          "value": 2
+        },
+        {
+          "field": "fame",
+          "op": "gte",
+          "value": 40
+        },
+        {
+          "field": "online",
+          "op": "gte",
+          "value": 30
+        },
+        {
+          "field": "power",
+          "op": "gte",
+          "value": 20
+        }
+      ],
+      "system": "normal",
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4,
+      "dayMessage": true,
+      "choices": [
+        {
+          "title": "不去迎合，直接换场",
+          "hint": "战力 ≥ 20 · 达成 SR 结局",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你给运营回了一句「美颜你自己留着用吧」，随后注销了直播后台。三天后，女子防身拳馆的铁门拉开，沙袋旁架着两支收音麦。你脱下高跟鞋换上运动袜：「第一节课先不讲大道理，先学怎么一脚踢碎下三路。」",
+            "e": {
+              "mind": 12
+            },
+            "end": "fem",
+            "skip": true,
+            "skipReason": "创办女子防身馆与播客，结束本轮人生。"
+          },
+          "branches": []
+        },
+        {
+          "title": "先敷衍着平台，白天照常自己过",
+          "hint": "+¥120 · 战力 +2 · 继续本局",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你顺手给平台回了句「收到，正在整改」，转头关掉滤镜参数继续按自己的脾气播。反正流量是自己的，拳头也是自己的。",
+            "e": {
+              "cash": 120,
+              "power": 2,
+              "mind": 8
+            },
+            "flags": [
+              "fem_final_declined"
+            ]
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
+      "id": "sub_show",
+      "title": "地下策展：你成了城中村赛博圣女",
+      "body": "一个独立艺术空间和某暗黑潮牌联名发来邀约，说你在塑料凳和坏路灯底下的抽象直播被海内外青年当成了「当代后现代行为艺术经典」，想请那只塑料凳去展厅C位出展。",
+      "enabled": true,
+      "repeat": false,
+      "priority": 92,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "liveAccountActive",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "field": "flag:sub_open",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "actionCount:sub_consult",
+          "op": "gte",
+          "value": 2
+        },
+        {
+          "field": "fame",
+          "op": "gte",
+          "value": 26
+        }
+      ],
+      "system": "normal",
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4,
+      "afterActions": [
+        "sub_consult"
+      ],
+      "choices": [
+        {
+          "title": "把塑料凳打包，认真配合做一场行为艺术",
+          "hint": "+¥130 · 名声 +3 · 网络人气 +4",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "展厅开幕那天，一群穿全黑衣服的年轻人围着那只五块钱的塑料凳沉默拍照。你坐在展台角落里啃鸡爪，策展人激动地说：「太对了，就是这个松弛感。」",
+            "e": {
+              "cash": 130,
+              "fame": 3,
+              "online": 4,
+              "mind": 5
+            },
+            "flags": [
+              "sub_show_done"
+            ]
+          },
+          "branches": []
+        },
+        {
+          "title": "不去城里凑热闹，找小婷仙子开个光",
+          "hint": "+¥65 · 名声 +2 · 网络人气 +4",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你回街口请小婷摸了摸你的补光灯和手机壳。小婷淡定地点了点头：「行了，现在连Wi-Fi信号都高级了。」当晚开播热度翻倍。",
+            "e": {
+              "cash": 65,
+              "fame": 2,
+              "online": 4,
+              "mind": 10
+            },
+            "flags": [
+              "sub_show_done"
+            ]
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
+      "id": "sub_final",
+      "title": "异象突现：淡村路尾二代目显灵",
+      "body": "你的抽象直播已经彻底出圈，每天夜里有一群年轻人专程来淡村路尾那盏坏路灯下打卡许愿，连同行的塑料凳都供成了打卡圣地。\n今晚开播前，路灯突然「滋啦」一声闪成紫粉色的霓虹光。小婷不知什么时候站在街角，朝你微微点了点头：「修炼得不错，差不多可以一起飞升了，靴靴。」",
+      "enabled": true,
+      "repeat": false,
+      "priority": 97,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "liveAccountActive",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "field": "flag:sub_open",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:sub_show_done",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "actionCount:sub_program",
+          "op": "gte",
+          "value": 2
+        },
+        {
+          "field": "fame",
+          "op": "gte",
+          "value": 40
+        },
+        {
+          "field": "online",
+          "op": "gte",
+          "value": 30
+        }
+      ],
+      "system": "normal",
+      "schedule": "story",
+      "maxWait": 3,
+      "cooldown": 4,
+      "dayMessage": true,
+      "choices": [
+        {
+          "title": "踏上塑料凳，原地飞升成圣",
+          "hint": "结束本局 · 达成 SR 结局",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你微笑着闭上眼睛，拎起手边的环形补光灯当成光环顶在脑后，连人带塑料凳缓缓离地三寸。街口所有的直播手机在同一秒自动对焦，屏幕里只剩一片神圣的城中村紫光。",
+            "e": {
+              "mind": 15
+            },
+            "end": "sub",
+            "skip": true,
+            "skipReason": "与小婷一同羽化飞升，结束本轮人生。"
+          },
+          "branches": []
+        },
+        {
+          "title": "红尘里还有几个钱没赚完，晚点再飞",
+          "hint": "+¥150 · 继续本局",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你朝小婷摆了摆手：「仙子你先走一步，我这期广告尾款还没结呢。」落地继续开了场直播，弹幕直呼好接地气的神仙。",
+            "e": {
+              "cash": 150,
+              "mind": 10
+            },
+            "flags": [
+              "sub_final_declined"
+            ]
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
+      "id": "d1_mic_battle",
+      "title": "金嗓子 · 谁切了大哥的歌",
+      "body": "包厢里买单的包总正闭着眼飙《海阔天空》的高音，旁边喝上头的跟班小刘突然手欠，跑到点歌台啪地一声把歌切成了自己的饶舌，还冲你喊：「小妹，把麦递给我！」\n伴奏瞬间断在半空。包总脸一下拉了下来，手里半杯威士忌往茶几上一墩，斜眼看着你：「小妹，你说说，今晚这麦该谁拿？」",
+      "enabled": true,
+      "repeat": false,
+      "priority": 52,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "district",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "field": "job",
+          "op": "eq",
+          "value": "ktv"
+        },
+        {
+          "field": "closed",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "system": "normal",
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4,
+      "choices": [
+        {
+          "title": "立刻切回原曲，顺手把主麦塞回包总手里",
+          "hint": "魅力判定 · 成则本班客卡收益 ×1.5 + ¥50 小费",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你夸得太生硬，包总冷哼一声把麦往沙发上一扔：「行了，没意思，唱个歌都跟走流程似的。」一屋子人尴尬到散场。",
+            "e": {
+              "mind": -8
+            },
+            "mult": 0.7
+          },
+          "branches": [
+            {
+              "conditions": [
+                {
+                  "field": "charm",
+                  "op": "gte",
+                  "value": 12
+                }
+              ],
+              "result": {
+                "text": "你按下一键重唱，顺手把小刘手里的麦抽回来塞进包总手里，带头鼓掌：「刚才机器卡了！包总刚才那句高音原唱都不如您，接着唱！」包总嘴角压不住地往上翘，当场抽了张现金塞进你手心。",
+                "e": {
+                  "cash": 50,
+                  "energy": -6
+                },
+                "mult": 1.5
+              }
+            }
+          ]
+        },
+        {
+          "title": "把副麦塞给小刘，起哄让两位摇大话骰决胜负",
+          "hint": "酒水提成 +¥60 · 体力 −12",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你拎起两个骰盅往桌上一扣：「光唱多没劲，谁赢五局谁霸麦！」两边果然上头摇起了大话骰，你趁机起哄开了半打啤酒，光开瓶提成就多赚了一截。",
+            "e": {
+              "cash": 60,
+              "energy": -12,
+              "mind": -4
+            }
+          },
+          "branches": []
+        },
+        {
+          "title": "谁的面子也不给，拎着冰桶退场换台",
+          "hint": "今晚休班 · 体力 +15",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "「两位老板慢慢玩，我去给隔壁送冰块。」你懒得夹在酒局中间当炮灰，转身出了包厢门，在走廊里吹了半小时风。",
+            "e": {
+              "energy": 15,
+              "mind": 10
+            },
+            "skip": true,
+            "skipReason": "躲开酒局风波，今晚休班。"
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
+      "id": "d1_ktv_rules",
+      "title": "金嗓子 · 素场还是荤场",
+      "body": "交班时，领班拿笔敲着排班本训话：「都给我分清楚，咱是量贩混场，不是路边小黑屋！今晚两间房自己挑：202 是一帮来过生日的大学生，就图热闹；VIP1 是包工头，嫌小妹端酒慢，点名要『会来事、放得开』的。」",
+      "enabled": true,
+      "repeat": false,
+      "priority": 55,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "district",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "field": "job",
+          "op": "eq",
+          "value": "ktv"
+        },
+        {
+          "field": "closed",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "system": "normal",
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4,
+      "choices": [
+        {
+          "title": "进 VIP1，陪包工头喝好推酒",
+          "hint": "本班必出 SR 客卡 · 体力 −14",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你拎着冰桶推开 VIP1 的门，先替大哥把酒满上：「今天这顿酒我陪您喝痛快。」包工头大手一挥，果盘洋酒直接按顶配点。",
+            "e": {
+              "energy": -14,
+              "mind": -10
+            },
+            "force": "SR"
+          },
+          "branches": []
+        },
+        {
+          "title": "去 202 大学生包厢，拍手凑热闹",
+          "hint": "不抽客卡 · 领底薪 +¥35 小费 · 体力 −4",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "一屋子大学生光顾着自己抢麦嘶吼，你坐在角落负责开啤酒、在副歌跟着鼓掌，顺便吃了半盘西瓜，安全又省心。",
+            "e": {
+              "cash": 35,
+              "energy": -4,
+              "mind": 6
+            },
+            "noCard": true
+          },
+          "branches": []
+        },
+        {
+          "title": "说嗓子哑了，留在吧台擦杯子",
+          "hint": "不抽客卡 · 仅领底薪 · 体力 +12",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你找借口蹲在吧台后头擦了一晚杯子，底薪照拿，一滴酒也没沾。",
+            "e": {
+              "energy": 12,
+              "mind": 4
+            },
+            "noCard": true
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
+      "id": "d1_neon_gap",
+      "title": "天下人间 · 城中村房租翻倍了",
+      "body": "天下人间门口的霓虹灯亮得睁不开眼。楼下便利店的关东煮涨了一倍，连领班抽的烟都换了牌子。红姐发语音问你今晚回不回淡村挤一挤，还是干脆在市区拼个隔断。",
+      "enabled": true,
+      "repeat": false,
+      "priority": 45,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "district",
+          "op": "eq",
+          "value": 1
+        }
+      ],
+      "system": "normal",
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4,
+      "choices": [
+        {
+          "title": "掏 ¥60 跟姐妹拼个近一点的合租隔断",
+          "hint": "−¥60 · 体力 +20 · 红姐与小丽好感 +1",
+          "availability": "custom",
+          "conditions": [
+            {
+              "field": "cash",
+              "op": "gte",
+              "value": 60
+            }
+          ],
+          "outcome": "custom",
+          "result": {
+            "text": "你转了六十块定金。隔断间只有一张床加半面镜子，好在离上班的楼道就五分钟，半夜收工不用再在路边等黑车。",
+            "e": {
+              "cash": -60,
+              "energy": 20,
+              "mind": 6
+            },
+            "relations": {
+              "hong": 1,
+              "li": 1
+            }
+          },
+          "branches": []
+        },
+        {
+          "title": "不花这冤枉钱，今晚多接一轮硬扛着补差价",
+          "hint": "本班客卡收益 ×1.35 · 体力 −12",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "「省一晚是一晚。」你把高跟鞋带子系紧了半圈，决定今晚只要有人点单就硬扛着多陪一轮，把这几天的差价挣回来。",
+            "e": {
+              "energy": -12,
+              "mind": -8
+            },
+            "mult": 1.35
+          },
+          "branches": []
+        },
+        {
+          "title": "新地盘第一晚不硬撑，提前回去歇着",
+          "hint": "今晚休班 · 体力 +30",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你关掉工作群通知，坐末班公交回老出租屋睡了个踏实觉。",
+            "e": {
+              "energy": 30,
+              "mind": 8
+            },
+            "skip": true,
+            "skipReason": "提前回老地方休息，今晚休班。"
+          },
+          "branches": []
+        }
+      ]
+    },
+    {
+      "id": "d1_vip_rumor",
+      "title": "天下人间 · 万o广场的入场券",
+      "body": "凌晨两点，天下人间门口停着一辆刚从万o广场散场过来的网约车。下来补妆的两个熟面孔正聊天：「那边底薪比这儿高一半，就是挑人，连妆画土了领班都要让你回去重画。」",
+      "enabled": true,
+      "repeat": false,
+      "priority": 50,
+      "chance": 100,
+      "weight": 1,
+      "trigger": "custom",
+      "conditions": [
+        {
+          "field": "district",
+          "op": "eq",
+          "value": 1
+        }
+      ],
+      "system": "normal",
+      "schedule": "normal",
+      "maxWait": 3,
+      "cooldown": 4,
+      "choices": [
+        {
+          "title": "请她俩喝热豆浆，打听万o那边的妆造门道",
+          "hint": "−¥35 · 魅力 +2",
+          "availability": "custom",
+          "conditions": [
+            {
+              "field": "cash",
+              "op": "gte",
+              "value": 35
+            }
+          ],
+          "outcome": "custom",
+          "result": {
+            "text": "你花了三十五块请她俩吃夜宵，顺便记下了市中心场子流行的妆容路数和手环规矩。",
+            "e": {
+              "cash": -35,
+              "charm": 2,
+              "mind": 2
+            }
+          },
+          "branches": []
+        },
+        {
+          "title": "现学现卖改个浓妆，今晚照这标准站灯光底下",
+          "hint": "本班必出 R 级客卡 · 体力 −10",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "你对着车窗反光把口红涂得更艳了些，站回门口灯光底下。没过多久，还真有个穿西装的熟客顺眼走了过来。",
+            "e": {
+              "energy": -10,
+              "mind": -4
+            },
+            "force": "R"
+          },
+          "branches": []
+        },
+        {
+          "title": "少听闲话，今晚接个熟客稳单直接收工",
+          "hint": "固定夜间收益 ¥145（不抽客卡） · 体力 −12",
+          "availability": "custom",
+          "conditions": [],
+          "outcome": "custom",
+          "result": {
+            "text": "别人的故事当不得饭吃。你低头回了个老熟客的微信，干完一单固定包场直接打卡下班。",
+            "e": {
+              "energy": -12
+            },
+            "fixedNightPay": 145,
+            "skipReason": "固定包场单已结算。"
           },
           "branches": []
         }
@@ -14426,9 +15154,9 @@ window.STREET_DATA = {
     },
     {
       "id": "mentor_start",
-      "title": "试做情感连麦",
+      "title": "试试情感算账连麦",
       "hint": "名声 +1 · 网络人气 +2 · 体力 −5",
-      "flavor": "有人想听听你的生活经验。",
+      "flavor": "她把谈恋爱称为「拿结果」和「止损」。",
       "group": "个体成长",
       "slot": "main",
       "enabled": true,
@@ -14445,6 +15173,16 @@ window.STREET_DATA = {
         },
         {
           "field": "flag:mentor_open",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "flag:fem_open",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "flag:sub_open",
           "op": "eq",
           "value": false
         },
@@ -14469,7 +15207,7 @@ window.STREET_DATA = {
       "availability": "custom",
       "outcome": "custom",
       "result": {
-        "text": "你开了一次没有脚本的连麦。连线结束，你把栏目名写成了「我也不知道」。",
+        "text": "连麦女生在麦里哭得上气不接下气。你等她喘匀了，直接问：「先别哭，他半年给你花过五百块没有？」公屏一愣，接着刷满「姐，嘴真狠，爱听」。",
         "e": {
           "fame": 1,
           "online": 2,
@@ -14484,9 +15222,9 @@ window.STREET_DATA = {
     },
     {
       "id": "mentor_consult",
-      "title": "做一期情感栏目",
+      "title": "开播连麦：算清沉没成本",
       "hint": "+¥65 · 名声 +2 · 网络人气 +2 · 体力 −8",
-      "flavor": "只唠个人见闻，不包售后。",
+      "flavor": "不讲空话，专治各种恋爱上头。",
       "group": "个体成长",
       "slot": "main",
       "enabled": true,
@@ -14512,7 +15250,7 @@ window.STREET_DATA = {
       "availability": "custom",
       "outcome": "custom",
       "result": {
-        "text": "连麦女生哭着问该不该删前任。你说：「别急，你先翻翻我通讯录里留着几个。」对面噗嗤一声笑出来了。",
+        "text": "「他每次惹我生气都只会说多喝热水，但我又舍不得分。」你敲了敲桌子：「舍不得是因为沉没成本高，不是因为他值钱。及时止损，下一位。」",
         "e": {
           "cash": 65,
           "fame": 2,
@@ -14533,7 +15271,7 @@ window.STREET_DATA = {
             }
           ],
           "texts": [
-            "连麦观众问：「为了男朋友注销自己的号，值不值啊？」你把麦往远挪了挪：「这事我真没法替你拍板。」"
+            "连麦观众问：「男朋友让我把社交号全注销了，我是不是该听他的？」你喝了口水：「姐妹，退路和底牌全交出去的那一刻，你在他那儿就已经不值钱了。」"
           ]
         },
         {
@@ -14546,25 +15284,25 @@ window.STREET_DATA = {
             }
           ],
           "texts": [
-            "观众问：「为什么花钱的是我，怕失去的还是我？」你瞥了眼牛郎店刚发来的消息，叹了口气：「坐好，这题我太熟了。」"
+            "观众问：「为什么花钱的是我，怕失去的还是我？」你刚在手机上划掉牛郎店的排班群，淡淡回了句：「因为你把消费当成了投资，而人家把你当成季度指标。」"
           ]
         },
         {
           "label": "日常",
           "conditions": [],
           "texts": [
-            "连线女生问怎么才有安全感。聊了半小时，她自己叹气：「其实我就是连着加了半个月班，好想睡个整觉啊！」",
-            "有人问怎么辨别真爱。「我要真懂，这节目今天得收费两倍！」弹幕刷了一屏哈哈哈。",
-            "对面说打算把积蓄全转给一个只回微信的男的。你停了两秒：「姐妹，下个月房租留够了吗？」"
+            "「他每次惹我生气都只会说多喝热水，但我又舍不得分。」你敲了敲桌子：「舍不得是因为沉没成本高，不是因为他值钱。及时止损，下一位。」",
+            "「姐，他朋友圈从来不发我，是不是性格内向？」你直接笑了：「他对你内向，对刷抖音可一点不内向。少给他找补，先把房租和存款攥自己手里。」",
+            "「他说等明年升职就跟我结婚。」你扫了眼时间：「画饼这种低成本运营话术你也信？听见这种话直接回一句：行，先转两千定金看看诚意。」"
           ]
         }
       ]
     },
     {
       "id": "mentor_program",
-      "title": "录制情感专栏",
+      "title": "带情感陪跑实战营",
       "hint": "+¥100 · 名声 +3 · 网络人气 +3 · 体力 −10",
-      "flavor": "有观众愿意支持你持续更新。",
+      "flavor": "一对一指导聊天截图，按天收费。",
       "group": "个体成长",
       "slot": "main",
       "enabled": true,
@@ -14595,7 +15333,7 @@ window.STREET_DATA = {
       "availability": "custom",
       "outcome": "custom",
       "result": {
-        "text": "制片人问你这一期的金句是什么。你说：「我也曾经搞砸过。」他愣了一下，最后把这句话留在了片头。",
+        "text": "学员把前任的冷暴力截图发到群里。你圈出其中两句：「别回他小作文，晾他三天，按我发的话术直接要补偿。」群里瞬间刷了一排「收到，师父」。",
         "e": {
           "cash": 100,
           "fame": 3,
@@ -14610,8 +15348,418 @@ window.STREET_DATA = {
           "label": "日常",
           "conditions": [],
           "texts": [
-            "你刚录完一期如何面对失恋的视频，手机就收到一条熟悉的消息。你想了想，没有立刻点开。",
-            "剪辑师问：「姐，你刚才卡壳那三秒剪了吧？」你说：「别剪，留着吧。」"
+            "刚给一个姐妹改完分手后挽回前任的试探话术，手机就收到她发来的喜报和续费转账。你把截图打码，顺手发进了今晚的直播预告里。",
+            "剪辑师问这一期的标题怎么起比较抓人。你说：「就叫『别跟前任讲道理，直接让他花钱买教训』。」"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fem_start",
+      "title": "试播纯素颜吐槽局",
+      "hint": "战力 +1 · 名声 +1 · 网络人气 +2 · 体力 −5",
+      "flavor": "关掉十级磨皮，顺便教两招防身。",
+      "group": "个体成长",
+      "slot": "main",
+      "enabled": true,
+      "showConditions": [
+        {
+          "field": "liveAccountActive",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "field": "seen:live_milestone15",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:mentor_open",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "flag:fem_open",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "flag:sub_open",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "fame",
+          "op": "gte",
+          "value": 15
+        },
+        {
+          "field": "liveUpdates",
+          "op": "gte",
+          "value": 3
+        }
+      ],
+      "conditions": [
+        {
+          "field": "energy",
+          "op": "gte",
+          "value": 5
+        }
+      ],
+      "availability": "custom",
+      "outcome": "custom",
+      "result": {
+        "text": "你把美颜和瘦脸全部拉到零，穿着宽大旧T恤坐到镜头前。「今天不卖笑，就聊聊这周碰见的奇葩男。」评论区刚有人刷「怎么不化妆」，被你一句「关你屁事」直接拉黑，点赞瞬间破千。",
+        "e": {
+          "power": 1,
+          "fame": 1,
+          "online": 2,
+          "energy": -5,
+          "mind": 4
+        },
+        "flags": [
+          "fem_open"
+        ]
+      },
+      "branches": []
+    },
+    {
+      "id": "fem_consult",
+      "title": "开播吐槽：防身与避雷男客",
+      "hint": "+¥45 · 战力 +2 · 名声 +2 · 网络人气 +2 · 体力 −9",
+      "flavor": "顺便带自然女姐妹练练上肢力量。",
+      "group": "个体成长",
+      "slot": "main",
+      "enabled": true,
+      "showConditions": [
+        {
+          "field": "liveAccountActive",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "field": "flag:fem_open",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "conditions": [
+        {
+          "field": "energy",
+          "op": "gte",
+          "value": 9
+        }
+      ],
+      "availability": "custom",
+      "outcome": "custom",
+      "result": {
+        "text": "「有个男的给那么点钱，坐下先问我为什么不从良，跟我讲了二十分钟稳定压倒一切。」你翻了个白眼，「他那张嘴要是有他头发丝一半少，这世界都清净了。」",
+        "e": {
+          "cash": 45,
+          "power": 2,
+          "fame": 2,
+          "online": 2,
+          "energy": -9,
+          "mind": 3
+        }
+      },
+      "branches": [],
+      "textPool": [
+        {
+          "label": "自然女无科技加成",
+          "conditions": [
+            {
+              "field": "tech",
+              "op": "lte",
+              "value": 1
+            }
+          ],
+          "texts": [
+            "你对着镜头扯了扯原生短发：「有些男的嘴上喊着要找纯天然，结果连我熬夜黑眼圈都嫌弃。别惯着，花钱买罪受的医美项目趁早退卡，把钱省下来买哑铃和蛋白粉。」弹幕刷满「自然女爽死了」。",
+            "有人在公屏问怎么变美才招人喜欢。「美你个头，」你举起水桶做了十个弯举，「练出一拳能把醉汉打趴的胳膊，比什么玻尿酸都管用。」"
+          ]
+        },
+        {
+          "label": "日常吐槽恶心男客",
+          "conditions": [],
+          "texts": [
+            "「有个男的给那么点钱，坐下先问我为什么不从良，跟我讲了二十分钟稳定压倒一切。」你翻了个白眼，「他那张嘴要是有他头发丝一半少，这世界都清净了。」",
+            "「最绝的是四个男的一起进门搞团购。我当时就想，这四个人凑一块儿能凑出半个正常人脑子吗？以后遇到这种直接踹出去，少废话。」",
+            "「还有那种三十好几的妈宝男、开口就是世上没有好女人的离异男。说真的，听他们张嘴呼吸我都觉得耗氧，每天多练两组深蹲纯粹是为了心情舒畅。」",
+            "你找红姐借了双护腕套上，在镜头前演示怎么一脚踹倒借酒撒泼的男人。「姐妹们记好，能动手绝不跟他讲道理，跑不过再喊姐妹一起上。」"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fem_program",
+      "title": "自然女防身吐槽专场",
+      "hint": "+¥75 · 战力 +2 · 名声 +3 · 网络人气 +3 · 体力 −10",
+      "flavor": "不迎合审美，不留口德，练到就是赚到。",
+      "group": "个体成长",
+      "slot": "main",
+      "enabled": true,
+      "showConditions": [
+        {
+          "field": "liveAccountActive",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "field": "flag:fem_open",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:fem_show_done",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "conditions": [
+        {
+          "field": "energy",
+          "op": "gte",
+          "value": 10
+        }
+      ],
+      "availability": "custom",
+      "outcome": "custom",
+      "result": {
+        "text": "「有个男的来私信问我『脾气这么差将来怎么嫁人』。我回了他四个字：关我屁事。不沾男不伺候人，每天睡醒自己数钱不香吗。」",
+        "e": {
+          "cash": 75,
+          "power": 2,
+          "fame": 3,
+          "online": 3,
+          "energy": -10,
+          "mind": 3
+        }
+      },
+      "branches": [],
+      "textPool": [
+        {
+          "label": "战神或逃脱经历",
+          "conditions": [
+            {
+              "field": "flag:xz_survived",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你顺嘴讲了那晚一脚踹翻歹徒的事。「平时总有人劝女生柔弱一点讨人喜欢。要我真柔弱了，现在连骨灰盒都找不着。」公屏瞬间被礼物刷屏。"
+          ]
+        },
+        {
+          "label": "日常",
+          "conditions": [],
+          "texts": [
+            "「有个男的来私信问我『脾气这么差将来怎么嫁人』。我回了他四个字：关我屁事。不沾男不伺候人，每天睡醒自己数钱不香吗。」",
+            "镜头里的你穿着运动背心，肩膀线条利落干脆。评论区全在刷「姐教教斜方肌怎么练」「今天也退掉了一个想PUA我的男的」。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sub_start",
+      "title": "试播城中村抽象整活",
+      "hint": "名声 +1 · 网络人气 +2 · 体力 −5",
+      "flavor": "既然都被剪成鬼畜了，不如彻底发疯。",
+      "group": "个体成长",
+      "slot": "main",
+      "enabled": true,
+      "showConditions": [
+        {
+          "field": "liveAccountActive",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "field": "seen:live_milestone15",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:mentor_open",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "flag:fem_open",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "flag:sub_open",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "field": "fame",
+          "op": "gte",
+          "value": 15
+        },
+        {
+          "field": "liveUpdates",
+          "op": "gte",
+          "value": 3
+        }
+      ],
+      "conditions": [
+        {
+          "field": "energy",
+          "op": "gte",
+          "value": 5
+        }
+      ],
+      "availability": "custom",
+      "outcome": "custom",
+      "result": {
+        "text": "你把直播间名字改成了「淡村路尾当代艺术驻留地」，背景音循环放着城中村收废品喇叭混音。刚播十分钟，在线人数翻了三倍，弹幕齐刷「精神状态领先我十年」。",
+        "e": {
+          "fame": 1,
+          "online": 2,
+          "energy": -5,
+          "mind": 5
+        },
+        "flags": [
+          "sub_open"
+        ]
+      },
+      "branches": []
+    },
+    {
+      "id": "sub_consult",
+      "title": "做一期抽象赛博整活",
+      "hint": "+¥55 · 名声 +2 · 网络人气 +3 · 体力 −8",
+      "flavor": "滤镜套娃、淋语二创、塑料凳装置艺术。",
+      "group": "个体成长",
+      "slot": "main",
+      "enabled": true,
+      "showConditions": [
+        {
+          "field": "liveAccountActive",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "field": "flag:sub_open",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "conditions": [
+        {
+          "field": "energy",
+          "op": "gte",
+          "value": 8
+        }
+      ],
+      "availability": "custom",
+      "outcome": "custom",
+      "result": {
+        "text": "今天你什么整活都没干，就拿手机架着拍淡村路尾那盏一闪一闪的坏路灯，配字「赛博悟道中」。两万人跟着静静盯了半小时。",
+        "e": {
+          "cash": 55,
+          "fame": 2,
+          "online": 3,
+          "energy": -8,
+          "mind": 3
+        }
+      },
+      "branches": [],
+      "textPool": [
+        {
+          "label": "小婷仙子联动",
+          "conditions": [
+            {
+              "field": "flag:ting_revealed",
+              "op": "eq",
+              "value": true
+            }
+          ],
+          "texts": [
+            "你借来小婷那只传说中的塑料凳摆在镜头正中央，开播第一句先双手合十：「欢迎各位粉丝进入修行现场，今天不努力的难逃一吸惹。」公屏瞬间全是「吸吸仙气」「天啦噜」。",
+            "有人在弹幕问主播怎么永远这么人淡如菊。你面无表情地吸溜完最后一口炒粉，用气声说了句：「只是天生就是高级脸，靴靴。」打赏特效当场卡死手机。"
+          ]
+        },
+        {
+          "label": "科技翻车联动",
+          "conditions": [
+            {
+              "field": "tech",
+              "op": "gte",
+              "value": 3
+            }
+          ],
+          "texts": [
+            "你故意对着手机开十层反向美颜滤镜，人脸识别当场把你识别成了一盏LED灯。弹幕狂欢：「主播已经不是碳基生物了」「建议直接申报非遗」。",
+            "你把去医院修图、办快递刷脸失败的截图做成PPT放出来做「赛博人类学讲座」，底下居然真有几个潮牌买手跑来私信问联名。"
+          ]
+        },
+        {
+          "label": "日常抽象",
+          "conditions": [],
+          "texts": [
+            "你把昨晚遇到的「永动机民间科学家」和「问自己红头发像不像韩信」的客人语录编成赛博念经音频循环播放，在线人数稳稳停在四位数。",
+            "今天你什么整活都没干，就拿手机架着拍淡村路尾那盏一闪一闪的坏路灯，配字「赛博悟道中」。两万人跟着静静盯了半小时。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sub_program",
+      "title": "开坛布道：赛博仙学直播",
+      "hint": "+¥85 · 名声 +3 · 网络人气 +4 · 体力 −9",
+      "flavor": "万物皆可抽象，坐稳塑料凳就能起飞。",
+      "group": "个体成长",
+      "slot": "main",
+      "enabled": true,
+      "showConditions": [
+        {
+          "field": "liveAccountActive",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "field": "flag:sub_open",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "field": "flag:sub_show_done",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "conditions": [
+        {
+          "field": "energy",
+          "op": "gte",
+          "value": 9
+        }
+      ],
+      "availability": "custom",
+      "outcome": "custom",
+      "result": {
+        "text": "粉丝现在已经不叫你主播了，一进门全在刷「拜见二代目仙子」。你把电子木鱼搬上桌，敲一下收一句「天啦噜」。",
+        "e": {
+          "cash": 85,
+          "fame": 3,
+          "online": 4,
+          "energy": -9,
+          "mind": 4
+        }
+      },
+      "branches": [],
+      "textPool": [
+        {
+          "label": "日常",
+          "conditions": [],
+          "texts": [
+            "粉丝现在已经不叫你主播了，一进门全在刷「拜见二代目仙子」。你把电子木鱼搬上桌，敲一下收一句「天啦噜」。",
+            "品牌方寄来一堆奇形怪状的未来风墨镜让你带货。你反手把墨镜戴在红姐的电瓶车后视镜上，链接三秒卖空。"
           ]
         }
       ]
@@ -15182,9 +16330,9 @@ window.STREET_DATA = {
     },
     {
       "id": "mentor",
-      "name": "人间清醒",
-      "desc": "你的栏目叫《人间清醒》。每天都有观众向你咨询人生，而下播后，你也在等一个人的消息。",
-      "hint": "普通直播转向情感栏目，积累节目经验和网络人气。",
+      "name": "大女主商学院",
+      "desc": "你的「挽回前任付费陪跑营」一期接一期地开，微信置顶里全是来学怎么向上社交、怎么向男人拿结果的学员。\n偶尔还有当年的老客人刷到你的直播间，在弹幕里发一句「好久不见」，你眼皮都没抬，顺手踢出直播间：「别影响我讲大女主心态。」",
+      "hint": "普通直播转向情感算账连麦，积累学员与网络人气，开班变现。",
       "enabled": true,
       "trigger": "linked",
       "conditions": [],
@@ -15222,6 +16370,28 @@ window.STREET_DATA = {
           "value": true
         }
       ]
+    },
+    {
+      "id": "fem",
+      "name": "不讨喜的大女人",
+      "desc": "你彻底戒掉了男凝镜头和虚假微笑。白天的女子防身馆里回响着沙袋撞击声和女生的笑骂声，晚上的独立播客专门用来把烂男人挂上耻辱柱。\n偶尔有人在街上认出你，说你本人看起来不好惹极了。你点点头：「那就对了。」",
+      "hint": "普通直播转向纯素颜防身吐槽路线，保持高战力与网络人气。",
+      "enabled": true,
+      "trigger": "linked",
+      "conditions": [],
+      "kind": "ending",
+      "rarity": "SR"
+    },
+    {
+      "id": "sub",
+      "name": "飞升成圣",
+      "desc": "从那晚之后，淡村路尾的路灯彻底成了赛博朝圣地。有人说看见你和小婷一前一后踩着塑料凳飞过了立交桥，只留下一句随风飘散的「不努力难逃一吸惹」。\n后来全网流传起一条新玄学：夜班前拜一拜你的鬼畜切片，今晚客卡保底出 SR。",
+      "hint": "普通直播转向城中村抽象整活路线，与小婷一同修炼飞升。",
+      "enabled": true,
+      "trigger": "linked",
+      "conditions": [],
+      "kind": "ending",
+      "rarity": "SR"
     }
   ],
   "ambient": [
