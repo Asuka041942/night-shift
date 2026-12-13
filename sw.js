@@ -1,6 +1,6 @@
 /* NIGHT SHIFT Service Worker: instant repeat opens (<30ms) + silent background refresh. */
 const CACHE = 'ns-cache-v13-5';
-const ASSETS = ['./', './index.html', './data.js', './icons_titles.jpg', './clash.woff2', './manifest.webmanifest', './icon-192.png'];
+const ASSETS = ['./', './index.html', './data.js', './icons_titles.jpg', './clash.woff2'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).catch(() => {}));
