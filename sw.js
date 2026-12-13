@@ -1,6 +1,6 @@
-/* NIGHT SHIFT Service Worker v14.1: zero-stale HTML/JS + cross-domain migration + instant binary asset cache. */
-const CACHE = 'ns-cache-v14-1';
-const ASSETS = ['./', './index.html', './data.js?v=14.1', './icons_titles.jpg', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
+/* NIGHT SHIFT Service Worker v14.2: SSR War God hidden ending + 2-stage battle cinema + cross-domain migration. */
+const CACHE = 'ns-cache-v14-2';
+const ASSETS = ['./', './index.html', './data.js?v=14.2', './icons_titles.jpg', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
 const STATIC_RE = /\.(?:woff2|jpg|jpeg|png|webp|svg|ico)$/i;
 
 self.addEventListener('install', event => {
