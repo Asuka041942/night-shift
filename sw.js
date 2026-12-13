@@ -1,6 +1,6 @@
-/* NIGHT SHIFT Service Worker v14.4: Ultra-minimal muffled warm SFX engine + Day-1 onboarding. */
-const CACHE = 'ns-cache-v14-4';
-const ASSETS = ['./', './index.html', './data.js?v=14.4', './icons_titles.jpg', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
+/* NIGHT SHIFT Service Worker v14.5: 4 new client cards + blind prank options + warm SFX + Day-1 onboarding. */
+const CACHE = 'ns-cache-v14-5';
+const ASSETS = ['./', './index.html', './data.js?v=14.5', './icons_titles.jpg', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
 const STATIC_RE = /\.(?:woff2|jpg|jpeg|png|webp|svg|ico)$/i;
 
 self.addEventListener('install', event => {

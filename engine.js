@@ -66,7 +66,8 @@ const HIGH_RISK_SERVICES={
  'c12:vip':{prob:32,label:'多人高危接触'},
  'student:free':{prob:22,label:'免费放松警惕'},
  'fit:free':{prob:22,label:'免费放松警惕'},
- 'client_mxa0l3g5:service_mxa0whya':{prob:25,label:'高危亲密接触'}
+ 'client_mxa0l3g5:service_mxa0whya':{prob:25,label:'高危亲密接触'},
+ 'c_mxlks29q:service_mxlkt1pu':{prob:22,label:'免费放松警惕'}
 };
 function clientOptionRisk(cardId,optId){return HIGH_RISK_SERVICES[cardId+':'+optId]||null;}
 function ensureHealth(s){s.health??={cosmetic:'none',cosmeticDays:0,pep:'none',pepDays:0};return s.health;}
@@ -609,7 +610,7 @@ function nightAct(s,i){if(!['night','dayextra'].includes(s.phase))return false;l
 }
 // Card-specific actions use the very same accounting pipeline as the regular shift.
 function clientOptions(s){let x=s.pending?.income,c=x?.card?CL[x.card]:null;if(!c)return [];const opts=Array.isArray(c.options)?c.options:[];return [{id:'normal',title:'正常服务',desc:'按本班规则结算。',result:'本班服务结束。',mode:'normal',tip:0,energy:0,mind:0},...opts.filter(o=>o.mode!=='reject'),...opts.filter(o=>o.mode==='reject')];}
-function serviceQuote(s,a){let p=s.pending,x=p.income,q=JOBS[x.j],isFree=a.mode==='free';if(a.mode==='reject'){const due=x.bizShift?0:x.base||0;return {gross:0,tip:0,cut:0,energy:0,mind:0,due,net:x.hold?0:due,rejected:true};}let gross=isFree?0:x.gross,tip=isFree?0:Math.max(0,Math.round(a.tip||0));let cut=Math.round((gross+tip)*q.cut);let energy=x.energy+(a.energy||0);let stress=energy<0?-(x.j==='solo'?[5,8,11][s.district]:[8,11,15][s.district]):0;
+function serviceQuote(s,a){let p=s.pending,x=p.income,q=JOBS[x.j],isFree=a.mode==='free';if(a.mode==='reject'){const due=x.bizShift?0:x.base||0;return {gross:0,tip:0,cut:0,energy:0,mind:0,due,net:x.hold?0:due,rejected:true};}let gross=isFree?0:x.gross,tip=Math.max(0,Math.round(a.tip||0));let cut=isFree?0:Math.round((gross+tip)*q.cut);let energy=x.energy+(a.energy||0);let stress=energy<0?-(x.j==='solo'?[5,8,11][s.district]:[8,11,15][s.district]):0;
  // Free service restores mind after the baseline job stress; no customer fee or tip.
  let mental=isFree?(a.mind||0):stress+(a.mind||0);let due=x.base+gross+tip-cut+(x.songAdjustment||0);return {gross,tip,cut,energy,mind:mental,due,net:x.hold?0:due};}
 function settleClient(s,i){let p=s.pending;if(!p)return false;let x=p.income,o=p.o,a=clientOptions(s)[i];if(x.card&&!a)return false;
