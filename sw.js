@@ -1,6 +1,6 @@
-/* NIGHT SHIFT Service Worker v14.7: all Anora acts occupy night shift (no customer after). */
-const CACHE = 'ns-cache-v14-7';
-const ASSETS = ['./', './index.html', './data.js?v=14.7', './icons_titles.jpg', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
+/* NIGHT SHIFT Service Worker v14.8: all Karaoke & Anora acts occupy night shift (no customer after). */
+const CACHE = 'ns-cache-v14-8';
+const ASSETS = ['./', './index.html', './data.js?v=14.8', './icons_titles.jpg', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
 const STATIC_RE = /\.(?:woff2|jpg|jpeg|png|webp|svg|ico)$/i;
 
 self.addEventListener('install', event => {
