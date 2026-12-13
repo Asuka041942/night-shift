@@ -69,14 +69,6 @@ const legacyActions=(s)=>{
  }else{
  const dayPay=[35,55,75][s.district],dayCost=[18,22,26][s.district];add('solo','工作','灵活就业',`+${money(dayPay)} · 体力 −${dayCost}`,'白班日结，不保证夜班有收入。',s.energy>=dayCost,()=>res('白天接了份日结零工。没有工牌，没有年终奖，好在今天的工钱今天到账。',{cash:dayPay,energy:-dayCost,mind:0}));
  }
- if(solo(s)){
- if(s.indie===2||s.indie===3)add('indie_account','个体成长','开通社交账户','−¥25 · 名声 +2','从个人号变成个人号运营部。',afford(25)&&energy,()=>res('你正式成为本账号的老板、员工、客服和唯一关注者。',{cash:-25,fame:2,energy:-6},{indie:4}));
- if(s.indie===4){
- add('indie_card_a','个体成长','印卡：今日营业，明日另说','−¥40 · 名声 +3','躺平文学版。',afford(40),()=>res('卡片印了五十张。红姐拿了一张贴在冰箱上提醒自己不要加班。',{cash:-40,fame:3},{indie:5,cardStyle:'今日营业，明日另说'}));
- add('indie_card_b','个体成长','印卡：老板就是本人','−¥40 · 魅力 +2 · 名声 +1','独立老板版。',afford(40),()=>res('名片上的职务写着董事长兼财务兼保洁。印刷店老板说你们同行。',{cash:-40,charm:2,fame:1},{indie:5,cardStyle:'老板就是本人'}));
- add('indie_card_c','个体成长','印卡：互联网有记忆，余额没有','−¥40 · 名声 +1','打工文学版。',afford(40),()=>res('新卡片获得了姐妹群一致好评。有人提议把它印在工资条背面。',{cash:-40,fame:1},{indie:5,cardStyle:'互联网有记忆，余额没有'}));}
- if(s.indie===5)add('indie_content','个体成长','更新个人账号','直播礼物 ¥15～55 · 名声 +1 · 网络人气 +2 · 体力 −8','一人公司，全年无休。',energy,()=>res('有人发弹幕问你有没有团队。你说有，前台后台都是我。',{cash:rand(s,15,55),fame:1,online:2,energy:-8},{flags:['stream_started']}));
- }
  if(s.district===0&&has(s,'ting_revealed'))add('ting_pray','人物关系','参拜小婷','免费 · 体力 +6','小婷：别求财，先别急。',true,()=>res('你双手合十。小婷说：「随缘。」你说：「好的仙子。」你们对着一只塑料凳静坐了五分钟，世界突然不急着让你成功了。',{energy:6}));
  if(has(s,'gray_met')&&!has(s,'gray_declined')&&s.day>(s.last.gray_meet||s.grayMet||0)&&(!s.seen.includes('gray_absence')||s.day-(s.last.gray_absence||0)>=2))add('gray_date','人物关系','灰灰男：一起吃饭','−¥50 · 好感 +2（上限10） · 体力 +12','他说他不打工，工作打他。',(afford(50)||(grayPending(s)&&activeAccounts(s)>0)),()=>res('你们吃了顿饭。他接了三个电话，每个电话的开头都是「这事不能在电话里说」。',{cash:-50,energy:12},{gray:2}));
  for(const j of Object.keys(JOBS).filter(j=>j!=='solo'&&JOBS[j].tier===s.district&&s.job!==j)){
@@ -349,8 +341,6 @@ function pickEvent(s){
    const exclusive=intro.filter(e=>e.id!=='gray_meet');
    if(exclusive.length||intro.length)return choose(exclusive.length?exclusive:intro);
  }
- const serials=events.filter(e=>e.serial&&possible(e)).sort((a,b)=>(b.priority||0)-(a.priority||0)||a.id.localeCompare(b.id));
- if(serials.length)return serials[0];
  let risk=risks(s),r=rng(s),raidId=solo(s)?'scan':'raid';
  const lastRaid=Math.max(s.last.scan??-100,s.last.raid??-100);
  if(s.day>=3&&s.day-lastRaid>=Math.max(1,DATA.settings.raidCooldown??7)&&eligible(raidId,get(raidId)?.cooldown??7)&&r<risk.raid&&specialAvailable(raidId)&&chance(get(raidId)))return get(raidId);
@@ -615,7 +605,7 @@ function configuredOutcome(config,s,legacy){let branch=(config.branches||[]).fin
 function awardOutcome(s,o){if(o.end&&ACHIEVEMENTS.some(a=>a.id===o.end)){const unlocked=s.achievements??=[];if(!unlocked.includes(o.end)){unlocked.push(o.end);(s.achievementDays??={})[o.end]=s.day;}delete o.end;}return o;}
 function choiceFrom(c,original){return {id:c.id,hiddenWhenLocked:c.hiddenWhenLocked===true,hostSpend:c.hostSpend===true,title:c.title,hint:c.hint===null?(original?.hint??''):c.hint,legacyIndex:c.legacyIndex,ok:s=>(c.availability==='legacy'?(!original||original.ok(s)):true)&&conditionsPass(s,c.conditions),fn:s=>configuredOutcome(c,s,original?()=>original.fn(s):null)};}
 function configureData(d){DATA=d;DAYS=d.settings.days;DIST=d.settings.districts;reqs=d.settings.promotion;JOBS=Object.fromEntries(d.jobs.map(j=>[j.id,j]));clients=d.clients;CL=Object.fromEntries(clients.map(c=>[c.id,c]));SONGS=d.songs;
- events=d.events.map(def=>{const orig=ORIGINAL_EVENTS[def.id];return {id:def.id,title:def.title,body:def.body===null?(orig?.body||def.bodyExample||''):def.body,choices:def.choices.map(c=>choiceFrom(c,orig?.choices[c.legacyIndex])),enabled:def.system==='core'||def.enabled!==false,repeat:!!def.repeat,priority:def.priority||0,chance:def.chance??100,weight:def.weight??1,schedule:def.schedule||'normal',serial:!!def.serial,opening:!!def.opening,dayMessage:!!def.dayMessage,venueIntro:!!def.venueIntro,afterActions:Array.isArray(def.afterActions)?def.afterActions:[],maxWait:def.maxWait??3,cooldown:def.cooldown??d.settings.repeatCooldown??4,recruit:!!orig?.recruit,fallback:!!orig?.fallback,when:s=>def.enabled!==false&&def.trigger!=='linked'&&(def.trigger==='legacy'?(!orig?.when||orig.when(s)):true)&&conditionsPass(s,def.conditions)};});
+ events=d.events.map(def=>{const orig=ORIGINAL_EVENTS[def.id];return {id:def.id,title:def.title,body:def.body===null?(orig?.body||def.bodyExample||''):def.body,choices:def.choices.map(c=>choiceFrom(c,orig?.choices[c.legacyIndex])),enabled:def.system==='core'||def.enabled!==false,repeat:!!def.repeat,priority:def.priority||0,chance:def.chance??100,weight:def.weight??1,schedule:def.schedule||'normal',opening:!!def.opening,dayMessage:!!def.dayMessage,venueIntro:!!def.venueIntro,afterActions:Array.isArray(def.afterActions)?def.afterActions:[],maxWait:def.maxWait??3,cooldown:def.cooldown??d.settings.repeatCooldown??4,recruit:!!orig?.recruit,fallback:!!orig?.fallback,when:s=>def.enabled!==false&&def.trigger!=='linked'&&(def.trigger==='legacy'?(!orig?.when||orig.when(s)):true)&&conditionsPass(s,def.conditions)};});
  events.unshift(...makeKaraokeEvents());EV=Object.fromEntries(events.map(e=>[e.id,e]));
  const outcomes=d.endings.filter(e=>e.enabled!==false||e.id==='ordinary');
  const compile=e=>({id:e.id,name:e.name,desc:e.desc,hint:e.hint||'',test:s=>s.forcedEnd===e.id||(e.id==='ordinary'?true:(e.trigger==='legacy'?!!ORIGINAL_ENDS[e.id]?.test(s):e.trigger!=='linked')&&conditionsPass(s,e.conditions))});
