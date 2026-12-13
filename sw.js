@@ -1,10 +1,14 @@
-/* NIGHT SHIFT Service Worker: Network-First for HTML/JS (fresh updates on 1st load), Cache-First for binary assets. */
-const CACHE = 'ns-cache-v13-7';
-const ASSETS = ['./', './index.html', './data.js', './icons_titles.jpg', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
+/* NIGHT SHIFT Service Worker v13.8: zero-stale HTML/JS + instant binary asset cache. */
+const CACHE = 'ns-cache-v13-8';
+const ASSETS = ['./', './index.html', './data.js?v=13.8', './icons_titles.jpg', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
 const STATIC_RE = /\.(?:woff2|jpg|jpeg|png|webp|svg|ico)$/i;
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).catch(() => {}));
+  event.waitUntil(
+    caches.open(CACHE).then(cache =>
+      Promise.all(ASSETS.map(u => fetch(new Request(u, { cache: 'reload' })).then(r => { if (r && r.ok) return cache.put(u, r); }).catch(() => {})))
+    )
+  );
   self.skipWaiting();
 });
 
@@ -22,7 +26,6 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Binary static assets: Cache-First with silent refresh
   if (STATIC_RE.test(url.pathname)) {
     event.respondWith(
       caches.open(CACHE).then(cache =>
@@ -38,13 +41,13 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // HTML, JS, manifest: Network-First so new storylines & fixes apply on the very first load, with offline cache fallback
+  // HTML, JS, manifest: always check network fresh (cache:'no-cache'), fallback to exact cache only when offline
   event.respondWith(
     caches.open(CACHE).then(cache =>
-      fetch(req).then(res => {
+      fetch(req, { cache: 'no-cache' }).then(res => {
         if (res && res.ok && res.type === 'basic') cache.put(req, res.clone());
         return res;
-      }).catch(() => cache.match(req, { ignoreSearch: true }))
+      }).catch(() => cache.match(req))
     )
   );
 });
