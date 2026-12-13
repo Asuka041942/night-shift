@@ -105,7 +105,7 @@ function payFeedbackHTML(amount,record=false){const pos=amount>0,kind=pos?'posit
 function drawReceipt(r){let x=r.income;return `<div class="night-breakdown"><div class="kicker">夜班工资单</div>${x.why?`<p class="mini">${esc(x.why)}</p>`:''}${x.base?`<div class="receiptline"><span>${x.bizShift?'接待班费':'当班底薪'}</span><b>${money(x.base)}</b></div>`:''}<div class="receiptline"><span>${x.fixedPay?'额外工作报酬':'客卡收益'}</span><b>${money(x.gross)}</b></div>${x.tip?`<div class="receiptline"><span>额外小费</span><b>+${money(x.tip)}</b></div>`:''}${!x.fixedPay&&JOBS[x.j]?.cut?`<div class="receiptline"><span>门店抽成（${cut(x.j)}）</span><b>−${money(x.cut)}</b></div>`:''}${r.karaoke?`<div class="receiptline"><span>点歌奖惩</span><b>${signedMoney(x.songAdjustment||0)}</b></div>`:''}${x.held?`<div class="receiptline"><span>暂缓到账</span><b>−${money(x.held)}</b></div>`:''}${x.bizShift?`<div class="receiptline"><span>商K手环费</span><b>${signedMoney(-(x.ringFee||0))}</b></div>`:''}<div class="receiptline total"><span>夜班到账</span><b>${signedMoney(x.net)}</b></div></div>`;}
 function validSave(s){return s?.v===8&&['day','dayextra','night','hunt','client','result'].includes(s.phase)&&!!JOBS[s.job]&&s.district>=0&&s.district<3&&(!['dayextra','night'].includes(s.phase)||!!EV[s.event]&&EV[s.event].choices.some(c=>c.ok(s)))&&(s.phase!=='hunt'||Array.isArray(s.pending?.hunt)&&s.pending.hunt.length===3)&&(s.phase!=='client'||!!s.pending?.income?.card&&!!CL[s.pending.income.card])&&(s.phase!=='result'||!!s.result?.income);}
 function closeModal(){EndingPoster.close();modal.hidden=true;modal.innerHTML='';}
-function collection(){let a=archive(),b=cardArchive(),ac=achievementArchive();openModal('人生图鉴',`<h3>结局 ${a.length}/${ENDS.length}</h3><div class="archive">${ENDS.map(e=>`<div class="${a.includes(e.id)?'':'locked'}">${endingRarityBadge(e)}<b>${a.includes(e.id)?esc(e.name):'？？？'}</b><p>${a.includes(e.id)?esc(e.desc):esc(e.hint||'尝试不同的选择，探索这段人生。')}</p></div>`).join('')}</div><h3>成就 ${ac.length}/${ACHIEVEMENTS.length}</h3><div class="archive">${ACHIEVEMENTS.map(e=>`<div class="${ac.includes(e.id)?'':'locked'}"><b>${ac.includes(e.id)?esc(e.name):'？？？'}</b><p>${ac.includes(e.id)?esc(e.desc):esc(e.hint||'探索不同的人生经历。')}</p></div>`).join('')}</div><h3>客人 ${b.length}/${clients.length}</h3><div class="archive">${clients.map(c=>`<div class="${b.includes(c.id)?'':'locked'}"><span class="rarity r${c.r}">${c.r}</span><b>${b.includes(c.id)?esc(c.name):'？？？'}</b><p>${b.includes(c.id)?esc(c.desc):esc(({N:'普通客卡，日常营业中有机会遇见。',R:'稀有客卡，提升地盘与工作场所可增加遇见机会。',SR:'超稀有客卡，更高级的地盘和门店更容易遇见。',SSR:'极稀有客卡，高级场所的正常营业中机会更高。'})[c.r]||'继续营业，等待偶遇。')}</p></div>`).join('')}</div>`);}
+function collection(){let a=archive(),b=cardArchive(),ac=achievementArchive();openModal('人生图鉴',`<button class="secondary migrate-inline-btn" data-act="migrate-modal">${isOldOrigin()?'把这里的图鉴与成就迁到新域名 →':'换域名图鉴 / 成就没了？从旧网址一键找回 →'}</button><h3>结局 ${a.length}/${ENDS.length}</h3><div class="archive">${ENDS.map(e=>`<div class="${a.includes(e.id)?'':'locked'}">${endingRarityBadge(e)}<b>${a.includes(e.id)?esc(e.name):'？？？'}</b><p>${a.includes(e.id)?esc(e.desc):esc(e.hint||'尝试不同的选择，探索这段人生。')}</p></div>`).join('')}</div><h3>成就 ${ac.length}/${ACHIEVEMENTS.length}</h3><div class="archive">${ACHIEVEMENTS.map(e=>`<div class="${ac.includes(e.id)?'':'locked'}"><b>${ac.includes(e.id)?esc(e.name):'？？？'}</b><p>${ac.includes(e.id)?esc(e.desc):esc(e.hint||'探索不同的人生经历。')}</p></div>`).join('')}</div><h3>客人 ${b.length}/${clients.length}</h3><div class="archive">${clients.map(c=>`<div class="${b.includes(c.id)?'':'locked'}"><span class="rarity r${c.r}">${c.r}</span><b>${b.includes(c.id)?esc(c.name):'？？？'}</b><p>${b.includes(c.id)?esc(c.desc):esc(({N:'普通客卡，日常营业中有机会遇见。',R:'稀有客卡，提升地盘与工作场所可增加遇见机会。',SR:'超稀有客卡，更高级的地盘和门店更容易遇见。',SSR:'极稀有客卡，高级场所的正常营业中机会更高。'})[c.r]||'继续营业，等待偶遇。')}</p></div>`).join('')}</div>`);}
 function help(){openModal('公主的员工手册',`<p>最多${DAYS}天一局，可能因经济或精神压力提前离场。淡村路尾每天安排一次全天行动；探索天下人间后分为上午和下午。两个时段均可休息、消费、交友或提升；提升与事业合计每天限一次，睡觉可重复，其他同一行动每天限一次。下午可以免费逛街或直接结束白班。夜班仍每天一次。夜晚处理遭遇事件，然后结算底薪、客卡收益、抽成和生活费。每天自然恢复 ${DATA.settings.recovery.energy} 体力、${DATA.settings.recovery.mind} 精神。每班额外消耗精神：个体户5/8/11，场所8/11/15（随地盘）。精神低于30时客卡收益降20%，≤14触发休班事件；归零提前结束。每日生活费为 ¥${DATA.settings.living.join("/")}。余额低于负债红线（${DATA.settings.debtLimit.join("/")}）提前结束。</p><p>个体户不抽成但可能空军；进店需到达对应街区、满足最低天数和名声，再等待拉拢；两次邀约至少间隔2天，通常有底薪和更高的 SSR 概率，也可能空台、停业或欠薪。顶部风险为当班基础事件概率（休班、冷却、特殊事件等会影响实际触发）；停业可能持续三天，欠薪不会立刻补发。客卡为随机遇见，无付费抽卡。个体户部分夜班可选择街口来客，身份线索可能有误；争抢时魅力、战力与名声会影响额外损耗。门店保留原本的客卡流程。扫黄跨场所共享冷却；高级门店正常班次优先安排初遇人物。部分客人有专属互动：免费服务不收客卡费（在职底薪另计），可以恢复精神，但仍消耗体力并扣生活费；额外小费按门店抽成结算。SSR 概率为正常非空台客卡的概率，特殊事件可能改变结果。</p><p>点击首页地盘入口可查看探索下一地盘的天数、名声、存款与交通搬迁费要求，以及各场所的入职条件；探索新地盘后旧工作自动结束，需在新街区重新入职。所有价格、概率、名称和情节都是虚构游戏数值，不反映真实场所。</p><p>个体户成长从直播开始，网络人气独立于名声，直播可以积累网络人气并开启榜一与主播分支剧情。高级场所可能认识特别人物；选择会影响后续事件与结局。部分关键结局会提前结束本局。淡村路尾的小婷事件解锁参拜；普通KTV和商务KTV可触发点歌环节，选择客人喜欢的歌曲获得奖励，选错扣当晚收入；《舞女泪》不加钱也不扣钱，恢复${DATA.settings.selfSongMind}精神（当班消耗另计）。歌曲仅展示名称，不播放音频。</p><p>结局按条件优先级判定，每局一个。成就达到条件即解锁，可以同时获得多项，不会结束游戏或覆盖结局。图鉴在本浏览器保存；游戏本体完全免费、无内购抽卡，如需支持后续更新可通过爱发电自愿赞赏。</p>`);}
 const AFDIAN_URL='https://afdian.com/a/goldfishwork';
 function supportModal(){openModal('支持作者更新',`<div class="support-panel"><p>游戏本体完全免费、无内购抽卡。如果你喜欢《站街模拟器》，欢迎在爱发电请金鱼喝杯奶茶，支持后续新路线与新作品开发。</p><div class="support-qr-box"><img src="support_qr.png" width="196" height="196" alt="爱发电主页二维码" loading="lazy"></div><p class="support-tip">微信内可长按识别二维码，或点击下方直接前往</p><a class="primary support-link" href="${AFDIAN_URL}" target="_blank" rel="noopener noreferrer">前往爱发电主页 ↗</a><button type="button" class="secondary" data-act="support-copy">复制爱发电链接</button><p class="mini" id="support-copy-status"></p></div>`);}
@@ -447,7 +447,197 @@ function copyGameUrl(){
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(()=>done());}
  else done();
 }
-function home(){syncTheme(null);let saved=read(KEY),valid=validSave(saved);app.className='start';app.innerHTML=head()+`<section class="welcome"><div class="eyebrow">NIGHT SHIFT · 人生模拟</div><h1>公主请上班。<br>工资请到账。</h1><div class="welcome-number"><b>${DAYS}</b><span>天<br>一段夜班人生</span></div><div class="welcome-art" aria-hidden="true"><i></i><i></i><i></i></div><p>从淡村路尾出发。</p><div class="start-route">${DIST.map((d,i)=>`<span><b>0${i+1}</b>${esc(d)}</span>`).join(arrow())}</div>${valid?`<button class="primary" data-act="resume">继续第 ${saved.day} 天 ${arrow()}</button><button class="secondary" data-act="new">重新开始</button>`:`<button class="primary" data-act="new">开始人生 ${arrow()}</button>`}<button class="secondary" data-act="collection">${ico('book')} 图鉴 · 结局 ${archive().length}/${ENDS.length} · 成就 ${achievementArchive().length}/${ACHIEVEMENTS.length}</button>${shortcutButtonHTML('home')}</section>`+footer();}
+const NS_OLD_URL='https://asuka041942.github.io/night-shift/';
+const NS_NEW_URL='https://nightshift.goldfishwork.com/';
+const NS_MIGRATED_KEY='ns_migrated_v1';
+let nsPendingMigratedRun=null;
+function isOldOrigin(){try{return location.hostname==='asuka041942.github.io';}catch{return false;}}
+function localTransferSummary(){
+ const e=archive(),a=achievementArchive(),c=cardArchive(),saved=read(KEY),run=validSave(saved)?saved:null;
+ return {e,a,c,run,hasData:!!(e.length||a.length||c.length||run)};
+}
+function slimRunForTransfer(s){
+ if(!validSave(s))return null;
+ try{
+  const copy=JSON.parse(JSON.stringify(s));
+  delete copy.__nightStats;
+  if(JSON.stringify(copy).length>18000&&Array.isArray(copy.history)){
+   copy.history=copy.history.map(h=>{if(!h||typeof h!=='object')return h;const {ambient,...rest}=h;return rest;});
+  }
+  return copy;
+ }catch{return null;}
+}
+function encodeTransferCode(includeRun=true){
+ const info=localTransferSummary();
+ const payload={v:1,e:info.e,a:info.a,c:info.c};
+ if(includeRun&&info.run)payload.s=slimRunForTransfer(info.run);
+ const json=JSON.stringify(payload);
+ let bin='';
+ if(typeof TextEncoder==='function'){
+  const bytes=new TextEncoder().encode(json);
+  for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
+ }else bin=unescape(encodeURIComponent(json));
+ return 'NS1:'+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function decodeTransferCode(raw){
+ let str=String(raw||'').trim();
+ if(!str)return null;
+ const hashIdx=str.indexOf('#migrate=');
+ if(hashIdx>=0){try{str=decodeURIComponent(str.slice(hashIdx+9));}catch{str=str.slice(hashIdx+9);}}
+ str=str.replace(/\s+/g,'');
+ if(str.startsWith('NS1:')||str.startsWith('ns1:'))str=str.slice(4);
+ if(!str)return null;
+ const b64=str.replace(/-/g,'+').replace(/_/g,'/');
+ const pad=b64.length%4?'='.repeat(4-(b64.length%4)):'';
+ try{
+  const bin=atob(b64+pad);
+  let json='';
+  if(typeof TextDecoder==='function'){
+   const bytes=new Uint8Array(bin.length);
+   for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+   json=new TextDecoder().decode(bytes);
+  }else json=decodeURIComponent(escape(bin));
+  const obj=JSON.parse(json);
+  if(!obj||typeof obj!=='object'||obj.v!==1)return null;
+  return {
+   v:1,
+   e:Array.isArray(obj.e)?obj.e.filter(id=>ENDS.some(x=>x.id===id)):[],
+   a:Array.isArray(obj.a)?obj.a.filter(id=>ACHIEVEMENTS.some(x=>x.id===id)):[],
+   c:Array.isArray(obj.c)?obj.c.filter(id=>!!CL[id]):[],
+   s:obj.s&&validSave(obj.s)?obj.s:null
+  };
+ }catch{return null;}
+}
+function applyTransferPayload(p,source='code'){
+ if(!p)return null;
+ const prevE=archive(),prevA=achievementArchive(),prevC=cardArchive();
+ const mergedE=[...new Set([...prevE,...p.e])];
+ const mergedA=[...new Set([...prevA,...p.a])];
+ const mergedC=[...new Set([...prevC,...p.c])];
+ write(KEY+'_ends',mergedE);
+ write(KEY+'_achievements',mergedA);
+ write(KEY+'_cards',mergedC);
+ let runStatus='none';
+ nsPendingMigratedRun=null;
+ if(p.s){
+  const cur=read(KEY),hasCur=validSave(cur)||!!state;
+  if(!hasCur){write(KEY,p.s);runStatus='restored';}
+  else{nsPendingMigratedRun=p.s;runStatus='conflict';}
+ }
+ write(NS_MIGRATED_KEY,{at:Date.now(),source});
+ return {
+  endsTotal:mergedE.length,endsAdded:mergedE.length-prevE.length,
+  achsTotal:mergedA.length,achsAdded:mergedA.length-prevA.length,
+  cardsTotal:mergedC.length,cardsAdded:mergedC.length-prevC.length,
+  runStatus,incomingDay:p.s?.day||0
+ };
+}
+function showMigrationResult(r){
+ const curDay=(state||read(KEY))?.day||1;
+ const addTag=n=>n>0?`（新增 +${n}）`:'（已全部同步）';
+ const runNote=r.runStatus==='restored'
+  ?`<p class="mini">已同步恢复未完成的第 <b>${r.incomingDay}</b> 天对局进度，返回首页即可继续。</p>`
+  :r.runStatus==='conflict'
+  ?`<p class="mini">图鉴与成就已合并。检测到当前页面已有第 <b>${curDay}</b> 天对局，你可以保留当前进度，或切换为导入的第 <b>${r.incomingDay}</b> 天进度：</p>`
+  :'';
+ const btns=r.runStatus==='conflict'
+  ?`<button class="primary" data-act="close">完成 · 保留当前第 ${curDay} 天进度</button><button class="secondary" data-act="migrate-use-run">改用导入的第 ${r.incomingDay} 天进度</button><button class="secondary" data-act="collection">查看合并后的图鉴</button>`
+  :`<button class="primary" data-act="collection">查看合并后的图鉴 →</button><button class="secondary" data-act="close">返回</button>`;
+ openModal('迁移与合并完成',`<div class="detailrows"><div><span>结局图鉴</span><b>${r.endsTotal}/${ENDS.length}${addTag(r.endsAdded)}</b></div><div><span>成就图鉴</span><b>${r.achsTotal}/${ACHIEVEMENTS.length}${addTag(r.achsAdded)}</b></div><div><span>客卡图鉴</span><b>${r.cardsTotal}/${clients.length}${addTag(r.cardsAdded)}</b></div></div>${runNote}${btns}`);
+}
+function pushToNewDomain(){
+ const info=localTransferSummary();
+ if(!info.hasData){
+  openModal('当前旧网址暂无数据',`<p>这个浏览器的旧网址里没有找到结局、成就或对局存档，可以直接前往新域名开始游戏。</p><button class="primary" data-act="migrate-open-new">前往新域名 ${arrow()}</button><button class="secondary" data-act="close">关闭</button>`);
+  return;
+ }
+ const code=encodeTransferCode(true);
+ location.href=NS_NEW_URL+'#migrate='+encodeURIComponent(code);
+}
+function pullFromOldDomain(){
+ location.href=NS_OLD_URL+'#pull-to-new';
+}
+function openMigrateModal(statusMsg='',isErr=false){
+ const info=localTransferSummary(),old=isOldOrigin();
+ const topCard=old
+  ?`<div class="migrate-card"><h3>一键迁往新域名（推荐）</h3><p class="mini">已检测到本机旧网址数据：结局 ${info.e.length} · 成就 ${info.a.length} · 客卡 ${info.c.length}${info.run?` · 进行中第 ${info.run.day} 天`:''}。点下面按钮自动搬到新域名并与新数据合并。</p><button class="primary" data-act="migrate-push-new">一键迁移到新域名 →</button></div>`
+  :`<div class="migrate-card"><h3>方法 1 · 同浏览器一键从旧网址找回</h3><p class="mini">如果之前就在<b>当前浏览器</b>玩过旧版（asuka041942.github.io），点下面按钮会自动跳去旧网址打包并跳回这里，<b>与新数据自动合并，不覆盖</b>。</p><button class="primary" data-act="migrate-pull-old">一键从旧网址找回数据 →</button><p class="mini" style="opacity:.7">提示：如果跳过去停在旧版页面，刷新一下或在旧版首页点「一键迁移到新域名」即可。</p></div>`;
+ openModal('存档与图鉴迁移',`${topCard}<div class="migrate-card"><h3>方法 2 · 存档码导入 / 导出（跨浏览器 / 换手机）</h3><p class="mini">之前在<b>微信</b>里玩、现在换到 <b>Safari / Chrome</b> 打开？在旧网址复制存档码，回到这里粘贴即可合并全部结局与成就。</p><div class="row"><button class="secondary" data-act="migrate-copy:codex">复制图鉴与成就码</button>${info.run?`<button class="secondary" data-act="migrate-copy:full">复制含进度完整码</button>`:''}</div><textarea id="ns-export-code" class="migrate-box" rows="2" readonly hidden></textarea><textarea id="ns-import-code" class="migrate-box" rows="3" placeholder="在这里粘贴 NS1:... 存档码（自动合并图鉴，不覆盖）"></textarea><button class="secondary" data-act="migrate-import-code">合并导入存档码</button><p id="ns-migrate-status" class="mini migrate-status${isErr?' err':''}">${esc(statusMsg)}</p></div>`);
+}
+function copyTransferCode(includeRun){
+ const info=localTransferSummary();
+ if(!info.hasData){
+  const st=document.getElementById('ns-migrate-status');
+  if(st){st.className='mini migrate-status err';st.textContent='当前浏览器还没有可导出的图鉴或存档。';}
+  return;
+ }
+ const code=encodeTransferCode(includeRun);
+ const box=document.getElementById('ns-export-code');
+ const st=document.getElementById('ns-migrate-status');
+ if(box){box.hidden=false;box.value=code;try{box.focus();box.select();}catch{}}
+ const done=ok=>{if(st){st.className='mini migrate-status';st.textContent=ok?`已复制${includeRun?'完整存档码':'图鉴与成就码'}（共 ${code.length} 字），去新域名粘贴导入即可。`:'已生成存档码在上方输入框，请长按全选复制。';}};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(()=>done(true)).catch(()=>done(false));}
+ else done(false);
+}
+function importTransferCodeFromInput(){
+ const input=document.getElementById('ns-import-code');
+ const st=document.getElementById('ns-migrate-status');
+ const p=decodeTransferCode(input?.value||'');
+ if(!p){
+  if(st){st.className='mini migrate-status err';st.textContent='存档码格式不对或不完整，请确认复制了整段 NS1:... 内容。';}
+  return;
+ }
+ if(!p.e.length&&!p.a.length&&!p.c.length&&!p.s){
+  if(st){st.className='mini migrate-status err';st.textContent='这段存档码里没有查到任何图鉴或对局数据。';}
+  return;
+ }
+ const res=applyTransferPayload(p,'code');
+ if(!state)home();
+ showMigrationResult(res);
+}
+function migrateHomeButtonHTML(){
+ const info=localTransferSummary();
+ if(isOldOrigin()){
+  if(!info.hasData)return '';
+  return `<button class="secondary migrate-banner" data-act="migrate-push-new">检测到旧网址数据（结局 ${info.e.length} · 成就 ${info.a.length}）· 一键迁到新域名 ${arrow()}</button>`;
+ }
+ if(read(NS_MIGRATED_KEY))return '';
+ return `<button class="secondary migrate-inline-btn" data-act="migrate-modal" style="margin-bottom:0">换域名数据没了？从旧网址找回存档与图鉴</button>`;
+}
+function handleMigrationHash(){
+ const rawHash=String(location.hash||'');
+ if(!rawHash)return;
+ if(rawHash==='#pull-to-new'&&(isOldOrigin()||String(location.search||'').includes('testPull=1'))){
+  window.__nsEarlyAct=null;
+  const info=localTransferSummary();
+  if(info.hasData){
+   location.replace(NS_NEW_URL+'#migrate='+encodeURIComponent(encodeTransferCode(true)));
+  }else{
+   location.replace(NS_NEW_URL+'#migrate=empty');
+  }
+  return;
+ }
+ if(rawHash.startsWith('#migrate=')){
+  window.__nsEarlyAct=null;
+  const token=rawHash.slice(9);
+  try{history.replaceState(null,'',location.pathname+location.search);}catch{try{location.hash='';}catch{}}
+  if(token==='empty'){
+   openModal('未在当前浏览器的旧网址查到记录',`<p>当前浏览器在旧网址（asuka041942.github.io）里没有查到存档或图鉴。</p><p class="mini">常见原因：之前是在<b>微信内置浏览器</b>、<b>桌面快捷方式</b>或<b>另一款浏览器</b>里玩的（不同浏览器的本地数据互相隔离）。</p><p class="mini">解决办法：用当初玩过的那个浏览器打开旧网址，点首页或菜单里的<b>「复制图鉴与成就码」</b>，再回到这里粘贴导入即可找回！</p><button class="primary" data-act="migrate-modal">去粘贴存档码</button><button class="secondary" data-act="close">知道了</button>`);
+   return;
+  }
+  let decodedStr=token;
+  try{decodedStr=decodeURIComponent(token);}catch{}
+  const p=decodeTransferCode(decodedStr);
+  if(!p){
+   openModal('迁移数据解析失败',`<p>链接中的迁移数据不完整，可以改用「复制存档码」手动粘贴导入。</p><button class="primary" data-act="migrate-modal">打开存档迁移</button><button class="secondary" data-act="close">关闭</button>`);
+   return;
+  }
+  const res=applyTransferPayload(p,'url');
+  if(!state)home();
+  showMigrationResult(res);
+ }
+}
+function home(){syncTheme(null);let saved=read(KEY),valid=validSave(saved);app.className='start';app.innerHTML=head()+`<section class="welcome"><div class="eyebrow">NIGHT SHIFT · 人生模拟</div><h1>公主请上班。<br>工资请到账。</h1><div class="welcome-number"><b>${DAYS}</b><span>天<br>一段夜班人生</span></div><div class="welcome-art" aria-hidden="true"><i></i><i></i><i></i></div><p>从淡村路尾出发。</p><div class="start-route">${DIST.map((d,i)=>`<span><b>0${i+1}</b>${esc(d)}</span>`).join(arrow())}</div>${valid?`<button class="primary" data-act="resume">继续第 ${saved.day} 天 ${arrow()}</button><button class="secondary" data-act="new">重新开始</button>`:`<button class="primary" data-act="new">开始人生 ${arrow()}</button>`}<button class="secondary" data-act="collection">${ico('book')} 图鉴 · 结局 ${archive().length}/${ENDS.length} · 成就 ${achievementArchive().length}/${ACHIEVEMENTS.length}</button>${migrateHomeButtonHTML()}${shortcutButtonHTML('home')}</section>`+footer();}
 function shiftTop(s,label){return `<div class="shift-top"><div class="loc-btn"><span class="loc-dot"></span>${locationLabel(s)}<span class="day-inline clash-num">· DAY ${String(s.day).padStart(2,'0')}/${DAYS} · ${esc(label)}</span></div><button class="icon-ghost" data-act="menu" aria-label="菜单">${nsChromeIcon('gear',16)}</button></div>`;}
 function shiftVitals(s){return `<div class="shift-vitals">${[['cash','cash'],['energy','bolt'],['mind','heartSolid']].map(([k,i])=>`<div class="${(k==='cash'?s.cash<0:(k==='energy'?s.energy<20:s.mind<30))?'low':''}">${k==='mind'?`<span class="mind-heart">${nsChromeIcon(i,14)}</span>`:nsChromeIcon(i,14)}<span>${STATS[k]}</span><b class="clash-num">${k==='cash'?money(s[k]):s[k]}</b></div>`).join('')}</div>`;}
 /* NS_V10_15 */
@@ -484,6 +674,7 @@ function promotionSuccess(s){openModal('探索成功',`<div class="promotionhero
 function territory(){let s=state;if(!s)return;openModal('探索与场所',promotionCard(s,true)+`<div class="venue-list">${DIST.map((d,i)=>{const req=reqs[i];const mv=i>0?(DATA.settings.moveCost[i-1]??0):0;const distNote=i===0?'初始出发地':`探索条件：第 ${req[2]} 天起 · 名声 ≥ ${req[0]} · 存款 ≥ ¥${req[1]} · 搬迁费 ¥${mv}`;return `<section><div class="sectionhead"><h3>${esc(d)}</h3><span>${i<=s.district?'已探索':'未解锁'}</span></div><p class="mini" style="margin:-4px 0 8px">${esc(distNote)}</p>${Object.values(JOBS).filter(j=>j.tier===i).map(j=>{const r=jobReqInfo(s,j.id);return `<div class="venue venue-detail"><div class="venue-top">${ico(i<=s.district?'job':'lock')}<strong>${esc(j.name)}</strong><span class="venue-state">${esc(r.status)}</span></div><div class="venue-meta">入职：${esc(r.summary)}</div><div class="venue-pay">底薪 ${money(j.base)} · 客卡抽成 ${cut(j.id)} · SSR ${j.rar[3]}%</div></div>`;}).join('')}</section>`;}).join('')}</div>`);}
 function endScreen(){let s=state,e=ENDS.find(x=>x.id===s.ending)||ENDS.find(x=>x.id==='ordinary'),tier=endingRarity(e),tone=new Set(['missing','insolvent','burnout','debt']).has(e.id)?'quiet':e.id==='gray_spy'?'secret':'normal';app.innerHTML=head(s)+`<section class="endingpage" data-ending-tier="${tier}" data-ending-tone="${tone}"><div class="ending-tier-head"><div class="eyebrow">ENDING · ${s.day}/${DAYS} DAYS</div>${endingRarityBadge(e,true)}</div><div class="unlockicon">${nsChromeIcon('trophy',28)}</div><h1 class="endtitle">${esc(e.name)}</h1><p class="story">${esc(e.desc)}</p><div class="resultmoney"><span>最终存款</span><b>${money(s.cash)}</b></div>${statsHTML(s)}<div class="detailrows"><div><span>本局结识人物</span><b>${knownNpcs(s).length} 人</b></div><div><span>最后地盘</span><b>${esc(DIST[s.district])}</b></div><div><span>最终身份</span><b>${esc(job(s).name)}</b></div><div><span>累计到账</span><b>${money(s.earned)}</b></div><div><span>SSR / 结局图鉴</span><b>${s.ssr} / ${archive().length}</b></div>${((s.actionCounts?.stream||0)+(s.actionCounts?.indie_content||0))?`<div><span>累计直播</span><b>${(s.actionCounts?.stream||0)+(s.actionCounts?.indie_content||0)} 次</b></div>`:''}</div>${achievementHTML(s)}<button class="primary" data-act="share">生成结局分享图</button><div class="row"><button class="secondary" data-act="new">再来一世</button><button class="secondary" data-act="collection">图鉴</button></div><button type="button" class="secondary support-entry" data-act="support">${nsChromeIcon('heartSolid',14)} 支持作者更新 · 爱发电</button>${shortcutButtonHTML('end')}${logs(s)}<details><summary>本局人物经历</summary>${relationshipHTML(s)}</details></section>`+footer();}
 // A single event delegation path for both the dashboard and the modal sheets.
-document.addEventListener('click',ev=>{let b=ev.target.closest('button[data-act]');if(!b||b.disabled)return;let a=b.dataset.act;if(a==='new'){if(state&&state.phase!=='end'||!state&&validSave(read(KEY))){openModal('重新开始？','<p>本局进度会被覆盖，图鉴保留。</p><button class="primary" data-act="confirmnew">确认重开</button>');}else begin();return;}if(a==='confirmnew'){begin();return;}if(a==='resume'){let s=read(KEY);if(validSave(s)){s.online??=0;state=s;resetDayUI();closeModal();render();window.scrollTo(0,0);}return;}if(a==='stats-on-start'||a==='stats-off-start'){window.NightStats?.setConsent(a==='stats-on-start');begin();return;}if(a==='stats-config'||a==='stats-enable'||a==='stats-disable'){if(a!=='stats-config')window.NightStats?.setConsent(a==='stats-enable');const t=window.NightStats;openModal('匿名游戏统计',`<p>${esc(t?.settingsText()||'匿名统计：未配置')}</p><p>${esc(t?.privacyText||'')}</p>${t?.configured?`<button class="secondary" data-act="${t.consent()?'stats-disable':'stats-enable'}">${t.consent()?'关闭统计':'允许新局匿名统计'}</button>`:''}`);return;}if(a==='menu'){openModal('设置',`<button class="secondary" data-act="stats-config">${esc(window.NightStats?.settingsText()||'匿名统计')}</button><button class="secondary" data-act="relationships">人物关系</button><button class="secondary" data-act="collection">结局／成就／客卡图鉴</button><button class="secondary" data-act="help">玩法规则</button><button class="secondary" data-act="support">支持作者更新（爱发电）</button><button class="secondary" data-act="home">返回标题页（自动存档）</button><button class="secondary" data-act="new">重新开始</button><p class="mini" style="text-align:center;margin-top:8px;opacity:.55">版本 v14.0 · 结局 ${ENDS.length} · 成就 ${ACHIEVEMENTS.length}</p>`);return;}if(a==='home'){save();state=null;closeModal();home();window.scrollTo(0,0);return;}if(a==='close'){closeModal();return;}if(a==='collection'){collection();return;}if(a==='install-shortcut'){triggerInstallShortcut();return;}if(a==='copy-url'){copyGameUrl();return;}if(a==='help'){help();return;}if(a==='support'){supportModal();return;}if(a==='support-copy'){const st=document.getElementById('support-copy-status');const done=ok=>{if(st)st.textContent=ok?'已复制链接：'+AFDIAN_URL:'复制失败，请手动访问：'+AFDIAN_URL;};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(AFDIAN_URL).then(()=>done(true)).catch(()=>done(false));}else{done(false);}return;}if(a==='share'){share();return;}if(a.startsWith('share-')){EndingPoster.act(a);return;}if(!state)return;if(a==='encounter-next'){if(needsEncounter(state)){state.encounterReadDay=state.day;render();window.scrollTo(0,0);}return;}if(needsEncounter(state)&&(/^(hunt:|client:|next$)/.test(a)))return;if(a==='dashboard'){closeModal();if(state.phase==='day'){resetDayUI();render();}window.scrollTo(0,0);return;}if(a==='territory'){territory();return;}if(a==='relationships'){relationships();return;}if(a.startsWith('relationship-action:')&&state.phase==='day'){let id=a.slice('relationship-action:'.length);if(actions(state).some(x=>x.id===id&&x.ok)){closeModal();dayView='choose';activeGroup='social';selectedAction=id;renderDashboard(state);}return;}if(a==='relationship-actions'&&state.phase==='day'){closeModal();dayView='choose';activeGroup='social';selectedAction=null;renderDashboard(state);return;}if(a==='finance'){openModal('收支账本',financeHTML(state));return;}if(a.startsWith('finance-do:')){if(financeAct(state,a.slice(11))){render();openModal('收支账本',financeHTML(state));}return;}if(a==='next'&&state.forcedEnd==='insolvent'&&financeOptions(state).some(x=>x.kind==='borrow')){openModal('不借款，结束本局？','<p>余额已经低于生活保障线。你仍有可用借款机会。</p><button class="primary" data-act="finance">查看借款</button><button class="secondary" data-act="finance-end">不借款，查看结局</button>');return;}if(a==='finance-end'){if(state.phase==='result'&&state.forcedEnd==='insolvent'){nextDay(state);closeModal();render();window.scrollTo(0,0);}return;}if(a==='ledger'){openModal('账单',`<button class="secondary" data-act="finance">查看存款与欠款</button><div class="resultmoney"><span>当前余额</span><b>${money(state.cash)}</b></div>${state.history.length?logs(state).replace('<details>','<details open>'):'<p class="mini">还没有夜班流水。</p>'}`);return;}if(a.startsWith('stat-detail:')){showGrowthDetail(state,a.slice(12));return;}if(a==='status'){openModal('工作与状态',detailsHTML(state)+'<button class="secondary" data-act="relationships">查看人物关系</button>');return;}if(a==='open-actions'&&state.phase==='day'){dayView='choose';selectedAction=null;renderDashboard(state);return;}if(a==='back-actions'&&state.phase==='day'){resetDayUI();renderDashboard(state);return;}if(a.startsWith('group:')&&state.phase==='day'){activeGroup=a.slice(6);selectedAction=null;dayView='choose';renderDashboard(state);return;}if(a.startsWith('select-action:')&&state.phase==='day'){let id=a.slice(14);let item=actions(state).find(x=>x.id===id&&x.ok);if(item){let y=app.querySelector('.actionlist')?.scrollTop||0;selectedAction=id;renderDashboard(state);app.querySelector('.actionlist').scrollTop=y;}return;}if(a==='confirm-action'&&state.phase==='day'){if(!selectedAction)return;if(selectedAction==='gray_date'&&quietGrayRisk(state)){quietGrayConfirm(state);return;}a='day:'+selectedAction;}if(a==='enter-dayextra'&&state.phase==='dayextra'&&state.awaitDayExtra){delete state.awaitDayExtra;render();window.scrollTo(0,0);return;}if(a==='enter-night'&&state.phase==='night'&&state.awaitNight){delete state.awaitNight;resetDayUI();render();window.scrollTo(0,0);return;}if(a==='promote-confirm'){showPromotion();return;}let before=state.district;let changed=a==='skip-free'?skipFree(state):a.startsWith('day:')?dayAct(state,a.slice(4)):a.startsWith('night:')?nightAct(state,Number(a.slice(6))):a.startsWith('hunt:')?huntAct(state,Number(a.slice(5))):a.startsWith('client:')?clientAct(state,Number(a.slice(7))):a==='next'?nextDay(state):false;if(changed){if(a.startsWith('day:')&&state.phase==='night')state.awaitNight=true;if(a==='skip-free'&&state.phase==='night')delete state.awaitNight;if(a==='next')delete state.awaitNight;resetDayUI();closeModal();render();window.scrollTo(0,0);if(state.district>before&&state.phase!=='end')promotionSuccess(state);}});
-window.__game={fresh,actions,dayAct,skipFree,dayStage,dayCapacity,dayRemaining,nightAct,huntAct,huntOptions,clientAct,clientOptions,serviceQuote,nextDay,EV,JOBS,DIST,ENDS,clients,odds,risks,livingCost,canMove,pickEvent,finish};
+document.addEventListener('click',ev=>{let b=ev.target.closest('button[data-act]');if(!b||b.disabled)return;let a=b.dataset.act;if(a==='new'){if(state&&state.phase!=='end'||!state&&validSave(read(KEY))){openModal('重新开始？','<p>本局进度会被覆盖，图鉴保留。</p><button class="primary" data-act="confirmnew">确认重开</button>');}else begin();return;}if(a==='confirmnew'){begin();return;}if(a==='resume'){let s=read(KEY);if(validSave(s)){s.online??=0;state=s;resetDayUI();closeModal();render();window.scrollTo(0,0);}return;}if(a==='stats-on-start'||a==='stats-off-start'){window.NightStats?.setConsent(a==='stats-on-start');begin();return;}if(a==='stats-config'||a==='stats-enable'||a==='stats-disable'){if(a!=='stats-config')window.NightStats?.setConsent(a==='stats-enable');const t=window.NightStats;openModal('匿名游戏统计',`<p>${esc(t?.settingsText()||'匿名统计：未配置')}</p><p>${esc(t?.privacyText||'')}</p>${t?.configured?`<button class="secondary" data-act="${t.consent()?'stats-disable':'stats-enable'}">${t.consent()?'关闭统计':'允许新局匿名统计'}</button>`:''}`);return;}if(a==='menu'){openModal('设置',`<button class="secondary" data-act="migrate-modal">存档与图鉴迁移（旧网址找回）</button><button class="secondary" data-act="stats-config">${esc(window.NightStats?.settingsText()||'匿名统计')}</button><button class="secondary" data-act="relationships">人物关系</button><button class="secondary" data-act="collection">结局／成就／客卡图鉴</button><button class="secondary" data-act="help">玩法规则</button><button class="secondary" data-act="support">支持作者更新（爱发电）</button><button class="secondary" data-act="home">返回标题页（自动存档）</button><button class="secondary" data-act="new">重新开始</button><p class="mini" style="text-align:center;margin-top:8px;opacity:.55">版本 v14.1 · 结局 ${ENDS.length} · 成就 ${ACHIEVEMENTS.length}</p>`);return;}if(a==='migrate-modal'){openMigrateModal();return;}if(a==='migrate-pull-old'){pullFromOldDomain();return;}if(a==='migrate-push-new'){pushToNewDomain();return;}if(a==='migrate-open-new'){location.href=NS_NEW_URL;return;}if(a==='migrate-copy:codex'){copyTransferCode(false);return;}if(a==='migrate-copy:full'){copyTransferCode(true);return;}if(a==='migrate-import-code'){importTransferCodeFromInput();return;}if(a==='migrate-use-run'){if(nsPendingMigratedRun&&validSave(nsPendingMigratedRun)){nsPendingMigratedRun.online??=0;write(KEY,nsPendingMigratedRun);state=nsPendingMigratedRun;nsPendingMigratedRun=null;resetDayUI();closeModal();render();window.scrollTo(0,0);}return;}if(a==='home'){save();state=null;closeModal();home();window.scrollTo(0,0);return;}if(a==='close'){closeModal();return;}if(a==='collection'){collection();return;}if(a==='install-shortcut'){triggerInstallShortcut();return;}if(a==='copy-url'){copyGameUrl();return;}if(a==='help'){help();return;}if(a==='support'){supportModal();return;}if(a==='support-copy'){const st=document.getElementById('support-copy-status');const done=ok=>{if(st)st.textContent=ok?'已复制链接：'+AFDIAN_URL:'复制失败，请手动访问：'+AFDIAN_URL;};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(AFDIAN_URL).then(()=>done(true)).catch(()=>done(false));}else{done(false);}return;}if(a==='share'){share();return;}if(a.startsWith('share-')){EndingPoster.act(a);return;}if(!state)return;if(a==='encounter-next'){if(needsEncounter(state)){state.encounterReadDay=state.day;render();window.scrollTo(0,0);}return;}if(needsEncounter(state)&&(/^(hunt:|client:|next$)/.test(a)))return;if(a==='dashboard'){closeModal();if(state.phase==='day'){resetDayUI();render();}window.scrollTo(0,0);return;}if(a==='territory'){territory();return;}if(a==='relationships'){relationships();return;}if(a.startsWith('relationship-action:')&&state.phase==='day'){let id=a.slice('relationship-action:'.length);if(actions(state).some(x=>x.id===id&&x.ok)){closeModal();dayView='choose';activeGroup='social';selectedAction=id;renderDashboard(state);}return;}if(a==='relationship-actions'&&state.phase==='day'){closeModal();dayView='choose';activeGroup='social';selectedAction=null;renderDashboard(state);return;}if(a==='finance'){openModal('收支账本',financeHTML(state));return;}if(a.startsWith('finance-do:')){if(financeAct(state,a.slice(11))){render();openModal('收支账本',financeHTML(state));}return;}if(a==='next'&&state.forcedEnd==='insolvent'&&financeOptions(state).some(x=>x.kind==='borrow')){openModal('不借款，结束本局？','<p>余额已经低于生活保障线。你仍有可用借款机会。</p><button class="primary" data-act="finance">查看借款</button><button class="secondary" data-act="finance-end">不借款，查看结局</button>');return;}if(a==='finance-end'){if(state.phase==='result'&&state.forcedEnd==='insolvent'){nextDay(state);closeModal();render();window.scrollTo(0,0);}return;}if(a==='ledger'){openModal('账单',`<button class="secondary" data-act="finance">查看存款与欠款</button><div class="resultmoney"><span>当前余额</span><b>${money(state.cash)}</b></div>${state.history.length?logs(state).replace('<details>','<details open>'):'<p class="mini">还没有夜班流水。</p>'}`);return;}if(a.startsWith('stat-detail:')){showGrowthDetail(state,a.slice(12));return;}if(a==='status'){openModal('工作与状态',detailsHTML(state)+'<button class="secondary" data-act="relationships">查看人物关系</button>');return;}if(a==='open-actions'&&state.phase==='day'){dayView='choose';selectedAction=null;renderDashboard(state);return;}if(a==='back-actions'&&state.phase==='day'){resetDayUI();renderDashboard(state);return;}if(a.startsWith('group:')&&state.phase==='day'){activeGroup=a.slice(6);selectedAction=null;dayView='choose';renderDashboard(state);return;}if(a.startsWith('select-action:')&&state.phase==='day'){let id=a.slice(14);let item=actions(state).find(x=>x.id===id&&x.ok);if(item){let y=app.querySelector('.actionlist')?.scrollTop||0;selectedAction=id;renderDashboard(state);app.querySelector('.actionlist').scrollTop=y;}return;}if(a==='confirm-action'&&state.phase==='day'){if(!selectedAction)return;if(selectedAction==='gray_date'&&quietGrayRisk(state)){quietGrayConfirm(state);return;}a='day:'+selectedAction;}if(a==='enter-dayextra'&&state.phase==='dayextra'&&state.awaitDayExtra){delete state.awaitDayExtra;render();window.scrollTo(0,0);return;}if(a==='enter-night'&&state.phase==='night'&&state.awaitNight){delete state.awaitNight;resetDayUI();render();window.scrollTo(0,0);return;}if(a==='promote-confirm'){showPromotion();return;}let before=state.district;let changed=a==='skip-free'?skipFree(state):a.startsWith('day:')?dayAct(state,a.slice(4)):a.startsWith('night:')?nightAct(state,Number(a.slice(6))):a.startsWith('hunt:')?huntAct(state,Number(a.slice(5))):a.startsWith('client:')?clientAct(state,Number(a.slice(7))):a==='next'?nextDay(state):false;if(changed){if(a.startsWith('day:')&&state.phase==='night')state.awaitNight=true;if(a==='skip-free'&&state.phase==='night')delete state.awaitNight;if(a==='next')delete state.awaitNight;resetDayUI();closeModal();render();window.scrollTo(0,0);if(state.district>before&&state.phase!=='end')promotionSuccess(state);}});
+window.__game={fresh,actions,dayAct,skipFree,dayStage,dayCapacity,dayRemaining,nightAct,huntAct,huntOptions,clientAct,clientOptions,serviceQuote,nextDay,EV,JOBS,DIST,ENDS,clients,odds,risks,livingCost,canMove,pickEvent,finish,encodeTransferCode,decodeTransferCode,applyTransferPayload};
 home();
+handleMigrationHash();
