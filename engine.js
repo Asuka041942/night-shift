@@ -107,7 +107,7 @@ const recruit=(j,day,body,priority=90)=>E('offer_'+j,`收到拉拢：${JOBS[j].n
  C('入职！从此有组织有纪律',`明晚起入职 · 每班底薪 ${money(JOBS[j].base)} · 抽成 ${cut(j)}`,s=>res('你被拉进了工作群。群公告第一条：严禁在群内讨论工资。',{fame:1},{offers:[j],job:j})),
  C('先把领班的微信加上','保留入职机会 · 继续目前工作',s=>res('你把备注改成了「可能的甲方」。',{fame:1},{offers:[j]})),
  C('谢邀，暂时灵活就业','继续目前工作 · 名声 +1',s=>res('自由诚可贵，底薪价更高。你决定再考虑考虑。',{fame:1},{offers:[j]}))
-],{when:s=>s.district===JOBS[j].tier&&s.day>=(DATA.settings.offerDays[j]??day)&&s.day-s.arrived>=({foot:3,hair:5,ktv:2,club:2,biz:4}[j])&&s.day-s.lastOffer>=3&&s.fame>=([2,6,12][s.district])&&!has(s,'offer_'+j)&&s.job!==j,priority:0,recruit:true});
+],{when:s=>s.district===JOBS[j].tier&&s.day>=(DATA.settings.offerDays[j]??day)&&s.day-s.arrived>=({foot:2,hair:3,ktv:1,club:1,biz:1}[j])&&s.day-s.lastOffer>=2&&s.fame>=([2,6,12][s.district])&&!has(s,'offer_'+j)&&s.job!==j,priority:0,recruit:true});
 let SONGS=DATA.songs;
 const songCash=s=>DATA.settings.songReward[s.job]??40;
 const makeKaraokeEvents=()=>SONGS.map(k=>E('song_'+k.id,'点歌台 · '+k.who,k.clue,[
@@ -348,19 +348,21 @@ function pickEvent(s){
  if(s.day>=3&&s.day-lastRaid>=Math.max(1,DATA.settings.raidCooldown??7)&&eligible(raidId,get(raidId)?.cooldown??7)&&r<risk.raid&&specialAvailable(raidId)&&chance(get(raidId)))return get(raidId);
  if(!solo(s)&&s.day>=4&&eligible('delay',get('delay')?.cooldown??2)&&r>=risk.raid&&r<risk.raid+risk.delay&&specialAvailable('delay')&&chance(get('delay')))return get('delay');
  if(s.arrears>0&&s.day-s.arrearsSince>=3&&eligible('payback',get('payback')?.cooldown??3)&&rng(s)<.35&&specialAvailable('payback')&&chance(get('payback')))return get('payback');
+ const karaoke=get('k歌');
+ if(possible(karaoke)&&chance(karaoke)&&!s.seen.includes('k歌'))return karaoke;
  const reserved=new Set(['scan','raid','delay','payback','first','closed','tired','burnout','broke','final','ordinary','indie_gift']);
  const stories=events.filter(e=>!reserved.has(e.id)&&e.schedule==='story'&&possible(e));
  const due=storyQueue(s,stories);if(due.length)return due[0];
  const early=['street_bag','street_harass'].map(get).filter(e=>e&&possible(e)&&chance(e));
  if(early.length&&rng(s)<.28)return choose(early);
- const offer=stories.filter(e=>e.recruit&&chance(e));if(offer.length&&rng(s)<.52)return choose(offer);
+ const offer=stories.filter(e=>e.recruit&&chance(e));if(offer.length&&rng(s)<.65)return choose(offer);
+ if(possible(karaoke)&&chance(karaoke)&&rng(s)<(DATA.settings.karaokeChance??48)/100)return karaoke;
  const plot=stories.filter(e=>!e.recruit&&chance(e));if(plot.length&&rng(s)<.70)return choose(plot);
  if(s.day===DAYS)return get('final');
  if(s.cash<0&&eligible('broke',3)&&rng(s)<.35&&specialAvailable('broke')&&chance(get('broke')))return get('broke');
  let pool=events.filter(e=>!e.fallback&&!reserved.has(e.id)&&possible(e)&&e.id!=='k歌'&&chance(e));
- // Exhaust unseen content before repeatables. Karaoke can still recur, but less frequently.
+ // Exhaust unseen content before repeatables.
  const unseen=pool.filter(e=>!s.seen.includes(e.id));
- const karaoke=get('k歌');if(possible(karaoke)&&chance(karaoke)&&rng(s)<(DATA.settings.karaokeChance??24)/100)return karaoke;
  if(unseen.length){const urgent=unseen.filter(e=>(e.priority||0)>=65);return choose(urgent.length&&rng(s)<.42?urgent:unseen);}
  if(pool.length)return choose(pool);
  return get('ordinary');
