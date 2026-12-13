@@ -1,6 +1,6 @@
-/* NIGHT SHIFT Service Worker v14.9: post-window symptom progression, income/vital debuffs & crisis theme. */
-const CACHE = 'ns-cache-v14-9';
-const ASSETS = ['./', './index.html', './data.js?v=14.9', './icons_titles.jpg', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
+/* NIGHT SHIFT Service Worker v15.0: Ah-Jie lavender marriage & rainbow economy arc (3 endings, 4 achievements). */
+const CACHE = 'ns-cache-v15-0';
+const ASSETS = ['./', './index.html', './data.js?v=15.0', './icons_titles.jpg', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
 const STATIC_RE = /\.(?:woff2|jpg|jpeg|png|webp|svg|ico)$/i;
 
 self.addEventListener('install', event => {
