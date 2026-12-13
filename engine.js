@@ -38,6 +38,27 @@ const INDIE=['散户','初代主播','收获打赏','社交好友','自媒体人
 const highJob=s=>['club','biz'].includes(s.job)&&!closed(s);
 const skill=(s,n)=>s.charm>=n;
 function join(s,j){s.job=j;set(s,'job_'+j);}
+const JOB_STAY_REQ={foot:2,hair:3,ktv:1,club:1,biz:1};
+const JOB_DEFAULT_DAY={foot:2,hair:3,ktv:6,club:10,biz:12};
+function jobReqInfo(s,j){
+ const q=JOBS[j];if(!q||q.tier<0)return {summary:'',status:'',missing:[]};
+ const minDay=DATA.settings.offerDays?.[j]??JOB_DEFAULT_DAY[j]??1;
+ const stayNeed=JOB_STAY_REQ[j]??1;
+ const fameNeed=[2,6,12][q.tier]??0;
+ const parts=[minDay>1?`第 ${minDay} 天起`:``,`本区住满 ${stayNeed} 天`,`名声 ≥ ${fameNeed}`,'夜班收到拉拢'].filter(Boolean);
+ const missing=[];
+ if(s){
+  if(s.district<q.tier)missing.push(`需先探索${DIST[q.tier]}`);
+  else if(s.district===q.tier){
+   if(s.day<minDay)missing.push(`需到第 ${minDay} 天`);
+   const stayLeft=stayNeed-(s.day-s.arrived);
+   if(stayLeft>0)missing.push(`还需在本区待 ${stayLeft} 天`);
+   if(s.fame<fameNeed)missing.push(`还差名声 ${fameNeed-s.fame}`);
+  }
+ }
+ const status=!s||s.district<q.tier?'未解锁':s.job===j?'在职':(s.closed[j]||0)>=s.day?`停业至 D${s.closed[j]}`:offerable(s,j)?'可入职':missing.length?missing[0]:'条件已齐 · 等夜班拉拢';
+ return {minDay,stayNeed,fameNeed,summary:parts.join(' · '),missing,status};
+}
 function offerable(s,j){return JOBS[j].tier===s.district&&s.job!==j&&(s.closed[j]||0)<s.day&&has(s,'offer_'+j);}
 function eventOffers(s,j){set(s,'offer_'+j);}
 const legacyActions=(s)=>{
@@ -72,9 +93,9 @@ const legacyActions=(s)=>{
  if(s.district===0&&has(s,'ting_revealed'))add('ting_pray','人物关系','参拜小婷','免费 · 体力 +6','小婷：别求财，先别急。',true,()=>res('你双手合十。小婷说：「随缘。」你说：「好的仙子。」你们对着一只塑料凳静坐了五分钟，世界突然不急着让你成功了。',{energy:6}));
  if(has(s,'gray_met')&&!has(s,'gray_declined')&&s.day>(s.last.gray_meet||s.grayMet||0)&&(!s.seen.includes('gray_absence')||s.day-(s.last.gray_absence||0)>=2))add('gray_date','人物关系','灰灰男：一起吃饭','−¥50 · 好感 +2（上限10） · 体力 +12','他说他不打工，工作打他。',(afford(50)||(grayPending(s)&&activeAccounts(s)>0)),()=>res('你们吃了顿饭。他接了三个电话，每个电话的开头都是「这事不能在电话里说」。',{cash:-50,energy:12},{gray:2}));
  for(const j of Object.keys(JOBS).filter(j=>j!=='solo'&&JOBS[j].tier===s.district&&s.job!==j)){
- const q=JOBS[j];let allowed=offerable(s,j);add('join_'+j,'工作',`入职：${q.name}`,allowed?`底薪 ${money(q.base)} · 客卡抽成 ${cut(j)} · SSR ${q.rar[3]}%`:`${(s.closed[j]||0)>=s.day?'停业中':'尚未收到拉拢'} · ${q.desc}`,allowed?'有班上了，未必有自由。':'等待对应招募事件。',allowed,()=>res('领班把你拉进了一个叫「相亲相爱一家人」的工作群。',{fame:1},{job:j}));
+ const q=JOBS[j];let allowed=offerable(s,j);const req=jobReqInfo(s,j);add('join_'+j,'工作',`入职：${q.name}`,allowed?`底薪 ${money(q.base)} · 客卡抽成 ${cut(j)} · SSR ${q.rar[3]}%`:`${req.status}（${req.summary}）`,allowed?'有班上了，未必有自由。':`${q.desc} · 满足条件后夜班收到邀约即可入职。`,allowed,()=>res('领班把你拉进了一个叫「相亲相爱一家人」的工作群。',{fame:1},{job:j}));
  }
- if(s.district<2){let [f,m,d]=reqs[s.district+1];add('move','地盘',`晋升到 ${DIST[s.district+1]}`,`需第${d}天起 · 名声 ${f} · 存款 ${money(m)}；搬迁费 ${money(movingCost(s))}`, '换个街区，换一套消费标准。',canMove(s),()=>res('行李只有一个箱子，雄心壮志倒装了两车。',{cash:-movingCost(s),fame:1,energy:-8},{move:true}));}
+ if(s.district<2){let [f,m,d]=reqs[s.district+1];add('move','地盘',`探索 ${DIST[s.district+1]}`,`需第${d}天起 · 名声 ${f} · 存款 ${money(m)}；搬迁费 ${money(movingCost(s))}`, '换个街区，换一套消费标准。',canMove(s),()=>res('行李只有一个箱子，雄心壮志倒装了两车。',{cash:-movingCost(s),fame:1,energy:-8},{move:true}));}
  return a;
 };
 let clients=DATA.clients;let CL=Object.fromEntries(clients.map(c=>[c.id,c]));
@@ -107,7 +128,7 @@ const recruit=(j,day,body,priority=90)=>E('offer_'+j,`收到拉拢：${JOBS[j].n
  C('入职！从此有组织有纪律',`明晚起入职 · 每班底薪 ${money(JOBS[j].base)} · 抽成 ${cut(j)}`,s=>res('你被拉进了工作群。群公告第一条：严禁在群内讨论工资。',{fame:1},{offers:[j],job:j})),
  C('先把领班的微信加上','保留入职机会 · 继续目前工作',s=>res('你把备注改成了「可能的甲方」。',{fame:1},{offers:[j]})),
  C('谢邀，暂时灵活就业','继续目前工作 · 名声 +1',s=>res('自由诚可贵，底薪价更高。你决定再考虑考虑。',{fame:1},{offers:[j]}))
-],{when:s=>s.district===JOBS[j].tier&&s.day>=(DATA.settings.offerDays[j]??day)&&s.day-s.arrived>=({foot:2,hair:3,ktv:1,club:1,biz:1}[j])&&s.day-s.lastOffer>=2&&s.fame>=([2,6,12][s.district])&&!has(s,'offer_'+j)&&s.job!==j,priority:0,recruit:true});
+],{when:s=>s.district===JOBS[j].tier&&s.day>=(DATA.settings.offerDays[j]??day)&&s.day-s.arrived>=(JOB_STAY_REQ[j]??1)&&s.day-s.lastOffer>=2&&s.fame>=([2,6,12][s.district])&&!has(s,'offer_'+j)&&s.job!==j,priority:0,recruit:true});
 let SONGS=DATA.songs;
 const songCash=s=>DATA.settings.songReward[s.job]??40;
 const makeKaraokeEvents=()=>SONGS.map(k=>E('song_'+k.id,'点歌台 · '+k.who,k.clue,[
