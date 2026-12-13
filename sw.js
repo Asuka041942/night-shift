@@ -1,5 +1,5 @@
-/* NIGHT SHIFT Service Worker v13.9: zero-stale HTML/JS + instant binary asset cache. */
-const CACHE = 'ns-cache-v13-9';
+/* NIGHT SHIFT Service Worker v14.0: zero-stale HTML/JS + instant binary asset cache. */
+const CACHE = 'ns-cache-v14-0';
 const ASSETS = ['./', './index.html', './data.js?v=13.8', './icons_titles.jpg', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
 const STATIC_RE = /\.(?:woff2|jpg|jpeg|png|webp|svg|ico)$/i;
 

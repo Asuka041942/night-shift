@@ -143,7 +143,7 @@
     const skyline=`<svg class="ns-ms-skyline" viewBox="0 0 360 104" aria-hidden="true"><path d="M0 98V69h21V45h18v18h14V33h22v36h22V18h29v24h18V9h21v13h20V0h25v31h19v15h18V22h29v34h21V39h18v25h21v34Z" fill="currentColor" opacity=".16"/><path d="M0 100h360M0 98V80h26V52h19v27h16V66h24V32h30v36h26V46h22V16h26v29h16V31h35v38h20V52h27v21h27V91h46" fill="none" stroke="currentColor" stroke-width="1.3"/><g stroke="currentColor" stroke-width="2" opacity=".48"><path d="M94 42v3m9-3v3m-9 7v3m9-3v3m67-29v5m10-5v5m-10 9v5m10-5v5m45-3v5m10-5v5m-10 8v5m10-5v5m39-3v4m10-4v4"/></g></svg>`;
     return milestoneStage('promotion','探索成功：'+DIST[tier],`${skyline}<div class="ns-ms-kicker">NIGHT SHIFT / DISTRICT ${String(tier+1).padStart(2,'0')}</div><div class="ns-ms-pill">${badge('queen')} 探索成功</div><div class="ns-ms-heading">${esc(DIST[tier])}</div><div class="ns-ms-sub">新地盘已解锁</div><div class="ns-ms-route" style="--old-progress:${Math.max(0,from)*50}%;--new-progress:${tier*50}%"><div class="ns-ms-track"><i></i></div>${route}</div><div class="ns-ms-unlocks"><span>新场所 · 新人物 · 新剧情</span><small>${esc(tier===1?'上午 / 下午行动解锁':jobs.length?'新门店邀约待解锁':'全新街区，今晚开始')}</small></div>`,2050,tier===2?'#8c7aff':'#d95cff');
   }
-  const quietEndings=new Set(['missing','insolvent','burnout','debt']);
+  const quietEndings=new Set(['missing','insolvent','burnout','debt','health_pep_pos']);
   function endingReveal(e,day,amount){
     if(!e)return;debug.endings++;
     const tier=endingRarity(e),quiet=quietEndings.has(e.id),secret=e.id==='gray_spy';

@@ -59,6 +59,55 @@ function jobReqInfo(s,j){
  const status=!s||s.district<q.tier?'未解锁':s.job===j?'在职':(s.closed[j]||0)>=s.day?`停业至 D${s.closed[j]}`:offerable(s,j)?'可入职':missing.length?missing[0]:'条件已齐 · 等夜班拉拢';
  return {minDay,stayNeed,fameNeed,summary:parts.join(' · '),missing,status};
 }
+
+// Health FSM v1: Cosmetic Complications (none->swollen->infected->recovering) + 72h PEP Risk (none->window->overdue->cleared)
+const HIGH_RISK_SERVICES={
+ 'c2:service_mx92aaqs':{prob:35,label:'多人高危接触'},
+ 'c12:vip':{prob:32,label:'多人高危接触'},
+ 'student:free':{prob:22,label:'免费放松警惕'},
+ 'fit:free':{prob:22,label:'免费放松警惕'},
+ 'client_mxa0l3g5:service_mxa0whya':{prob:25,label:'高危亲密接触'}
+};
+function clientOptionRisk(cardId,optId){return HIGH_RISK_SERVICES[cardId+':'+optId]||null;}
+function ensureHealth(s){s.health??={cosmetic:'none',cosmeticDays:0,pep:'none',pepDays:0};return s.health;}
+function cosmeticRiskChance(s){return s.tech>=4?32:s.tech>=2?18:0;}
+function healthAlerts(s){
+ const h=ensureHealth(s),out=[];
+ if(h.pep==='window')out.push(`高危暴露 · 阻断窗口剩 ${Math.max(1,h.pepDays)} 天（白班购药）`);
+ else if(h.pep==='overdue')out.push('已错失72小时阻断窗口 · 尽快去医院匿名检测');
+ if(h.cosmetic==='swollen')out.push('医美部位红肿排异 · 建议白班处理');
+ else if(h.cosmetic==='infected')out.push('医美感染恶化（每日魅力−2）· 急需三甲清创');
+ else if(h.cosmetic==='recovering')out.push('医美恢复期 · 明日痊愈');
+ return out;
+}
+function applyHealthOutcome(s,o){
+ if(!o?.healthAction)return;
+ const h=ensureHealth(s);
+ if(o.healthAction==='cosmetic_er_clear'){h.cosmetic='recovering';h.cosmeticDays=1;}
+ else if(o.healthAction==='pep_clear'){h.pep='none';h.pepDays=0;}
+}
+function tickHealthOnNextDay(s){
+ const h=ensureHealth(s);
+ // Cosmetic FSM daily progression
+ if(h.cosmetic==='recovering'){
+  h.cosmeticDays--;
+  if(h.cosmeticDays<=0){h.cosmetic='none';h.cosmeticDays=0;}
+ }else if(h.cosmetic==='swollen'){
+  h.cosmeticDays++;
+  if(h.cosmeticDays>=2){h.cosmetic='infected';h.cosmeticDays=0;}
+ }else if(h.cosmetic==='infected'){
+  h.cosmeticDays++;
+  apply(s,{charm:-2,mind:-4});
+ }
+ // 72h PEP FSM daily progression
+ if(h.pep==='window'){
+  h.pepDays--;
+  if(h.pepDays<=0){h.pep='overdue';h.pepDays=0;}
+ }else if(h.pep==='overdue'){
+  h.pepDays++;
+  apply(s,{mind:-6});
+ }
+}
 function offerable(s,j){return JOBS[j].tier===s.district&&s.job!==j&&(s.closed[j]||0)<s.day&&has(s,'offer_'+j);}
 function eventOffers(s,j){set(s,'offer_'+j);}
 const legacyActions=(s)=>{
@@ -82,13 +131,28 @@ const legacyActions=(s)=>{
  add('host','消费','逛牛郎店：公主请消费','−¥220 · 体力 +20 · 名声 +2','角色互换。今天你是尊贵的甲方。',afford(220),()=>res('少爷叫你宝宝，你只想问有没有满减。',{cash:-220,energy:20,fame:2},{flags:['host_visit']}));
  add('network','养成','去商场姐妹局','−¥60 · 名声 +2 · 体力 +10','合影九张，实际消费两杯柠檬水。',afford(60),()=>res('你们的朋友圈看起来已经实现财务自由。',{cash:-60,fame:2,energy:10}));
  }
- const cost=techCost(s);const gain=3+Math.floor(s.district/1);add('tech','养成',s.tech<2?'永远十八·医美体验':s.tech<5?'科技与狠活·进阶项目':'亲妈不识·终极返厂',`−${money(cost)} · 魅力 +${gain} · 科技 +1 · 体力 −8`,'本作虚构属性，不是现实医疗建议。',afford(cost)&&energy,()=>res(s.tech<2?'老板递来镜子，说这叫原生感。':s.tech<5?'人脸识别已经开始跟你保持距离。':'系统提示：请上传本人照片。',{cash:-cost,charm:gain,tech:1,energy:-8}));
+ const cost=techCost(s);const gain=3+Math.floor(s.district/1);const cRisk=cosmeticRiskChance(s);add('tech','养成',s.tech<2?'永远十八·医美体验':s.tech<5?'科技与狠活·进阶项目':'亲妈不识·终极返厂',`−${money(cost)} · 魅力 +${gain} · 科技 +1 · 体力 −8${cRisk?' · ⚠ 排异风险 '+cRisk+'%':''}`,cRisk?'多次返厂有红肿排异风险，需及时消炎。':'本作虚构属性，不是现实医疗建议。',afford(cost)&&energy,()=>{const h=ensureHealth(s);const hit=cRisk>0&&h.cosmetic==='none'&&rng(s)*100<cRisk;if(hit){h.cosmetic='swollen';h.cosmeticDays=0;}return res((s.tech<2?'老板递来镜子，说这叫原生感。':s.tech<5?'人脸识别已经开始跟你保持距离。':'系统提示：请上传本人照片。')+(hit?'\n⚠ 离开诊所没多久，注射部位开始隐隐发红发烫，最好这两天处理一下。':''),{cash:-cost,charm:gain,tech:1,energy:-8,mind:hit?-4:0});});
  add('stream',solo(s)?'个体成长':'养成','开直播：灵活就业的一天','名声 +1～4 · 网络人气 +2～6 · 体力 −9'+(s.tech>=3?' · 科技：走红概率 +18个百分点':''),'互联网有没有记忆不清楚，房东肯定有。',energy,()=>{let hit=rng(s)<.18+Math.min(s.fame,.12*10)/25+(s.tech>=3?.18:0);return res(hit?'直播间忽然涌进一群人问你什么工种。弹幕：公主请上班。':'直播间三个人，你、红姐，以及一个卖减肥药的机器人。',{fame:hit?4:1,online:hit?6:2,cash:hit?40:5,energy:-9},{flags:hit?['viral','stream_started']:['stream_started'],indie:solo(s)?Math.max(s.indie,1):s.indie});});
  if(!solo(s)){
  add('quit','工作','向领班提交口头离职','切回个体户 · 无抽成','从被资本压榨到自我压榨。',true,()=>res('领班说年轻人别冲动。你说年轻人已经冲动好几天了。',{fame:1},{job:'solo'}));
  add('shiftprep','工作','今天准时参加班前会','体力 −8 · 名声 +2','员工手册比你的劳动合同还厚。',!closed(s)&&energy,()=>res('领班讲了半天服务意识，最后宣布纸巾要自带。',{fame:2,energy:-8},{flags:['briefed']}));
  }else{
  const dayPay=[35,55,75][s.district],dayCost=[18,22,26][s.district];add('solo','工作','灵活就业',`+${money(dayPay)} · 体力 −${dayCost}`,'白班日结，不保证夜班有收入。',s.energy>=dayCost,()=>res('白天接了份日结零工。没有工牌，没有年终奖，好在今天的工钱今天到账。',{cash:dayPay,energy:-dayCost,mind:0}));
+ }
+ 
+ const h=ensureHealth(s);
+ if(h.pep==='window'){
+  add('pep_med','日常','72小时阻断药（PEP）','−¥480 · 体力 −6 · 精神 +8 · 立即解除高危风险',`距 72 小时黄金窗口结束还剩 ${Math.max(1,h.pepDays)} 天，越早服用阻断成功率越高。`,afford(480)&&s.energy>=6,()=>{h.pep='none';h.pepDays=0;return res('你在定点医院开到全套 72 小时阻断药，咽下第一片时手还在抖，心总算落回肚子里。',{cash:-480,energy:-6,mind:8},{flags:['pep_taken']});});
+ }
+ if(h.pep==='overdue'){
+  add('pep_test','日常','三甲医院匿名检测','−¥160 · 体力 −6 · 立刻查看检测结果','已错失 72 小时阻断窗口，尽快检测明确结果。',afford(160)&&s.energy>=6,()=>{const pos=rng(s)<0.25;s._pepPos=pos?1:0;return res('抽血化验很快出了初筛报告。',{cash:-160,energy:-6,mind:0},{dayLinkedEvent:'health_pep_result'});});
+ }
+ if(h.cosmetic==='swollen'){
+  add('cosmetic_hosp','日常','三甲医院消炎修复','−¥220 · 体力 −4 · 精神 +4 · 稳妥恢复','正规消炎止肿，次日痊愈。',afford(220),()=>{h.cosmetic='recovering';h.cosmeticDays=1;return res('挂了个皮肤科专家号，开了消炎针和外用药，红肿很快压了下去。',{cash:-220,energy:-4,mind:4});});
+  add('cosmetic_black','日常','城中村黑诊所退肿针','−¥65 · 体力 −4 · ⚠ 35% 翻车加重风险','便宜但无资质，翻车会直接感染。',afford(65),()=>{const botch=rng(s)<0.35;if(botch){h.cosmetic='infected';h.cosmeticDays=0;return res('黑诊所一针下去不仅没消肿，半夜反而彻底发炎渗液，得赶紧去三甲清创了！',{cash:-65,energy:-6,mind:-10},{flags:['black_clinic_botch']});}h.cosmetic='none';h.cosmeticDays=0;return res('小诊所大夫下手糙，好在这回算蒙对了，第二天脸居然真消了肿。',{cash:-65,energy:-4,mind:2});});
+ }
+ if(h.cosmetic==='infected'){
+  add('cosmetic_clean','日常','三甲清创抗感染','−¥360 · 体力 −8 · 魅力 +3 · 解除感染','立即止损，避免拖进急诊。',afford(360),()=>{h.cosmetic='recovering';h.cosmeticDays=1;return res('医生做了彻底清创加静滴消炎，叮嘱以后千万别再找没资质的小作坊乱打针。',{cash:-360,energy:-8,charm:3,mind:6});});
  }
  if(s.district===0&&has(s,'ting_revealed'))add('ting_pray','人物关系','参拜小婷','免费 · 体力 +6','小婷：别求财，先别急。',true,()=>res('你双手合十。小婷说：「随缘。」你说：「好的仙子。」你们对着一只塑料凳静坐了五分钟，世界突然不急着让你成功了。',{energy:6}));
  if(has(s,'gray_met')&&!has(s,'gray_declined')&&s.day>(s.last.gray_meet||s.grayMet||0)&&(!s.seen.includes('gray_absence')||s.day-(s.last.gray_absence||0)>=2))add('gray_date','人物关系','灰灰男：一起吃饭','−¥50 · 好感 +2（上限10） · 体力 +12','他说他不打工，工作打他。',(afford(50)||(grayPending(s)&&activeAccounts(s)>0)),()=>res('你们吃了顿饭。他接了三个电话，每个电话的开头都是「这事不能在电话里说」。',{cash:-50,energy:12},{gray:2}));
@@ -356,6 +420,10 @@ function pickEvent(s){
  if(!solo(s)&&closed(s))return get('closed');
  if(s.energy<=12)return get('tired');
  if(s.mind<=14)return get('burnout');
+ // T0 Health Emergencies: untreated cosmetic infection (>=3 days) or ignored overdue PEP (>=4 days)
+ const hh=ensureHealth(s);
+ if(hh.cosmetic==='infected'&&hh.cosmeticDays>=3&&EV.health_cosmetic_er)return get('health_cosmetic_er');
+ if(hh.pep==='overdue'&&hh.pepDays>=4&&EV.health_pep_result){s._pepPos=rng(s)<0.25?1:0;return get('health_pep_result');}
  // A newly entered venue introduces its unique people before ordinary business interruptions.
  if(DATA.settings.venueIntroPriority!==false&&highJob(s)){
    const intro=events.filter(e=>e.venueIntro&&possible(e));
@@ -419,7 +487,7 @@ const freeUsed=s=>(s.dayActions||[]).some(x=>x.slot==='free');
 const dayStage=s=>s.phase!=='day'?'done':!mainUsed(s)?'main':s.district>=1&&!freeUsed(s)?'free':'done';
 const dayRemaining=s=>dayStage(s)==='main'?dayCapacity(s):dayStage(s)==='free'?1:0;
 // One development/career action per day, in either time slot. Leisure is not subject to that quota.
-function majorAction(a){if(a.id==='rest'||a.id==='meal'||a.id==='walk_free'||a.id==='network')return false;if(a.id==='move'||a.id.startsWith('join_')||a.id.startsWith('indie_')||['power','look','tech','stream','solo','quit','shiftprep'].includes(a.id))return true;return a.slot==='main'||(a.slot==null&&!['日常','消费','人物关系'].includes(a.group));}
+function majorAction(a){if(['rest','meal','walk_free','network','pep_med','pep_test','cosmetic_hosp','cosmetic_black','cosmetic_clean'].includes(a.id))return false;if(a.id==='move'||a.id.startsWith('join_')||a.id.startsWith('indie_')||['power','look','tech','stream','solo','quit','shiftprep'].includes(a.id))return true;return a.slot==='main'||(a.slot==null&&!['日常','消费','人物关系'].includes(a.group));}
 function usedMajor(s){return (s.dayActions||[]).some(x=>x.major??majorAction(DATA.customActions?.find(a=>a.id===x.id)||DATA.actions?.find(a=>a.id===x.id)||{id:x.id}));}
 const canUseMain=s=>dayStage(s)!=='done'&&!usedMajor(s);
 function readyDayMessages(s){return events.filter(e=>e.dayMessage&&e.enabled!==false&&e.when(s)&&e.choices.some(c=>c.ok(s))&&!s.seen.includes(e.id)).sort((a,b)=>b.priority-a.priority);}
@@ -488,7 +556,7 @@ function financeAct(s,id){const opt=financeOptions(s).find(x=>x.id===id);if(!opt
 function countHostSpend(s,a,d){if(a.hostSpend&&Number.isFinite(d.cash)&&d.cash<0)s.hostSpent=Math.max(0,Number(s.hostSpent)||0)-d.cash;}
 function dayAct(s,id){if(s.phase!=='day')return false;let stage=dayStage(s);if(stage==='done')return false;let a=actions(s).find(v=>v.id===id);if(!a||!a.ok)return false;delete s.dayExtraReceipt;let cashStart=s.cash;if(!Number.isFinite(s.dayStartCash))s.dayStartCash=cashStart;let o=actionNarrative(s,id,awardOutcome(s,a.fn()));let delta=apply(s,{...o.e,mind:o.e.mind??mindForAction(id,s)});countHostSpend(s,a,delta);for(let f of o.flags||[])set(s,f);if(o.indie!==undefined)s.indie=o.indie;applyRelations(s,o.relations);if(o.cardStyle)s.cardStyle=o.cardStyle;if(o.gray)s.gray=clamp(s.gray+o.gray,0,10);let extra='';
  if(has(s,'gray_account_agreed')&&!has(s,'gray_declined')&&activeAccounts(s)){set(s,'gray_declined');set(s,'gray_blocked');extra+='\n你重新开通了账号。灰灰男的消息不再送达。';}
-if(o.job)join(s,o.job);if(o.move){s.district++;s.arrived=s.day;if(!solo(s)){s.job='solo';extra=' 原门店离职，等待新街区招募。';}}let item={id,slot:stage,major:majorAction(a),title:a.title,text:o.text+extra,delta};(s.dayActions??=[]).push(item);s.dayResult??={title:'',text:'',delta:{},actions:[]};(s.dayResult.actions??=[]).push(item);s.dayResult.title=s.dayResult.actions.map(x=>x.title).join(' / ');s.dayResult.text=s.dayResult.actions.map(x=>x.text).join('\n');merge(s.dayResult.delta,delta);rememberNpcs(s);if(o.end){s.forcedEnd=o.end;finish(s);return true;}if(o.nextEvent){s.dayLinkedEvent=o.nextEvent;return finishDay(s);}if(maybeDayGift(s,id,stage))return true;if(dayStage(s)==='free')return true;return finishDay(s);}
+if(o.dayLinkedEvent)s.dayLinkedEvent=o.dayLinkedEvent;if(o.job)join(s,o.job);if(o.move){s.district++;s.arrived=s.day;if(!solo(s)){s.job='solo';extra=' 原门店离职，等待新街区招募。';}}let item={id,slot:stage,major:majorAction(a),title:a.title,text:o.text+extra,delta};(s.dayActions??=[]).push(item);s.dayResult??={title:'',text:'',delta:{},actions:[]};(s.dayResult.actions??=[]).push(item);s.dayResult.title=s.dayResult.actions.map(x=>x.title).join(' / ');s.dayResult.text=s.dayResult.actions.map(x=>x.text).join('\n');merge(s.dayResult.delta,delta);rememberNpcs(s);if(o.end){s.forcedEnd=o.end;finish(s);return true;}if(o.nextEvent){s.dayLinkedEvent=o.nextEvent;return finishDay(s);}if(maybeDayGift(s,id,stage))return true;if(dayStage(s)==='free')return true;return finishDay(s);}
 // Each observation belongs to its locked card ID. Empty leads have their own plausible clues.
 const huntPassers=[
  {name:'在路边等人的来客',clue:'反复看着路口，似乎约好了在这里碰头。',silhouette:'round'},
@@ -523,7 +591,7 @@ function huntAct(s,i){if(s.phase!=='hunt'||!s.pending?.hunt)return false;
  if(x.card){s.phase='client';return true;}return settleClient(s,0);
 }
 
-function nightAct(s,i){if(!['night','dayextra'].includes(s.phase))return false;let dayExtra=s.phase==='dayextra';if(dayExtra)delete s.awaitDayExtra;let e=EV[s.event],a=e?.choices[i];if(!a||!a.ok(s))return false;let startJob=s.job,o=awardOutcome(s,a.fn(s));if(o.nextEvent){let linkDelta=apply(s,o.e);countHostSpend(s,a,linkDelta);s.linkDelta=merge(s.linkDelta||{},linkDelta);applyRelations(s,o.relations);for(let f of o.flags||[])set(s,f);s.last[e.id]=s.day;if(!s.seen.includes(e.id))s.seen.push(e.id);rememberNpcs(s);s.event=o.nextEvent;return true;}let hadArrears=s.arrears;let mental=mindForEvent(e.id,a.legacyIndex??i,o,s);let directDelta=apply(s,{...o.e,mind:mental});countHostSpend(s,a,directDelta);let delta=merge(s.linkDelta||{},directDelta);delete s.linkDelta;s.last[e.id]=s.day;if(e.recruit)s.lastOffer=s.day;for(let f of o.flags||[])set(s,f);for(let j of o.offers||[])eventOffers(s,j);if(o.indie!==undefined)s.indie=o.indie;applyRelations(s,o.relations);if(o.gray)s.gray=clamp(s.gray+o.gray,0,10);if(o.grayMet)s.grayMet=o.grayMet;if(o.xzMet)s.xzMet=o.xzMet;s.hong=clamp(s.hong+(o.hong||0),-10,15);s.li=clamp(s.li+(o.li||0),-10,15);s.bro=clamp(s.bro+(o.bro||0),-10,15);if(o.close!==undefined&&startJob!=='solo')s.closed[startJob]=s.day+o.close;if(o.clearArrears)s.arrears=0;if(o.recover)s.arrears=Math.max(0,s.arrears-o.recover);
+function nightAct(s,i){if(!['night','dayextra'].includes(s.phase))return false;let dayExtra=s.phase==='dayextra';if(dayExtra)delete s.awaitDayExtra;let e=EV[s.event],a=e?.choices[i];if(!a||!a.ok(s))return false;let startJob=s.job,o=awardOutcome(s,a.fn(s));if(o.nextEvent){let linkDelta=apply(s,o.e);countHostSpend(s,a,linkDelta);s.linkDelta=merge(s.linkDelta||{},linkDelta);applyRelations(s,o.relations);for(let f of o.flags||[])set(s,f);s.last[e.id]=s.day;if(!s.seen.includes(e.id))s.seen.push(e.id);rememberNpcs(s);s.event=o.nextEvent;return true;}let hadArrears=s.arrears;let mental=mindForEvent(e.id,a.legacyIndex??i,o,s);let directDelta=apply(s,{...o.e,mind:mental});countHostSpend(s,a,directDelta);let delta=merge(s.linkDelta||{},directDelta);delete s.linkDelta;applyHealthOutcome(s,o);s.last[e.id]=s.day;if(e.recruit)s.lastOffer=s.day;for(let f of o.flags||[])set(s,f);for(let j of o.offers||[])eventOffers(s,j);if(o.indie!==undefined)s.indie=o.indie;applyRelations(s,o.relations);if(o.gray)s.gray=clamp(s.gray+o.gray,0,10);if(o.grayMet)s.grayMet=o.grayMet;if(o.xzMet)s.xzMet=o.xzMet;s.hong=clamp(s.hong+(o.hong||0),-10,15);s.li=clamp(s.li+(o.li||0),-10,15);s.bro=clamp(s.bro+(o.bro||0),-10,15);if(o.close!==undefined&&startJob!=='solo')s.closed[startJob]=s.day+o.close;if(o.clearArrears)s.arrears=0;if(o.recover)s.arrears=Math.max(0,s.arrears-o.recover);
 
  // The original livestream reward is a daytime follow-up, not a customer receipt.
  if(dayExtra&&!o.end&&!o.skip&&!o.noCard&&!o.hold&&!o.karaoke&&!o.job&&o.force===undefined&&o.mult===undefined&&!Number.isFinite(o.fixedNightPay)){
@@ -545,7 +613,7 @@ function serviceQuote(s,a){let p=s.pending,x=p.income,q=JOBS[x.j],isFree=a.mode=
  // Free service restores mind after the baseline job stress; no customer fee or tip.
  let mental=isFree?(a.mind||0):stress+(a.mind||0);let due=x.base+gross+tip-cut+(x.songAdjustment||0);return {gross,tip,cut,energy,mind:mental,due,net:x.hold?0:due};}
 function settleClient(s,i){let p=s.pending;if(!p)return false;let x=p.income,o=p.o,a=clientOptions(s)[i];if(x.card&&!a)return false;
- let extra={};if(x.card){let q=serviceQuote(s,a);if(q.rejected){x.rejected=true;if(x.bizShift)x.base=0;x.songAdjustment=0;x.why=x.base?'主动拒接，今晚空台，仅结算底薪。':'主动拒接，今晚挂零。';if(x.ssrPending===undefined&&CL[x.card]?.r==='SSR')s.ssr=Math.max(0,s.ssr-1);}else if(x.ssrPending)s.ssr++;delete x.ssrPending;Object.assign(x,{gross:q.gross,tip:q.tip,cut:q.cut,energy:q.energy,net:q.net,held:x.hold?q.due:0});if(x.hold)s.arrears+=x.held;extra={mind:q.mind};if(!o.karaoke){x.service=a.title;x.serviceText=a.result||'';if(a.id!=='normal')s.serviceCounts??={};if(a.id!=='normal')s.serviceCounts[a.id]=(s.serviceCounts[a.id]||0)+1;}}
+ let extra={};if(x.card){let q=serviceQuote(s,a);if(q.rejected){x.rejected=true;if(x.bizShift)x.base=0;x.songAdjustment=0;x.why=x.base?'主动拒接，今晚空台，仅结算底薪。':'主动拒接，今晚挂零。';if(x.ssrPending===undefined&&CL[x.card]?.r==='SSR')s.ssr=Math.max(0,s.ssr-1);}else if(x.ssrPending)s.ssr++;delete x.ssrPending;Object.assign(x,{gross:q.gross,tip:q.tip,cut:q.cut,energy:q.energy,net:q.net,held:x.hold?q.due:0});if(x.hold)s.arrears+=x.held;extra={mind:q.mind};if(!o.karaoke){x.service=a.title;x.serviceText=a.result||'';if(a.id!=='normal')s.serviceCounts??={};if(a.id!=='normal')s.serviceCounts[a.id]=(s.serviceCounts[a.id]||0)+1;const riskSpec=clientOptionRisk(x.card,a.id);if(riskSpec){const hh=ensureHealth(s);if(hh.pep==='none'&&rng(s)*100<riskSpec.prob){hh.pep='window';hh.pepDays=3;x.serviceText=(x.serviceText?x.serviceText+'\n':'')+'⚠ 今晚属于高危暴露，已触发 72 小时黄金阻断警报（3 天内可在白班购买阻断药）。';}}}}
  else {let worked=x.energy<0;extra={mind:worked?-(x.j==='solo'?[5,8,11][s.district]:[8,11,15][s.district]):0};}
  if(s.arrears>p.hadArrears&&(!p.hadArrears||o.clearArrears))s.arrearsSince=s.day;if(!s.arrears)s.arrearsSince=0;
  if(x.bizShift)x.net-=x.ringFee||0;
@@ -586,7 +654,7 @@ function collectAchievements(s){
  return unlocked;
 }
 function finish(s){collectAchievements(s);s.ending=(ENDS.find(e=>e.id===s.forcedEnd)||ENDS.find(e=>e.id==='debt'&&e.test(s))||ENDS.find(e=>e.test(s))||ENDS.find(e=>e.id==='ordinary')||{id:'ordinary'}).id;s.phase='end';return s.ending;}
-function nextDay(s){if(s.phase!=='result')return false;if(s.day>=DAYS||s.forcedEnd){finish(s);return true;}s.day++;s.phase='day';delete s.dayStartCash;s.dayActions=[];delete s.dayLinkedEvent;delete s.freeSkipped;delete s.dayExtraReceipt;delete s.awaitDayExtra;delete s.dayExtraResume;delete s.dayExtraSlot;delete s.dayMessage;delete s.pending;delete s.linkDelta;delete s.awaitNight;s.event=null;s.result=null;s.dayResult=null;apply(s,DATA.settings.recovery);collectAchievements(s);return true;}
+function nextDay(s){if(s.phase!=='result')return false;if(s.day>=DAYS||s.forcedEnd){finish(s);return true;}s.day++;s.phase='day';delete s.dayStartCash;s.dayActions=[];delete s.dayLinkedEvent;delete s.freeSkipped;delete s.dayExtraReceipt;delete s.awaitDayExtra;delete s.dayExtraResume;delete s.dayExtraSlot;delete s.dayMessage;delete s.pending;delete s.linkDelta;delete s.awaitNight;s.event=null;s.result=null;s.dayResult=null;apply(s,DATA.settings.recovery);tickHealthOnNextDay(s);collectAchievements(s);return true;}
 
 const ORIGINAL_EVENTS=Object.fromEntries(legacyEvents.map(e=>[e.id,e]));
 const ORIGINAL_ENDS=Object.fromEntries(legacyEndings.map(e=>[e.id,e]));
@@ -596,7 +664,7 @@ function applyRelations(s,rels){for(const [id,n] of Object.entries(rels||{})){co
 function knownNpc(s,n){return !!(s.knownPeople?.includes(n.id)||relation(s,n.id)!==0||(n.meetFlag&&has(s,n.meetFlag))||(n.meetEvents||[]).some(id=>s.seen.includes(id)));}
 function knownNpcs(s){return DATA.npcs.filter(n=>knownNpc(s,n));}
 function rememberNpcs(s){s.knownPeople=[...new Set([...(s.knownPeople||[]),...knownNpcs(s).map(n=>n.id)])];collectAchievements(s);}
-function conditionValue(s,f){if(f==='debtBalance')return debtBalance(s);if(f==='netWorth')return netWorth(s);if(f==='loanOverdue')return loanOverdue(s);if(f==='loanPaid')return Number(s.loanPaid)||0;if(f==='ringRank')return ringRank(s);if(f==='bizShifts')return bizShifts(s);if(f==='bizServed')return bizServed(s);if(f==='bizLastEmpty')return bizLastEmpty(s);if(f==='hostSpent')return Math.max(0,Number(s.hostSpent)||0);if(f==='liveUpdates')return Number(s.actionCounts?.stream||0)+Number(s.actionCounts?.indie_content||0);if(f==='activeAccounts')return activeAccounts(s);if(f==='liveAccountActive')return liveAccountActive(s);if(f==='anonAccountActive')return anonAccountActive(s);if(f==='grayAccountReady')return grayAccountReady(s);if(f.startsWith('actionCount:'))return Number(s.actionCounts?.[f.slice(12)]||0);if(f.startsWith('clientSeen:'))return (s.clients||[]).includes(f.slice(11));if(f.startsWith('known:')){const n=DATA.npcs.find(n=>n.id===f.slice(6));return !!n&&knownNpc(s,n);}if(f.startsWith('flag:'))return has(s,f.slice(5));if(f.startsWith('seen:'))return s.seen.includes(f.slice(5));if(f.startsWith('daysSince:')){let k=f.slice(10);return Number.isFinite(s.last[k])?s.day-s.last[k]:k==='gray_meet'&&s.grayMet>0?s.day-s.grayMet:-1;}if(f.startsWith('relation:'))return relation(s,f.slice(9));if(f==='closed')return closed(s);if(f==='daysHere')return s.day-s.arrived;if(f==='online')return s.online||0;return s[f];}
+function conditionValue(s,f){if(f==='pepPositiveRoll')return Number(s._pepPos)||0;if(f==='debtBalance')return debtBalance(s);if(f==='netWorth')return netWorth(s);if(f==='loanOverdue')return loanOverdue(s);if(f==='loanPaid')return Number(s.loanPaid)||0;if(f==='ringRank')return ringRank(s);if(f==='bizShifts')return bizShifts(s);if(f==='bizServed')return bizServed(s);if(f==='bizLastEmpty')return bizLastEmpty(s);if(f==='hostSpent')return Math.max(0,Number(s.hostSpent)||0);if(f==='liveUpdates')return Number(s.actionCounts?.stream||0)+Number(s.actionCounts?.indie_content||0);if(f==='activeAccounts')return activeAccounts(s);if(f==='liveAccountActive')return liveAccountActive(s);if(f==='anonAccountActive')return anonAccountActive(s);if(f==='grayAccountReady')return grayAccountReady(s);if(f.startsWith('actionCount:'))return Number(s.actionCounts?.[f.slice(12)]||0);if(f.startsWith('clientSeen:'))return (s.clients||[]).includes(f.slice(11));if(f.startsWith('known:')){const n=DATA.npcs.find(n=>n.id===f.slice(6));return !!n&&knownNpc(s,n);}if(f.startsWith('flag:'))return has(s,f.slice(5));if(f.startsWith('seen:'))return s.seen.includes(f.slice(5));if(f.startsWith('daysSince:')){let k=f.slice(10);return Number.isFinite(s.last[k])?s.day-s.last[k]:k==='gray_meet'&&s.grayMet>0?s.day-s.grayMet:-1;}if(f.startsWith('relation:'))return relation(s,f.slice(9));if(f==='closed')return closed(s);if(f==='daysHere')return s.day-s.arrived;if(f==='online')return s.online||0;return s[f];}
 function conditionsPass(s,conditions=[]){return conditions.every(c=>{const a=conditionValue(s,c.field),b=c.value;switch(c.op){case 'eq':return a===b;case 'ne':return a!==b;case 'gte':return a>=b;case 'lte':return a<=b;case 'gt':return a>b;case 'lt':return a<b;case 'in':return Array.isArray(b)&&b.includes(a);default:return false;}})}
 // Text-only variation: first matching group, deterministic shuffle without using the gameplay RNG.
 function actionNarrative(s,id,o){
