@@ -70,12 +70,13 @@ const HIGH_RISK_SERVICES={
  'c_mxlks29q:service_mxlkt1pu':{prob:22,label:'免费放松警惕'}
 };
 function clientOptionRisk(cardId,optId){return HIGH_RISK_SERVICES[cardId+':'+optId]||null;}
-function ensureHealth(s){s.health??={cosmetic:'none',cosmeticDays:0,pep:'none',pepDays:0};return s.health;}
+function ensureHealth(s){s.health??={cosmetic:'none',cosmeticDays:0,pep:'none',pepDays:0,pepSymptomSeen:false};return s.health;}
 function cosmeticRiskChance(s){return s.tech>=4?32:s.tech>=2?18:0;}
 function healthAlerts(s){
  const h=ensureHealth(s),out=[];
  if(h.pep==='window')out.push(`高危暴露 · 阻断窗口剩 ${Math.max(1,h.pepDays)} 天（白班购药）`);
- else if(h.pep==='overdue')out.push('已错失72小时阻断窗口 · 尽快去医院匿名检测');
+ else if(h.pep==='overdue')out.push('已错失72小时窗口 · 持续焦虑乏力（每日体力−6 / 精神−6）· 尽快去医院检测');
+ else if(h.pep==='symptomatic')out.push('持续低烧皮疹（每日体力−12 / 精神−10 / 魅力−1 · 客卡收益−25%）· 急需白班检测');
  if(h.cosmetic==='swollen')out.push('医美部位红肿排异 · 建议白班处理');
  else if(h.cosmetic==='infected')out.push('医美感染恶化（每日魅力−2）· 急需三甲清创');
  else if(h.cosmetic==='recovering')out.push('医美恢复期 · 明日痊愈');
@@ -85,7 +86,9 @@ function applyHealthOutcome(s,o){
  if(!o?.healthAction)return;
  const h=ensureHealth(s);
  if(o.healthAction==='cosmetic_er_clear'){h.cosmetic='recovering';h.cosmeticDays=1;}
- else if(o.healthAction==='pep_clear'){h.pep='none';h.pepDays=0;}
+ else if(o.healthAction==='pep_clear'){h.pep='none';h.pepDays=0;h.pepSymptomSeen=false;}
+ else if(o.healthAction==='pep_symptomatic'){h.pep='symptomatic';h.pepSymptomSeen=true;}
+ else if(o.healthAction==='pep_symptomatic_hard'){h.pep='symptomatic';h.pepSymptomSeen=true;h.pepDays=Math.max(h.pepDays,3);}
 }
 function tickHealthOnNextDay(s){
  const h=ensureHealth(s);
@@ -100,13 +103,17 @@ function tickHealthOnNextDay(s){
   h.cosmeticDays++;
   apply(s,{charm:-2,mind:-4});
  }
- // 72h PEP FSM daily progression
+ // 72h PEP FSM daily progression: window -> overdue -> symptomatic -> mandatory checkup
  if(h.pep==='window'){
   h.pepDays--;
-  if(h.pepDays<=0){h.pep='overdue';h.pepDays=0;}
+  if(h.pepDays<=0){h.pep='overdue';h.pepDays=0;h.pepSymptomSeen=false;}
  }else if(h.pep==='overdue'){
   h.pepDays++;
-  apply(s,{mind:-6});
+  apply(s,{energy:-6,mind:-6});
+  if(h.pepDays>=3)h.pep='symptomatic';
+ }else if(h.pep==='symptomatic'){
+  h.pepDays++;
+  apply(s,{energy:-12,mind:-10,charm:-1});
  }
 }
 function offerable(s,j){return JOBS[j].tier===s.district&&s.job!==j&&(s.closed[j]||0)<s.day&&has(s,'offer_'+j);}
@@ -143,10 +150,11 @@ const legacyActions=(s)=>{
  
  const h=ensureHealth(s);
  if(h.pep==='window'){
-  add('pep_med','日常','72小时阻断药（PEP）','−¥480 · 体力 −6 · 精神 +8 · 立即解除高危风险',`距 72 小时黄金窗口结束还剩 ${Math.max(1,h.pepDays)} 天，越早服用阻断成功率越高。`,afford(480)&&s.energy>=6,()=>{h.pep='none';h.pepDays=0;return res('你在定点医院开到全套 72 小时阻断药，咽下第一片时手还在抖，心总算落回肚子里。',{cash:-480,energy:-6,mind:8},{flags:['pep_taken']});});
+  add('pep_med','日常','72小时阻断药（PEP）','−¥480 · 体力 −6 · 精神 +8 · 立即解除高危风险',`距 72 小时黄金窗口结束还剩 ${Math.max(1,h.pepDays)} 天，越早服用阻断成功率越高。`,afford(480)&&s.energy>=6,()=>{h.pep='none';h.pepDays=0;h.pepSymptomSeen=false;return res('你在定点医院开到全套 72 小时阻断药，咽下第一片时手还在抖，心总算落回肚子里。',{cash:-480,energy:-6,mind:8},{flags:['pep_taken']});});
  }
- if(h.pep==='overdue'){
-  add('pep_test','日常','三甲医院匿名检测','−¥160 · 体力 −6 · 立刻查看检测结果','已错失 72 小时阻断窗口，尽快检测明确结果。',afford(160)&&s.energy>=6,()=>{const pos=rng(s)<0.25;s._pepPos=pos?1:0;return res('抽血化验很快出了初筛报告。',{cash:-160,energy:-6,mind:0},{dayLinkedEvent:'health_pep_result'});});
+ if(h.pep==='overdue'||h.pep==='symptomatic'){
+  const sym=h.pep==='symptomatic';
+  add('pep_test','日常',sym?'三甲医院急诊排查检测':'三甲医院匿名检测','−¥160 · 体力 −6 · 立刻查看检测结果',sym?'持续低烧皮疹已严重影响状态，必须立刻去医院做匿名排查。':'已错失 72 小时阻断窗口，越早检测越安心，拖延会出现症状。',afford(160)&&s.energy>=6,()=>{const pos=rng(s)<(sym?0.45:0.30);s._pepPos=pos?1:0;return res('抽血化验很快出了初筛报告。',{cash:-160,energy:-6,mind:0},{dayLinkedEvent:'health_pep_result'});});
  }
  if(h.cosmetic==='swollen'){
   add('cosmetic_hosp','日常','三甲医院消炎修复','−¥220 · 体力 −4 · 精神 +4 · 稳妥恢复','正规消炎止肿，次日痊愈。',afford(220),()=>{h.cosmetic='recovering';h.cosmeticDays=1;return res('挂了个皮肤科专家号，开了消炎针和外用药，红肿很快压了下去。',{cash:-220,energy:-4,mind:4});});
@@ -183,7 +191,7 @@ function nightIncome(s,o,startJob,selectedCard=undefined){const q=JOBS[startJob]
  let empty=isSolo?clamp(.43-.008*s.charm-.004*s.fame,.22,.43):[.06,.09,.12][s.district];
  if(selectedCard===null||selectedCard===undefined&&!o.force&&!o.karaoke&&rng(s)<empty){x.why=isSolo?'今晚空军。你成功在路灯下完成了八千步。':startJob==='biz'?'打白板：没有接待收入，入场费照付。':'今晚空台，工资条只剩底薪。';x.energy=isSolo?-10:-12;x.base=startJob==='biz'?0:q.base;x.net=x.base;if(o.hold){x.held=x.net;x.net=0;s.arrears+=x.held;}return x;}
  let c=selectedCard===undefined?draw(s,startJob,o.force):CL[selectedCard];if(!c)return nightIncome(s,o,startJob,null);x.card=c.id;if(!s.clients.includes(c.id))s.clients.push(c.id);x.ssrPending=c.r==='SSR';
- let mult=(.91+s.district*.12+Math.min(s.charm,20)*.012)*(s.mind<30?.8:1);
+ let mult=(.91+s.district*.12+Math.min(s.charm,20)*.012)*(s.mind<30?.8:1)*(s.health?.pep==='symptomatic'?.75:1);
  x.gross=Math.round(c.value*mult*(o.mult??1));x.base=q.base;x.cut=Math.round(x.gross*q.cut);x.songAdjustment=o.songAdjustment||0;x.net=x.base+x.gross-x.cut+x.songAdjustment;
  if(o.hold){x.hold=true;x.why='财务把今晚的工资发到了未来。';}
  x.energy=isSolo?-15:-21;x.energy+=o.energyShift||0;
@@ -421,10 +429,11 @@ function pickEvent(s){
  if(!solo(s)&&closed(s))return get('closed');
  if(s.energy<=12)return get('tired');
  if(s.mind<=14)return get('burnout');
- // T0 Health Emergencies: untreated cosmetic infection (>=3 days) or ignored overdue PEP (>=4 days)
+ // T0 Health Emergencies: untreated cosmetic infection (>=3d), overdue PEP symptom onset (>=2d), or forced checkup (>=5d)
  const hh=ensureHealth(s);
  if(hh.cosmetic==='infected'&&hh.cosmeticDays>=3&&EV.health_cosmetic_er)return get('health_cosmetic_er');
- if(hh.pep==='overdue'&&hh.pepDays>=4&&EV.health_pep_result){s._pepPos=rng(s)<0.25?1:0;return get('health_pep_result');}
+ if(hh.pep==='overdue'&&hh.pepDays>=2&&!hh.pepSymptomSeen&&EV.health_pep_symptom)return get('health_pep_symptom');
+ if((hh.pep==='overdue'||hh.pep==='symptomatic')&&hh.pepDays>=5&&EV.health_pep_result){s._pepPos=rng(s)<(hh.pep==='symptomatic'?0.45:0.30)?1:0;return get('health_pep_result');}
  // A newly entered venue introduces its unique people before ordinary business interruptions.
  if(DATA.settings.venueIntroPriority!==false&&highJob(s)){
    const intro=events.filter(e=>e.venueIntro&&possible(e));
@@ -614,7 +623,7 @@ function serviceQuote(s,a){let p=s.pending,x=p.income,q=JOBS[x.j],isFree=a.mode=
  // Free service restores mind after the baseline job stress; no customer fee or tip.
  let mental=isFree?(a.mind||0):stress+(a.mind||0);let due=x.base+gross+tip-cut+(x.songAdjustment||0);return {gross,tip,cut,energy,mind:mental,due,net:x.hold?0:due};}
 function settleClient(s,i){let p=s.pending;if(!p)return false;let x=p.income,o=p.o,a=clientOptions(s)[i];if(x.card&&!a)return false;
- let extra={};if(x.card){let q=serviceQuote(s,a);if(q.rejected){x.rejected=true;if(x.bizShift)x.base=0;x.songAdjustment=0;x.why=x.base?'主动拒接，今晚空台，仅结算底薪。':'主动拒接，今晚挂零。';if(x.ssrPending===undefined&&CL[x.card]?.r==='SSR')s.ssr=Math.max(0,s.ssr-1);}else if(x.ssrPending)s.ssr++;delete x.ssrPending;Object.assign(x,{gross:q.gross,tip:q.tip,cut:q.cut,energy:q.energy,net:q.net,held:x.hold?q.due:0});if(x.hold)s.arrears+=x.held;extra={mind:q.mind};if(!o.karaoke){x.service=a.title;x.serviceText=a.result||'';if(a.id!=='normal')s.serviceCounts??={};if(a.id!=='normal')s.serviceCounts[a.id]=(s.serviceCounts[a.id]||0)+1;const riskSpec=clientOptionRisk(x.card,a.id);if(riskSpec){const hh=ensureHealth(s);if(hh.pep==='none'&&rng(s)*100<riskSpec.prob){hh.pep='window';hh.pepDays=3;x.serviceText=(x.serviceText?x.serviceText+'\n':'')+'⚠ 今晚属于高危暴露，已触发 72 小时黄金阻断警报（3 天内可在白班购买阻断药）。';}}}}
+ let extra={};if(x.card){let q=serviceQuote(s,a);if(q.rejected){x.rejected=true;if(x.bizShift)x.base=0;x.songAdjustment=0;x.why=x.base?'主动拒接，今晚空台，仅结算底薪。':'主动拒接，今晚挂零。';if(x.ssrPending===undefined&&CL[x.card]?.r==='SSR')s.ssr=Math.max(0,s.ssr-1);}else if(x.ssrPending)s.ssr++;delete x.ssrPending;Object.assign(x,{gross:q.gross,tip:q.tip,cut:q.cut,energy:q.energy,net:q.net,held:x.hold?q.due:0});if(x.hold)s.arrears+=x.held;extra={mind:q.mind};if(!o.karaoke){x.service=a.title;x.serviceText=a.result||'';if(a.id!=='normal')s.serviceCounts??={};if(a.id!=='normal')s.serviceCounts[a.id]=(s.serviceCounts[a.id]||0)+1;const riskSpec=clientOptionRisk(x.card,a.id);if(riskSpec){const hh=ensureHealth(s);if(hh.pep==='none'&&rng(s)*100<riskSpec.prob){hh.pep='window';hh.pepDays=3;hh.pepSymptomSeen=false;x.serviceText=(x.serviceText?x.serviceText+'\n':'')+'⚠ 今晚属于高危暴露，已触发 72 小时黄金阻断警报（3 天内可在白班购买阻断药）。';}}}}
  else {let worked=x.energy<0;extra={mind:worked?-(x.j==='solo'?[5,8,11][s.district]:[8,11,15][s.district]):0};}
  if(s.arrears>p.hadArrears&&(!p.hadArrears||o.clearArrears))s.arrearsSince=s.day;if(!s.arrears)s.arrearsSince=0;
  if(x.bizShift)x.net-=x.ringFee||0;
