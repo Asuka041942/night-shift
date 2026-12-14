@@ -1,6 +1,6 @@
-/* NIGHT SHIFT Service Worker v15.1: remove jail ending, OnlyFans unlocks achievement only. */
-const CACHE = 'ns-cache-v15-1';
-const ASSETS = ['./', './index.html', './data.js?v=15.1', './icons_titles.jpg', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
+/* NIGHT SHIFT Service Worker v15.2: tune Ah-Jie branch thresholds, add peaceful opt-out & subtle risk hints. */
+const CACHE = 'ns-cache-v15-2';
+const ASSETS = ['./', './index.html', './data.js?v=15.2', './icons_titles.jpg', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
 const STATIC_RE = /\.(?:woff2|jpg|jpeg|png|webp|svg|ico)$/i;
 
 self.addEventListener('install', event => {
