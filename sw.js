@@ -1,6 +1,6 @@
-/* NIGHT SHIFT Service Worker v15.2: tune Ah-Jie branch thresholds, add peaceful opt-out & subtle risk hints. */
-const CACHE = 'ns-cache-v15-2';
-const ASSETS = ['./', './index.html', './data.js?v=15.2', './icons_titles.jpg', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
+/* NIGHT SHIFT Service Worker v15.3: Ah-Jie Day-15+ high-bond 2-act easter egg & tightened copy. */
+const CACHE = 'ns-cache-v15-3';
+const ASSETS = ['./', './index.html', './data.js?v=15.3', './icons_titles.jpg', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
 const STATIC_RE = /\.(?:woff2|jpg|jpeg|png|webp|svg|ico)$/i;
 
 self.addEventListener('install', event => {
