@@ -1,6 +1,6 @@
-/* NIGHT SHIFT Service Worker v15.4: block Ah-Jie rescue & livestream PK after breakup. */
-const CACHE = 'ns-cache-v15-4';
-const ASSETS = ['./', './index.html', './data.js?v=15.4', './icons_titles.jpg', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
+/* NIGHT SHIFT Service Worker v15.5: fix rejected transfer cash deduction, NPC slice guards & optional spend checks. */
+const CACHE = 'ns-cache-v15-5';
+const ASSETS = ['./', './index.html', './data.js?v=15.5', './icons_titles.jpg', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
 const STATIC_RE = /\.(?:woff2|jpg|jpeg|png|webp|svg|ico)$/i;
 
 self.addEventListener('install', event => {
