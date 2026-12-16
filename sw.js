@@ -1,6 +1,6 @@
-/* NIGHT SHIFT Service Worker v15.10: rename title to 公主请上班 · NIGHT SHIFT. */
-const CACHE = 'ns-cache-v15-10';
-const ASSETS = ['./', './index.html', './data.js?v=15.10', './icons_titles.jpg', './clients_pc98.jpg?v=15.7', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
+/* NIGHT SHIFT Service Worker v15.11: buyout-edition copy update. */
+const CACHE = 'ns-cache-v15-11';
+const ASSETS = ['./', './index.html', './data.js?v=15.11', './icons_titles.jpg', './clients_pc98.jpg?v=15.7', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
 const STATIC_RE = /\.(?:woff2|jpg|jpeg|png|webp|svg|ico)$/i;
 
 self.addEventListener('install', event => {
