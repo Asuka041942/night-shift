@@ -1,6 +1,8 @@
 # NIGHT SHIFT (《公主请上班》) — Agent & Repo Rules
 
-This repository (`https://github.com/Asuka041942/night-shift`, GitHub Pages: `https://asuka041942.github.io/night-shift/`) is the **single source of truth** for the game.
+This repository (`https://github.com/Asuka041942/night-shift`) deploys two completely isolated Cloudflare Pages sites:
+- **Full 30-Day Buyout Edition (`main` branch)** → `https://nightshift.goldfishwork.com/` (Cloudflare Pages project `night-shift`; also mirrored on GitHub Pages)
+- **Free 12-Day Demo (`demo` orphan branch)** → `https://demo.goldfishwork.com/` (Cloudflare Pages project `gongzhu-demo`, physically stripped of District 2 `万o广场` & Days 13–30; never merge `demo` into `main` or vice versa!)
 
 ## 1. Prevent Version Divergence Across Conversations & Tools
 - **ALWAYS sync before editing**: At the start of any task, run `git status` and `git pull --ff-only origin main` before modifying any file. If `origin/main` is ahead, integrate on top of the latest `main` — NEVER overwrite files from older chat scratch folders or manual export copies.
