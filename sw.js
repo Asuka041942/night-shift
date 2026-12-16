@@ -1,6 +1,6 @@
-/* NIGHT SHIFT Service Worker v15.8: rarity-colored endings & achievements + tiered PC-98 portraits. */
-const CACHE = 'ns-cache-v15-8';
-const ASSETS = ['./', './index.html', './data.js?v=15.8', './icons_titles.jpg', './clients_pc98.jpg?v=15.7', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
+/* NIGHT SHIFT Service Worker v15.9: fix c3 spirit-shareholder hunt clue & add charity_free achievement. */
+const CACHE = 'ns-cache-v15-9';
+const ASSETS = ['./', './index.html', './data.js?v=15.9', './icons_titles.jpg', './clients_pc98.jpg?v=15.7', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
 const STATIC_RE = /\.(?:woff2|jpg|jpeg|png|webp|svg|ico)$/i;
 
 self.addEventListener('install', event => {
