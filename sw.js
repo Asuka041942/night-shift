@@ -1,6 +1,6 @@
-/* NIGHT SHIFT Service Worker v15.6: compact 3-tab album, rewritten hints, champagne tower notice. */
-const CACHE = 'ns-cache-v15-6';
-const ASSETS = ['./', './index.html', './data.js?v=15.6', './icons_titles.jpg', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
+/* NIGHT SHIFT Service Worker v15.7: rarity-colored achievements & tiered PC-98 client portraits. */
+const CACHE = 'ns-cache-v15-7';
+const ASSETS = ['./', './index.html', './data.js?v=15.7', './icons_titles.jpg', './clients_pc98.jpg?v=15.7', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
 const STATIC_RE = /\.(?:woff2|jpg|jpeg|png|webp|svg|ico)$/i;
 
 self.addEventListener('install', event => {

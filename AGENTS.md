@@ -24,7 +24,7 @@ Whenever releasing gameplay, data, or UI changes to `main`, bump the version str
 
 ## 4. Product & UI Guardrails (User Decisions)
 - **Preserve live features**: Never drop the cross-domain archive migration button (`.migrate-inline-btn`) in `collection()`, the Afdian support modal (`support_qr.png`), PWA manifest/icons, or existing storylines (`Anora`, `Karaoke`, `Health`, `Ah-Jie`, `Champagne Tower`, etc.).
-- **No raster customer portraits**: The user explicitly chose pure minimalist SVG silhouettes (`silhouette()`) for customer cards over raster/AI portraits. Do not re-add customer avatar images unless explicitly requested.
+- **Tiered PC-98 customer portraits (`clients_pc98.jpg`)**: Customer cards (both in 客卡图鉴 and night-shift `.customer-card`) use the unified 5×4 PC-98 16-bit pixel + Galgame eyes sprite sheet `clients_pc98.jpg` (3 SSR with luxury night backgrounds + bespoke faces, 9 SR with bespoke faces including Black foreigner `client_mxa0l3g5`, 8 shared R/N Galgame big-eyes faces; locked album cards & anonymous street-corner `.hunt-portrait` clues keep SVG silhouettes). Keep `clients_pc98.jpg` precached in `sw.js`.
 - **No heavy blur filters**: Avoid SVG `<feGaussianBlur>`, CSS `filter: blur()`, or `backdrop-filter` in core screens to keep mobile frame rates and load times fast.
 - **Ending/Achievement hints**: Write `hint` text in natural, concise Chinese clues without raw stat comparator jargon (`≥`, `≤`, internal flag names).
 
