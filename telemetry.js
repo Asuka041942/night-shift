@@ -1,7 +1,7 @@
 /* Night Shift optional per-run aggregate reporting. Never loads on file:// or the editor. */
 (()=>{
 'use strict';
-const C={"endpoint":"https://stats.goldfishwork.com/v1/run","version":"10.16.0-stats.1+8f38115e8579","origins":["https://nightshift.goldfishwork.com","https://asuka041942.github.io"],"paths":["/","/index.html","/night-shift/","/night-shift","/night-shift/index.html"],"local":false};
+const C={"endpoint":"https://stats.goldfishwork.com/v1/run","version":"10.16.0-stats.1+8f38115e8579","origins":["https://demo.goldfishwork.com"],"paths":["/","/index.html","/night-shift/","/night-shift","/night-shift/index.html"],"local":false};
 const PREF='night_stats_consent_v1', QUEUE='night_stats_queue_v1';
 const key=()=>crypto.randomUUID();
 let configured=false;try{const endpoint=new URL(C.endpoint);configured=!!C.endpoint&&C.origins.includes(location.origin)&&C.paths.includes(location.pathname)&&(endpoint.protocol==='https:'||(C.local&&endpoint.protocol==='http:'&&['localhost','127.0.0.1'].includes(endpoint.hostname)))&&typeof crypto.randomUUID==='function';}catch{}
