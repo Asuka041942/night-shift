@@ -1698,7 +1698,7 @@ const EndingPoster=(()=>{
   txt(c,'本局成就',M,achY,30,sub,500);txt(c,String(ach.length).padStart(2,'0'),W-M,achY-2,36,white,600,true,'right');
   if(!ach.length)txt(c,'暂无额外成就',M,achY+52,28,'#aba1b4',400);else for(const {a,x,row,w} of pills){let y=achY+49+row*66;rr(c,x,y,w,55,15,'#ffffff11');drawIcon(c,'star',x+18,y+17,22,ink);const fs=fit(c,a.name,w-57,29,20,500,true);txt(c,a.name,x+49,y+12,fs,white,500,true);}
   const fy=H-(withQR?230:116);line(c,M,fy-22,CW,'#ffffff2a');
-  if(withQR){let n=QR.length,scale=Math.floor(190/n),q=n*scale,qx=W-M-q,qy=fy;rr(c,qx,qy,q,q,0,'#fff');c.fillStyle='#120c17';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(QR[y][x]==='1')c.fillRect(qx+x*scale,qy+y*scale,scale,scale);txt(c,'换你来过这30天',M,fy+14,43,white,700,true);txt(c,'扫码进入游戏 · 免费试玩',M,fy+78,30,sub,500);txt(c,'asuka041942.github.io/night-shift/',M,fy+132,25,'#d7c6e0',500,true);}
+  if(withQR){let n=QR.length,scale=Math.floor(190/n),q=n*scale,qx=W-M-q,qy=fy;rr(c,qx,qy,q,q,0,'#fff');c.fillStyle='#120c17';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(QR[y][x]==='1')c.fillRect(qx+x*scale,qy+y*scale,scale,scale);txt(c,'换你来过这 12 天',M,fy+14,43,white,700,true);txt(c,'扫码免费试玩 · 淡村与天下人间',M,fy+78,30,sub,500);txt(c,'demo.goldfishwork.com',M,fy+132,25,'#d7c6e0',500,true);}
   else{txt(c,'公主请上班',M,fy+4,38,white,600);txt(c,'NIGHT SHIFT',W-M,fy+4,38,white,600,true,'right');txt(c,'虚构人生模拟 · 本局已结束',M,fy+59,26,sub,400);}
   return canvas;
  }
@@ -2042,11 +2042,11 @@ function copyGameUrl(){
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(()=>done());}
  else done();
 }
-const NS_OLD_URL='https://asuka041942.github.io/night-shift/';
+const NS_OLD_URL='https://demo.goldfishwork.com/';
 const NS_NEW_URL='https://demo.goldfishwork.com/';
 const NS_MIGRATED_KEY='ns_migrated_v1';
 let nsPendingMigratedRun=null;
-function isOldOrigin(){try{return location.hostname==='asuka041942.github.io';}catch{return false;}}
+function isOldOrigin(){try{return location.hostname==='demo.goldfishwork.com';}catch{return false;}}
 function localTransferSummary(){
  const e=archive(),a=achievementArchive(),c=cardArchive(),saved=read(KEY),run=validSave(saved)?saved:null;
  return {e,a,c,run,hasData:!!(e.length||a.length||c.length||run)};
@@ -2156,7 +2156,7 @@ function openMigrateModal(statusMsg='',isErr=false){
  const info=localTransferSummary(),old=isOldOrigin();
  const topCard=old
   ?`<div class="migrate-card"><h3>一键迁往新域名（推荐）</h3><p class="mini">已检测到本机旧网址数据：结局 ${info.e.length} · 成就 ${info.a.length} · 客卡 ${info.c.length}${info.run?` · 进行中第 ${info.run.day} 天`:''}。点下面按钮自动搬到新域名并与新数据合并。</p><button class="primary" data-act="migrate-push-new">一键迁移到新域名 →</button></div>`
-  :`<div class="migrate-card"><h3>方法 1 · 同浏览器一键从旧网址找回</h3><p class="mini">如果之前就在<b>当前浏览器</b>玩过旧版（asuka041942.github.io），点下面按钮会自动跳去旧网址打包并跳回这里，<b>与新数据自动合并，不覆盖</b>。</p><button class="primary" data-act="migrate-pull-old">一键从旧网址找回数据 →</button><p class="mini" style="opacity:.7">提示：如果跳过去停在旧版页面，刷新一下或在旧版首页点「一键迁移到新域名」即可。</p></div>`;
+  :`<div class="migrate-card"><h3>方法 1 · 同浏览器一键从旧网址找回</h3><p class="mini">如果之前就在<b>当前浏览器</b>玩过旧版（demo.goldfishwork.com），点下面按钮会自动跳去旧网址打包并跳回这里，<b>与新数据自动合并，不覆盖</b>。</p><button class="primary" data-act="migrate-pull-old">一键从旧网址找回数据 →</button><p class="mini" style="opacity:.7">提示：如果跳过去停在旧版页面，刷新一下或在旧版首页点「一键迁移到新域名」即可。</p></div>`;
  openModal('存档与图鉴迁移',`${topCard}<div class="migrate-card"><h3>方法 2 · 存档码导入 / 导出（跨浏览器 / 换手机）</h3><p class="mini">之前在<b>微信</b>里玩、现在换到 <b>Safari / Chrome</b> 打开？在旧网址复制存档码，回到这里粘贴即可合并全部结局与成就。</p><div class="row"><button class="secondary" data-act="migrate-copy:codex">复制图鉴与成就码</button>${info.run?`<button class="secondary" data-act="migrate-copy:full">复制含进度完整码</button>`:''}</div><textarea id="ns-export-code" class="migrate-box" rows="2" readonly hidden></textarea><textarea id="ns-import-code" class="migrate-box" rows="3" placeholder="在这里粘贴 NS1:... 存档码（自动合并图鉴，不覆盖）"></textarea><button class="secondary" data-act="migrate-import-code">合并导入存档码</button><p id="ns-migrate-status" class="mini migrate-status${isErr?' err':''}">${esc(statusMsg)}</p></div>`);
 }
 function copyTransferCode(includeRun){
@@ -2217,7 +2217,7 @@ function handleMigrationHash(){
   const token=rawHash.slice(9);
   try{history.replaceState(null,'',location.pathname+location.search);}catch{try{location.hash='';}catch{}}
   if(token==='empty'){
-   openModal('未在当前浏览器的旧网址查到记录',`<p>当前浏览器在旧网址（asuka041942.github.io）里没有查到存档或图鉴。</p><p class="mini">常见原因：之前是在<b>微信内置浏览器</b>、<b>桌面快捷方式</b>或<b>另一款浏览器</b>里玩的（不同浏览器的本地数据互相隔离）。</p><p class="mini">解决办法：用当初玩过的那个浏览器打开旧网址，点首页或菜单里的<b>「复制图鉴与成就码」</b>，再回到这里粘贴导入即可找回！</p><button class="primary" data-act="migrate-modal">去粘贴存档码</button><button class="secondary" data-act="close">知道了</button>`);
+   openModal('未在当前浏览器的旧网址查到记录',`<p>当前浏览器在旧网址（demo.goldfishwork.com）里没有查到存档或图鉴。</p><p class="mini">常见原因：之前是在<b>微信内置浏览器</b>、<b>桌面快捷方式</b>或<b>另一款浏览器</b>里玩的（不同浏览器的本地数据互相隔离）。</p><p class="mini">解决办法：用当初玩过的那个浏览器打开旧网址，点首页或菜单里的<b>「复制图鉴与成就码」</b>，再回到这里粘贴导入即可找回！</p><button class="primary" data-act="migrate-modal">去粘贴存档码</button><button class="secondary" data-act="close">知道了</button>`);
    return;
   }
   let decodedStr=token;
