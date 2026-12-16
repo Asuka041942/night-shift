@@ -1,4 +1,4 @@
-# NIGHT SHIFT (《站街模拟器》) — Agent & Repo Rules
+# NIGHT SHIFT (《公主请上班》) — Agent & Repo Rules
 
 This repository (`https://github.com/Asuka041942/night-shift`, GitHub Pages: `https://asuka041942.github.io/night-shift/`) is the **single source of truth** for the game.
 
