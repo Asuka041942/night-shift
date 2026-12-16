@@ -1,0 +1,35 @@
+# NIGHT SHIFT (《站街模拟器》) — Agent & Repo Rules
+
+This repository (`https://github.com/Asuka041942/night-shift`, GitHub Pages: `https://asuka041942.github.io/night-shift/`) is the **single source of truth** for the game.
+
+## 1. Prevent Version Divergence Across Conversations & Tools
+- **ALWAYS sync before editing**: At the start of any task, run `git status` and `git pull --ff-only origin main` before modifying any file. If `origin/main` is ahead, integrate on top of the latest `main` — NEVER overwrite files from older chat scratch folders or manual export copies.
+- **Work directly in this repo**: Make all changes here and deploy via `git commit && git push origin main` (confirming with the user before pushing when the scope was not yet explicitly approved).
+
+## 2. File Architecture & `index.html` Inline Bundle
+- Runtime loading: `index.html` loads `<script src="data.js?v=X.Y"></script>` and inlines the exact contents of the 4 runtime JS files inside its final `<script>...</script>` tag in this exact order, separated by `\n\n;\n`:
+  1. `engine.js`
+  2. `telemetry.js`
+  3. `ui.js`
+  4. `effects.js`
+  followed by the Service Worker / early-CTA bootstrap IIFE.
+- **Keep standalone files and `index.html` 100% in sync**: Whenever you edit `engine.js`, `telemetry.js`, `ui.js`, or `effects.js`, you MUST re-splice the updated file(s) back into `index.html` and verify exact substring match + JS syntax parse on all files before committing.
+
+## 3. Release Version & PWA Cache Checklist (`sw.js`)
+Whenever releasing gameplay, data, or UI changes to `main`, bump the version string (`X.Y`) consistently across all 4 places so returning mobile PWA players do not stay stuck on cached assets:
+1. `sw.js`: `CACHE = 'ns-cache-vX-Y'` and `./data.js?v=X.Y`
+2. `index.html`: `<link rel="preload" as="script" href="data.js?v=X.Y">`, `<script src="data.js?v=X.Y"></script>`, `ns_sw_v` (`'X.Y'`), and `sw.js?v=X.Y`
+3. `ui.js` (and synced in `index.html`): menu footer `版本 vX.Y`
+4. Keep `data.js` formatted as `window.STREET_DATA=<JSON>;\n` with `schema: 1`.
+
+## 4. Product & UI Guardrails (User Decisions)
+- **Preserve live features**: Never drop the cross-domain archive migration button (`.migrate-inline-btn`) in `collection()`, the Afdian support modal (`support_qr.png`), PWA manifest/icons, or existing storylines (`Anora`, `Karaoke`, `Health`, `Ah-Jie`, `Champagne Tower`, etc.).
+- **No raster customer portraits**: The user explicitly chose pure minimalist SVG silhouettes (`silhouette()`) for customer cards over raster/AI portraits. Do not re-add customer avatar images unless explicitly requested.
+- **No heavy blur filters**: Avoid SVG `<feGaussianBlur>`, CSS `filter: blur()`, or `backdrop-filter` in core screens to keep mobile frame rates and load times fast.
+- **Ending/Achievement hints**: Write `hint` text in natural, concise Chinese clues without raw stat comparator jargon (`≥`, `≤`, internal flag names).
+
+## 5. Verification Before Pushing
+Before pushing any runtime change to `origin main`:
+1. Verify syntax parse (`new vm.Script(...)`) on `data.js`, `engine.js`, `telemetry.js`, `ui.js`, `effects.js`, `sw.js`, and the inline `<script>` extracted from `index.html`.
+2. Verify all 4 standalone JS files match inside `index.html`'s inline bundle.
+3. Verify `data.js` loads cleanly into `engine.js` with no broken event/ending/client references and no stale `v(prev)` cache strings.
