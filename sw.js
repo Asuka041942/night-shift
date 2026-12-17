@@ -1,6 +1,6 @@
-/* NIGHT SHIFT Service Worker v15.14: direct Xiaohongshu 4.9 buy CTA on Key Gate. */
-const CACHE = 'ns-cache-v15-14';
-const ASSETS = ['./', './index.html', './data.js?v=15.14', './icons_titles.jpg', './clients_pc98.jpg?v=15.7', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
+/* NIGHT SHIFT Service Worker v15.15: dual Xiaohongshu + overseas Itch.io checkout on Key Gate. */
+const CACHE = 'ns-cache-v15-15';
+const ASSETS = ['./', './index.html', './data.js?v=15.15', './icons_titles.jpg', './clients_pc98.jpg?v=15.7', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
 const STATIC_RE = /\.(?:woff2|jpg|jpeg|png|webp|svg|ico)$/i;
 
 self.addEventListener('install', event => {
