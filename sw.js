@@ -1,6 +1,6 @@
-/* NIGHT SHIFT 12-Day Free Demo Service Worker v15.18 (fix Day 12 final event freeze + demo telemetry). */
-const CACHE = 'ns-demo-v15-18';
-const ASSETS = ['./', './index.html', './data.js?v=demo-15.18', './icons_titles.jpg', './clients_pc98.jpg?v=15.7', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
+/* NIGHT SHIFT 12-Day Free Demo Service Worker v15.19. */
+const CACHE = 'ns-demo-v15-19';
+const ASSETS = ['./', './data.js?v=demo-15.19', './icons_titles.jpg', './clients_pc98.jpg?v=15.7', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
 const STATIC_RE = /\.(?:woff2|jpg|jpeg|png|webp|svg|ico)$/i;
 
 self.addEventListener('install', event => {
