@@ -1,6 +1,6 @@
-/* NIGHT SHIFT 12-Day Free Demo Service Worker v15.14 (inline key unlock handoff). */
-const CACHE = 'ns-demo-v15-14';
-const ASSETS = ['./', './index.html', './data.js?v=demo-15.14', './icons_titles.jpg', './clients_pc98.jpg?v=15.7', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
+/* NIGHT SHIFT 12-Day Free Demo Service Worker v15.15 (Xiaohongshu 4.9 direct product card). */
+const CACHE = 'ns-demo-v15-15';
+const ASSETS = ['./', './index.html', './data.js?v=demo-15.15', './icons_titles.jpg', './clients_pc98.jpg?v=15.7', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
 const STATIC_RE = /\.(?:woff2|jpg|jpeg|png|webp|svg|ico)$/i;
 
 self.addEventListener('install', event => {
