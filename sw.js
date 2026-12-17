@@ -1,6 +1,6 @@
-/* NIGHT SHIFT 12-Day Free Demo Service Worker v15.16 (dual Xiaohongshu + overseas Itch.io checkout). */
-const CACHE = 'ns-demo-v15-16';
-const ASSETS = ['./', './index.html', './data.js?v=demo-15.16', './icons_titles.jpg', './clients_pc98.jpg?v=15.7', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
+/* NIGHT SHIFT 12-Day Free Demo Service Worker v15.17 (separate demo-15.17 run telemetry). */
+const CACHE = 'ns-demo-v15-17';
+const ASSETS = ['./', './index.html', './data.js?v=demo-15.17', './icons_titles.jpg', './clients_pc98.jpg?v=15.7', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
 const STATIC_RE = /\.(?:woff2|jpg|jpeg|png|webp|svg|ico)$/i;
 
 self.addEventListener('install', event => {
