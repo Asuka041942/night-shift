@@ -457,7 +457,7 @@ function pickEvent(s){
  const offer=stories.filter(e=>e.recruit&&chance(e));if(offer.length&&rng(s)<.65)return choose(offer);
  if(possible(karaoke)&&chance(karaoke)&&rng(s)<(DATA.settings.karaokeChance??48)/100)return karaoke;
  const plot=stories.filter(e=>!e.recruit&&chance(e));if(plot.length&&rng(s)<.70)return choose(plot);
- if(s.day===DAYS)return get('final');
+ if(s.day===DAYS&&get('final'))return get('final');
  if(s.cash<0&&eligible('broke',3)&&rng(s)<.35&&specialAvailable('broke')&&chance(get('broke')))return get('broke');
  let pool=events.filter(e=>!e.fallback&&!reserved.has(e.id)&&possible(e)&&e.id!=='k歌'&&chance(e));
  // Exhaust unseen content before repeatables.
