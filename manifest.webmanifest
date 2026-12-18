@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "公主请上班 · 12天免费试玩版",
-  "short_name": "公主试玩版",
-  "description": "12天免费试玩版 · 开放淡村路尾与天下人间",
+  "name": "公主请上班 · 免费完整首局",
+  "short_name": "公主请上班",
+  "description": "免费完整体验 30 天夜班人生（全 3 大地盘 · 26 结局）",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

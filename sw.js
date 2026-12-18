@@ -1,6 +1,6 @@
-/* NIGHT SHIFT 12-Day Free Demo Service Worker v15.19. */
-const CACHE = 'ns-demo-v15-19';
-const ASSETS = ['./', './data.js?v=demo-15.19', './icons_titles.jpg', './clients_pc98.jpg?v=15.7', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
+/* NIGHT SHIFT Free-1-Full-Run Service Worker v15.20. */
+const CACHE = 'ns-demo-v15-20';
+const ASSETS = ['./', './data.js?v=demo-free1-15.20', './icons_titles.jpg', './clients_pc98.jpg?v=15.7', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
 const STATIC_RE = /\.(?:woff2|jpg|jpeg|png|webp|svg|ico)$/i;
 
 self.addEventListener('install', event => {

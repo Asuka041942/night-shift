@@ -27,7 +27,7 @@ const C=(title,hint,fn,ok=()=>true)=>({title,hint,fn,ok});
 const E=(id,title,body,choices,opts={})=>({id,title,body,choices,...opts});
 const txt=(v,s)=>typeof v==='function'?v(s):v;
 let reqs=DATA.settings.promotion; // fame, savings before travel, minimum day
-function canMove(s){if(s.district>=1)return false;let [f,m,d]=reqs[s.district+1];return s.fame>=f&&s.cash>=m&&s.day>=d;}
+function canMove(s){if(s.district>=2)return false;let [f,m,d]=reqs[s.district+1];return s.fame>=f&&s.cash>=m&&s.day>=d;}
 const movingCost=s=>DATA.settings.moveCost[s.district]??0;
 const livingCost=s=>DATA.settings.living[s.district];
 const risks=s=>solo(s)?{raid:DATA.settings.raidSolo[s.district]/100,delay:0}:{raid:DATA.settings.raidJob[s.district]/100,delay:DATA.settings.delayJob[s.district]/100};
@@ -168,7 +168,7 @@ const legacyActions=(s)=>{
  for(const j of Object.keys(JOBS).filter(j=>j!=='solo'&&JOBS[j].tier===s.district&&s.job!==j)){
  const q=JOBS[j];let allowed=offerable(s,j);const req=jobReqInfo(s,j);add('join_'+j,'工作',`入职：${q.name}`,allowed?`底薪 ${money(q.base)} · 客卡抽成 ${cut(j)} · SSR ${q.rar[3]}%`:`${req.status}（${req.summary}）`,allowed?'有班上了，未必有自由。':`${q.desc} · 满足条件后夜班收到邀约即可入职。`,allowed,()=>res('领班把你拉进了一个叫「相亲相爱一家人」的工作群。',{fame:1},{job:j}));
  }
- if(s.district<1){let [f,m,d]=reqs[s.district+1];add('move','地盘',`探索 ${DIST[s.district+1]}`,`需第${d}天起 · 名声 ${f} · 存款 ${money(m)}；搬迁费 ${money(movingCost(s))}`, '换个街区，换一套消费标准。',canMove(s),()=>res('行李只有一个箱子，雄心壮志倒装了两车。',{cash:-movingCost(s),fame:1,energy:-8},{move:true}));}
+ if(s.district<2){let [f,m,d]=reqs[s.district+1];add('move','地盘',`探索 ${DIST[s.district+1]}`,`需第${d}天起 · 名声 ${f} · 存款 ${money(m)}；搬迁费 ${money(movingCost(s))}`, '换个街区，换一套消费标准。',canMove(s),()=>res('行李只有一个箱子，雄心壮志倒装了两车。',{cash:-movingCost(s),fame:1,energy:-8},{move:true}));}
  return a;
 };
 let clients=DATA.clients;let CL=Object.fromEntries(clients.map(c=>[c.id,c]));
@@ -663,7 +663,7 @@ function collectAchievements(s){
  for(const a of ACHIEVEMENTS)if(!unlocked.includes(a.id)&&a.test(s)){unlocked.push(a.id);days[a.id]=s.day;}
  return unlocked;
 }
-function finish(s){collectAchievements(s);const early=new Set(['insolvent','burnout','health_pep_pos','missing']);if(early.has(s.forcedEnd)){s.ending=s.forcedEnd;}else{s.ending='demo_clear';}s.phase='end';return s.ending;}
+function finish(s){collectAchievements(s);s.ending=(ENDS.find(e=>e.id===s.forcedEnd)||ENDS.find(e=>e.id==='debt'&&e.test(s))||ENDS.find(e=>e.test(s))||ENDS.find(e=>e.id==='ordinary')||{id:'ordinary'}).id;s.phase='end';return s.ending;}
 function nextDay(s){if(s.phase!=='result')return false;if(s.day>=DAYS||s.forcedEnd){finish(s);return true;}s.day++;s.phase='day';delete s.dayStartCash;s.dayActions=[];delete s.dayLinkedEvent;delete s.freeSkipped;delete s.dayExtraReceipt;delete s.awaitDayExtra;delete s.dayExtraResume;delete s.dayExtraSlot;delete s.dayMessage;delete s.pending;delete s.linkDelta;delete s.awaitNight;s.event=null;s.result=null;s.dayResult=null;apply(s,DATA.settings.recovery);tickHealthOnNextDay(s);collectAchievements(s);return true;}
 
 const ORIGINAL_EVENTS=Object.fromEntries(legacyEvents.map(e=>[e.id,e]));
