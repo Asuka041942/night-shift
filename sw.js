@@ -1,6 +1,6 @@
-/* NIGHT SHIFT Service Worker v15.16: security/archive/poster fixes + clean SW cache. */
-const CACHE = 'ns-cache-v15-16';
-const ASSETS = ['./', './data.js?v=15.16', './icons_titles.jpg', './clients_pc98.jpg?v=15.7', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
+/* NIGHT SHIFT Service Worker v15.17: sync free-first-run poster & gate copy. */
+const CACHE = 'ns-cache-v15-17';
+const ASSETS = ['./', './data.js?v=15.17', './icons_titles.jpg', './clients_pc98.jpg?v=15.7', './clash.woff2', './manifest.webmanifest', './icon-192.png', './support_qr.png'];
 const STATIC_RE = /\.(?:woff2|jpg|jpeg|png|webp|svg|ico)$/i;
 
 self.addEventListener('install', event => {
